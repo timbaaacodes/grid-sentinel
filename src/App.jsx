@@ -34,6 +34,11 @@ const INFO_DEFS = {
   POI: "Points of Interest Score — Concentration of critical infrastructure (hospitals, schools, etc.).",
 };
 
+const ASSET_BASE = import.meta.env.BASE_URL || "/";
+function assetUrl(path) {
+  return `${ASSET_BASE.replace(/\/?$/, "/")}${String(path).replace(/^\/+/, "")}`;
+}
+
 const LEAFLET_CSS = `
   @keyframes gs-pulse{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.8);opacity:0}}
   .gs-pulse{animation:gs-pulse 2s ease-in-out infinite;transform-origin:center;pointer-events:none}
@@ -180,7 +185,7 @@ function useSupplyWkt(station) {
     // Already cached (string or null-means-tried)
     if (code in _wktCache) { setWkt(_wktCache[code]); return; }
     let cancelled = false;
-    fetch(`/data/wkt/${code}.json`)
+    fetch(assetUrl(`data/wkt/${code}.json`))
       .then(r => { if (!r.ok) throw 0; return r.json(); })
       .then(j => {
         // Accept either a raw string or an object with a wkt/supply_area_wkt key
@@ -1938,7 +1943,7 @@ export default function App() {
   useEffect(() => {
     (async () => {
       try {
-        const r = await fetch("/history.csv");
+        const r = await fetch(assetUrl("history.csv"));
         if (!r.ok) return;
         setHistoryData(parseCSV(await r.text()));
       } catch (e) {}
@@ -1949,15 +1954,15 @@ export default function App() {
     (async () => {
       // Try split format first
       try {
-        const m = await fetch("/data/manifest.json");
+        const m = await fetch(assetUrl("data/manifest.json"));
         if (m.ok) {
           const manifest = await m.json();
-          const st = await (await fetch("/data/static.json")).json();
+          const st = await (await fetch(assetUrl("data/static.json"))).json();
           const sm = {};
           st.forEach(s => { sm[s.station_name] = s; });
           const all = [];
           for (const d of manifest.dates) {
-            const dr = await (await fetch(`/data/${d}.json`)).json();
+            const dr = await (await fetch(assetUrl(`data/${d}.json`))).json();
             dr.forEach(r => { all.push({ ...sm[r.station_name], ...r, date: r.forecast_date || r.date || d }); });
           }
           setAllData(all);
