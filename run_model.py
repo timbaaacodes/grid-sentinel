@@ -222,9 +222,9 @@ def assign_risk_bins(probas, df=None, thresholds=None, labels=None, calm_factor=
     # lowest threshold, scale all thresholds up to reduce over-classification
     if calm_factor != 1.0 and len(probas) > 0:
         p90 = np.percentile(probas, 90)
-        lowest_threshold = min(thresholds.values())
+        lowest_threshold = min(thresh_dict.values())
         if p90 < lowest_threshold:
-            adjusted = {k: min(v * calm_factor, 0.99) for k, v in thresholds.items()}
+            adjusted = {k: min(v * calm_factor, 0.99) for k, v in thresh_dict.items()}
             if debug:
                 print(f"  calm_factor applied ({calm_factor}x): p90={p90:.4f} < {lowest_threshold:.4f}")
                 print(f"  Adjusted thresholds: {adjusted}")
