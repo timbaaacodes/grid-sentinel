@@ -4,7 +4,7 @@ import { MapContainer, TileLayer, Marker, Polyline, Polygon, useMap, useMapEvent
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import Chart from "chart.js/auto";
-
+ 
 // ── CONFIG ──────────────────────────────────────────────────────────
 const RISK_COLORS = { low: "#5eaaff", medium: "#ffc42d", elevated: "#ff7a2d", high: "#ff2d2d" };
 const RISK_ORDER = ["high", "elevated", "medium", "low"];
@@ -14,7 +14,7 @@ const MAP_CENTER = [39.5, -8.0];
 const MAP_ZOOM = 7;
 const TILE_URL = "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png";
 const TILE_ATTR = '© <a href="https://www.openstreetmap.org/copyright">OSM</a> © <a href="https://carto.com/">CARTO</a>';
-
+ 
 const HAZARD_DEFS = [
   { keys: ["river_flood", "river flood_encoded"], name: "River Flood", icon: "🌊" },
   { keys: ["urban_flood", "urban flood_encoded"], name: "Urban Flood", icon: "🏙️" },
@@ -26,19 +26,19 @@ const HAZARD_DEFS = [
   { keys: ["tsunami", "tsunami_encoded"], name: "Tsunami", icon: "🌊" },
   { keys: ["water_scarcity", "water scarcity_encoded"], name: "Water Scarcity", icon: "💧" },
 ];
-
+ 
 const INFO_DEFS = {
   CI: "Criticality Index — Composite score (0–1) based on population served, enterprise dependency, and POI coverage.",
   POP: "Population Score — Normalized measure of population directly served.",
   ENT: "Enterprise Score — Density and economic importance of businesses in the supply area.",
   POI: "Points of Interest Score — Concentration of critical infrastructure (hospitals, schools, etc.).",
 };
-
+ 
 const ASSET_BASE = import.meta.env.BASE_URL || "/";
 function assetUrl(path) {
   return `${ASSET_BASE.replace(/\/?$/, "/")}${String(path).replace(/^\/+/, "")}`;
 }
-
+ 
 const LEAFLET_CSS = `
   @keyframes gs-pulse{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.8);opacity:0}}
   .gs-pulse{animation:gs-pulse 2s ease-in-out infinite;transform-origin:center;pointer-events:none}
@@ -49,7 +49,7 @@ const LEAFLET_CSS = `
   .leaflet-control-zoom a{background:#0a1018!important;color:#6b7a8e!important;border-color:#1a2a3d!important}
   .leaflet-control-zoom a:hover{background:#141e2e!important;color:#e4eaf0!important}
 `;
-
+ 
 // ── HELPERS ──────────────────────────────────────────────────────────
 function rc(v) { return RISK_COLORS[v?.toLowerCase()] || "#888"; }
 function rl(v) { return RISK_LABEL[v?.toLowerCase()] || v || "—"; }
@@ -62,7 +62,7 @@ function bool(v) {
   return false;
 }
 function getDate(s) { return s.date || s.forecast_date || "—"; }
-
+ 
 function hzVal(s, def) {
   for (const k of def.keys) {
     const v = s[k];
@@ -75,7 +75,7 @@ function totalHazard(s) {
   const e = num(s.total_hazard_risk);
   return e > 0 ? e : HAZARD_DEFS.reduce((a, d) => a + hzVal(s, d), 0);
 }
-
+ 
 function deriveReasons(s) {
   const R = [];
   if (num(s.weather_risk_score) > 0.6) R.push({ t: `High weather risk score (${fmt(s.weather_risk_score, 2)})`, v: "high" });
@@ -104,7 +104,7 @@ function deriveReasons(s) {
   HAZARD_DEFS.forEach(d => { if (hzVal(s, d) >= 0.7) R.push({ t: `${d.name} elevated (${fmt(hzVal(s, d), 1)})`, v: "med" }); });
   return R;
 }
-
+ 
 // ── TOP-3 DYNAMIC DRIVERS ────────────────────────────────────────────
 // Each entry: { key, label, max (normalization ceiling), unit, color thresholds }
 const DRIVER_CANDIDATES = [
@@ -124,17 +124,17 @@ const DRIVER_CANDIDATES = [
   { key: "consecutive_rain_days", label: "Rain Streak",    max: 14,   unit: "d"   },
   { key: "rr_sum_3d",           label: "Rain 3d",          max: 60,   unit: " mm" },
 ];
-
+ 
 function getTop3Drivers(s) {
   const scored = DRIVER_CANDIDATES.map(d => {
     const raw = num(s[d.key]);
     const norm = Math.min(raw / d.max, 1);
     return { ...d, raw, norm };
   }).filter(d => d.norm > 0);
-
+ 
   scored.sort((a, b) => b.norm - a.norm);
   const top3 = scored.slice(0, 3);
-
+ 
   return top3.map(d => {
     const color = d.norm > 0.75 ? "#ff2d2d" : d.norm > 0.5 ? "#ff7a2d" : "#5eaaff";
     const display = d.max === 1
@@ -143,7 +143,7 @@ function getTop3Drivers(s) {
     return { label: d.label, value: d.norm, display, color };
   });
 }
-
+ 
 // Parse WKT polygons (POLYGON / MULTIPOLYGON)
 function parseWKT(wkt) {
   if (!wkt || typeof wkt !== "string") return [];
@@ -155,7 +155,7 @@ function parseWKT(wkt) {
   }
   return polys;
 }
-
+ 
 // Parse WKT linestrings (LINESTRING / MULTILINESTRING)
 function parseWKTLines(wkt) {
   if (!wkt || typeof wkt !== "string") return [];
@@ -173,7 +173,7 @@ function parseWKTLines(wkt) {
   }
   return lines;
 }
-
+ 
 // ── WKT LAZY LOADER ─────────────────────────────────────────────────
 // Supply area WKT is stored per-station at /data/wkt/{installation_code}.json
 const _wktCache = {};
@@ -213,7 +213,20 @@ function makeStationIcon(s, isHov) {
       <div style="width:${sz}px;height:${sz}px;border-radius:50%;background:${color};border:2px solid ${isHov ? "#fff" : color};box-shadow:0 0 ${isHov ? 12 : 8}px ${color}70;cursor:pointer;position:relative;z-index:2"></div>
     </div>` });
 }
-
+ 
+// ── RESPONSIVE HOOK ─────────────────────────────────────────────────
+function useIsMobile(breakpoint = 768) {
+  const [mobile, setMobile] = useState(() => typeof window !== "undefined" && window.innerWidth < breakpoint);
+  useEffect(() => {
+    const mq = window.matchMedia(`(max-width: ${breakpoint - 1}px)`);
+    const handler = (e) => setMobile(e.matches);
+    setMobile(mq.matches);
+    mq.addEventListener("change", handler);
+    return () => mq.removeEventListener("change", handler);
+  }, [breakpoint]);
+  return mobile;
+}
+ 
 // ── REUSABLE UI ─────────────────────────────────────────────────────
 function RiskBadge({ riskClass, small }) { const c = rc(riskClass); return (<span style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: small ? "2px 7px" : "3px 10px", borderRadius: 4, fontSize: small ? 9 : 10, fontWeight: 700, letterSpacing: 0.7, background: c + "15", color: c, border: `1px solid ${c}35`, textTransform: "uppercase", fontFamily: mono }}><span style={{ width: 5, height: 5, borderRadius: "50%", background: c, boxShadow: `0 0 5px ${c}80` }} />{rl(riskClass)}</span>); }
 function Gauge({ value, label, color, size = 72, display }) { const pct = Math.min(Math.max(num(value), 0), 1); const r = (size - 8) / 2, circ = 2 * Math.PI * r; const txt = display || `${(pct * 100).toFixed(0)}%`; const fs = txt.length > 5 ? size * 0.14 : size * 0.18; return (<div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 3 }}><svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}><circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#141e2e" strokeWidth={4} strokeDasharray={`${circ * 0.75} ${circ}`} transform={`rotate(135 ${size / 2} ${size / 2})`} /><circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={color} strokeWidth={4} strokeDasharray={`${pct * circ * 0.75} ${circ}`} strokeLinecap="round" transform={`rotate(135 ${size / 2} ${size / 2})`} style={{ transition: "stroke-dasharray 0.5s" }} /><text x={size / 2} y={size / 2 + 1} textAnchor="middle" dominantBaseline="middle" fill="#dde4ec" fontFamily={mono} fontSize={fs} fontWeight={700}>{txt}</text></svg><span style={{ fontSize: 8, color: "#6b7a8e", fontFamily: mono, letterSpacing: 0.5, textTransform: "uppercase", textAlign: "center", maxWidth: size }}>{label}</span></div>); }
@@ -250,7 +263,7 @@ function MapLegend() {
   );
 }
 function MapTooltip({ pos, children }) { if (!pos) return null; return (<div style={{ position: "absolute", left: pos.x, top: pos.y, transform: "translate(-50%, calc(-100% - 16px))", background: "#111c2af0", border: "1px solid #2a3a4d", borderRadius: 8, padding: "10px 14px", whiteSpace: "nowrap", minWidth: 210, boxShadow: "0 6px 24px #00000050", zIndex: 1000, pointerEvents: "none" }}>{children}</div>); }
-
+ 
 // ═══════════════════════════════════════════════════════════════
 // POPUP — rendered via portal to guarantee visibility above Leaflet
 // ═══════════════════════════════════════════════════════════════
@@ -261,13 +274,13 @@ function SubstationPopup({ station: s, onClose, allData }) {
     const t = setTimeout(() => setLocked(false), 350);
     return () => clearTimeout(t);
   }, [s]);
-
+ 
   useEffect(() => {
     const handler = (e) => { if (e.key === "Escape") onClose(); };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
   }, [onClose]);
-
+ 
   if (!s) return null;
   const color = rc(s.risk_class);
   const reasons = deriveReasons(s);
@@ -275,7 +288,7 @@ function SubstationPopup({ station: s, onClose, allData }) {
   const ci = num(s.criticality_index);
   const pop = num(s.population_served);
   const elev = num(s.elevation_m) || num(s.elevation) || num(s.elev);
-
+ 
   // Compute total ranges from allData for weather sliders
   const totalRanges = useMemo(() => {
     const ad = allData || [];
@@ -298,7 +311,7 @@ function SubstationPopup({ station: s, onClose, allData }) {
     result.fg.min = 0; result.rain_sum.min = 0;
     return result;
   }, [allData]);
-
+ 
   // Compute 30d range for this station
   const stationPastRange = useMemo(() => {
     const ad = allData || [];
@@ -315,7 +328,7 @@ function SubstationPopup({ station: s, onClose, allData }) {
     });
     return result;
   }, [allData, s]);
-
+ 
   const popupSlider = (field, label, unit) => {
     const forecast = Number(fmt(s[field], field === "hu" ? 0 : 1));
     const pr = stationPastRange?.[field];
@@ -328,7 +341,7 @@ function SubstationPopup({ station: s, onClose, allData }) {
       forecast,
     };
   };
-
+ 
   const content = (
     <div style={{ position: "fixed", inset: 0, zIndex: 999999, display: "flex", alignItems: "center", justifyContent: "center" }}>
       <div
@@ -361,7 +374,7 @@ function SubstationPopup({ station: s, onClose, allData }) {
           </div>
           <button onClick={onClose} style={{ background: "#141e2e", border: "1px solid #1a2a3d", borderRadius: 8, color: "#6b7a8e", cursor: "pointer", padding: "6px 10px", fontSize: 16, lineHeight: 1, flexShrink: 0, marginLeft: 12, transition: "all 0.15s" }}>✕</button>
         </div>
-
+ 
         <div style={{ padding: "20px 26px", display: "flex", flexDirection: "column", gap: 18 }}>
           {/* Top stats */}
           <div style={{ display: "flex", gap: 14 }}>
@@ -377,7 +390,7 @@ function SubstationPopup({ station: s, onClose, allData }) {
               <div style={{ fontSize: 36, fontWeight: 800, color: "#e4eaf0", fontFamily: mono }}>{pop > 0 ? Math.round(pop).toLocaleString() : "—"}</div>
             </div>
           </div>
-
+ 
           {/* Gauges — dynamic top-3 drivers */}
           {(() => {
             const drivers = getTop3Drivers(s);
@@ -393,7 +406,7 @@ function SubstationPopup({ station: s, onClose, allData }) {
               </div>
             );
           })()}
-
+ 
           {/* Criticality breakdown */}
           <div style={{ background: "#0a1018", borderRadius: 10, padding: "14px 16px", border: "1px solid #141e2e" }}>
             <SL>Criticality Breakdown</SL>
@@ -411,7 +424,7 @@ function SubstationPopup({ station: s, onClose, allData }) {
               ))}
             </div>
           </div>
-
+ 
           {/* Weather */}
           <div style={{ background: "#0a1018", borderRadius: 10, padding: "14px 16px", border: "1px solid #141e2e" }}>
             <SL>Weather — {getDate(s)}</SL>
@@ -442,7 +455,7 @@ function SubstationPopup({ station: s, onClose, allData }) {
               </div>
             </div>
           </div>
-
+ 
           {/* Hazards */}
           <div style={{ background: "#0a1018", borderRadius: 10, padding: "14px 16px", border: "1px solid #141e2e" }}>
             <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8 }}>
@@ -454,7 +467,7 @@ function SubstationPopup({ station: s, onClose, allData }) {
               {hazards.map(h => <HazardSlider key={h.name} {...h} />)}
             </div>
           </div>
-
+ 
           {/* Risk reasons */}
           {reasons.length > 0 && (
             <div>
@@ -475,10 +488,10 @@ function SubstationPopup({ station: s, onClose, allData }) {
       </div>
     </div>
   );
-
+ 
   return createPortal(content, document.body);
 }
-
+ 
 // ═══════════════════════════════════════════════════════════════
 // SHARED MAP
 // ═══════════════════════════════════════════════════════════════
@@ -492,24 +505,24 @@ function useMapHover() {
   }, []);
   return { hovered: h, hoverPos: p, handleHover: cb };
 }
-
+ 
 function StationMarkers({ data, onSelect, onHover, hovered, supplyWKT }) {
   const map = useMap();
   useMapEvents({
     move: () => { if (hovered) onHover(hovered, map); },
     zoom: () => { if (hovered) onHover(hovered, map); },
   });
-
+ 
   const valid = data.filter(s =>
     s.station_name != null &&
     typeof s.lat === "number" && !isNaN(s.lat) &&
     typeof s.lon === "number" && !isNaN(s.lon)
   );
-
+ 
   const polys = supplyWKT ? parseWKT(supplyWKT) : [];
   const streetLines = supplyWKT ? parseWKTLines(supplyWKT) : [];
   const sc = hovered ? rc(hovered.risk_class) : "#5eaaff";
-
+ 
   return (<>
     {valid.filter(s => s.type_of_installation?.includes("AT")).map((s, i, a) =>
       a.slice(i + 1).filter(t => Math.hypot(t.lat - s.lat, t.lon - s.lon) < 1.2).map((t, j) =>
@@ -536,15 +549,15 @@ function StationMarkers({ data, onSelect, onHover, hovered, supplyWKT }) {
     ))}
   </>);
 }
-
+ 
 function StationMap({ data, onSelect, showSupply, extraTooltip, mapHeight }) {
   const { hovered, hoverPos, handleHover } = useMapHover();
   const supplyWkt = useSupplyWkt(showSupply ? hovered : null);
   const h = mapHeight || "100%";
   return (
-    <div style={{ position: "relative", width: "100%", height: h, minHeight: 460, borderRadius: 10, overflow: "hidden", border: "1px solid #141e2e" }}>
+    <div style={{ position: "relative", width: "100%", height: h, minHeight: 300, borderRadius: 10, overflow: "hidden", border: "1px solid #141e2e" }}>
       <style>{LEAFLET_CSS}</style>
-      <MapContainer center={MAP_CENTER} zoom={MAP_ZOOM} scrollWheelZoom style={{ width: "100%", height: "100%", minHeight: 460 }}>
+      <MapContainer center={MAP_CENTER} zoom={MAP_ZOOM} scrollWheelZoom style={{ width: "100%", height: "100%", minHeight: 300 }}>
         <TileLayer url={TILE_URL} attribution={TILE_ATTR} />
         <StationMarkers
           data={data}
@@ -576,7 +589,7 @@ function StationMap({ data, onSelect, showSupply, extraTooltip, mapHeight }) {
     </div>
   );
 }
-
+ 
 // ═══════════════════════════════════════════════════════════════
 // TAB VIEWS
 // ═══════════════════════════════════════════════════════════════
@@ -587,7 +600,8 @@ function RiskMapView({ data, searchTerm, allData }) {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [activeRisk, setActiveRisk] = useState("high");
   const listRef = useRef(null);
-
+  const isMobile = useIsMobile();
+ 
   const filtered = useMemo(() => {
     if (!searchTerm) return data;
     const q = searchTerm.toLowerCase();
@@ -596,7 +610,7 @@ function RiskMapView({ data, searchTerm, allData }) {
       s.installation_code?.toLowerCase().includes(q)
     );
   }, [data, searchTerm]);
-
+ 
   // Group all data (unfiltered) by risk class, sorted by CI desc
   const riskGroups = useMemo(() => {
     return Object.fromEntries(
@@ -608,28 +622,28 @@ function RiskMapView({ data, searchTerm, allData }) {
       ])
     );
   }, [data]);
-
+ 
   const riskCounts = Object.fromEntries(
     RISK_ORDER.map(r => [r, riskGroups[r]?.length || 0])
   );
-
+ 
   // Scroll list to top when switching risk tab
   useEffect(() => {
     if (listRef.current) listRef.current.scrollTop = 0;
   }, [activeRisk]);
-
+ 
   const handleSelect = useCallback((s) => {
     setSelected(s);
   }, []);
-
+ 
   const handleClose = useCallback(() => setSelected(null), []);
-
+ 
   const activeList = riskGroups[activeRisk] || [];
-
+ 
   return (
-    <div style={{ display: "flex", height: "calc(100vh - 160px)", minHeight: 500, gap: 12 }}>
-      {/* ── Map: 3/4 ── */}
-      <div style={{ flex: sidebarOpen ? "3 1 0" : "1 1 0", minWidth: 0, transition: "flex 0.25s ease" }}>
+    <div style={{ display: "flex", flexDirection: isMobile ? "column" : "row", height: isMobile ? "auto" : "calc(100vh - 160px)", minHeight: isMobile ? "auto" : 500, gap: 12 }}>
+      {/* ── Map ── */}
+      <div style={{ flex: isMobile ? "none" : (sidebarOpen ? "3 1 0" : "1 1 0"), minWidth: 0, transition: "flex 0.25s ease", height: isMobile ? "50vh" : "auto", minHeight: isMobile ? 300 : "auto" }}>
         <StationMap
           data={filtered}
           onSelect={handleSelect}
@@ -637,7 +651,7 @@ function RiskMapView({ data, searchTerm, allData }) {
           mapHeight="100%"
         />
       </div>
-
+ 
       {/* ── Sidebar toggle button ── */}
       <button
         onClick={() => setSidebarOpen(v => !v)}
@@ -645,8 +659,8 @@ function RiskMapView({ data, searchTerm, allData }) {
         style={{
           alignSelf: "center",
           flexShrink: 0,
-          width: 20,
-          height: 56,
+          width: isMobile ? 56 : 20,
+          height: isMobile ? 20 : 56,
           background: "#0a1018",
           border: "1px solid #1a2a3d",
           borderRadius: 5,
@@ -657,17 +671,19 @@ function RiskMapView({ data, searchTerm, allData }) {
           justifyContent: "center",
           fontSize: 11,
           padding: 0,
+          transform: isMobile ? "rotate(90deg)" : "none",
         }}
       >
         {sidebarOpen ? "›" : "‹"}
       </button>
-
-      {/* ── Sidebar: 1/4 ── */}
+ 
+      {/* ── Sidebar ── */}
       {sidebarOpen && (
         <div style={{
-          flex: "1 1 0",
-          minWidth: 240,
-          maxWidth: 340,
+          flex: isMobile ? "none" : "1 1 0",
+          minWidth: isMobile ? "auto" : 240,
+          maxWidth: isMobile ? "none" : 340,
+          maxHeight: isMobile ? 300 : "none",
           display: "flex",
           flexDirection: "column",
           background: "#0a1018",
@@ -680,7 +696,7 @@ function RiskMapView({ data, searchTerm, allData }) {
             <div style={{ fontSize: 9, color: "#4a5a6e", fontWeight: 700, letterSpacing: 1, textTransform: "uppercase", fontFamily: mono, marginBottom: 10 }}>
               Substations by Risk
             </div>
-
+ 
             {/* Risk class tabs */}
             <div style={{ display: "flex", gap: 0, borderBottom: "1px solid #141e2e" }}>
               {RISK_ORDER.map(r => {
@@ -715,7 +731,7 @@ function RiskMapView({ data, searchTerm, allData }) {
               })}
             </div>
           </div>
-
+ 
           {/* Station list — scrollable */}
           <div ref={listRef} style={{ flex: 1, overflowY: "auto", padding: "6px 0" }}>
             {activeList.length === 0 ? (
@@ -745,7 +761,7 @@ function RiskMapView({ data, searchTerm, allData }) {
                     <div style={{ fontSize: 11, fontWeight: 700, color: "#d0d8e4", marginBottom: 5, lineHeight: 1.3 }}>
                       {s.station_name}
                     </div>
-
+ 
                     {/* Stats row */}
                     <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "3px 10px" }}>
                       <Stat label="Risk" value={<RiskBadge riskClass={s.risk_class} small />} raw />
@@ -758,20 +774,20 @@ function RiskMapView({ data, searchTerm, allData }) {
               })
             )}
           </div>
-
+ 
           {/* Footer count */}
           <div style={{ padding: "8px 14px", borderTop: "1px solid #141e2e", flexShrink: 0, fontSize: 9, color: "#3a4a5e", fontFamily: mono }}>
             {activeList.length} station{activeList.length !== 1 ? "s" : ""} · click to open detail
           </div>
         </div>
       )}
-
+ 
       {/* Popup — rendered via portal directly from this component */}
       {selected && <SubstationPopup station={selected} onClose={handleClose} allData={allData} />}
     </div>
   );
 }
-
+ 
 // Tiny inline stat helper for the sidebar list
 function Stat({ label, value, color, raw }) {
   return (
@@ -781,7 +797,7 @@ function Stat({ label, value, color, raw }) {
     </div>
   );
 }
-
+ 
 // ── SHARED ANALYTICS HELPERS (extracted from HistoricalView) ──────
 function tagCause(r) {
   const fg = num(r.fg), fgExt = num(r.fg_extreme_indicator);
@@ -809,13 +825,13 @@ const CAUSE_META = {
   other: { label: "Other", color: "#4a5a6e" },
 };
 const CAUSE_KEYS = ["wind", "rain", "compound", "heat", "cold", "other"];
-
+ 
 // ── DONUT CHART (inline SVG) ─────────────────────────────────────
 function DonutChart({ segments, centerValue, centerLabel, size = 120 }) {
   const [hoverIdx, setHoverIdx] = useState(null);
   const total = segments.reduce((a, s) => a + s.value, 0);
   const cx = size / 2, cy = size / 2, r = size * 0.38, sw = size * 0.12;
-
+ 
   let angle = -90;
   const paths = segments.map((seg, i) => {
     if (total === 0) return null;
@@ -846,7 +862,7 @@ function DonutChart({ segments, centerValue, centerLabel, size = 120 }) {
       />
     );
   });
-
+ 
   return (
     <div style={{ position: "relative", display: "inline-flex", flexDirection: "column", alignItems: "center" }}>
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
@@ -879,22 +895,22 @@ function DonutChart({ segments, centerValue, centerLabel, size = 120 }) {
     </div>
   );
 }
-
+ 
 // ── WEATHER RANGE SLIDER (total range + 30d band + forecast dot) ──
 function WeatherRangeSlider({ label, unit, totalMin, totalMax, rangeMin, rangeMax, forecast }) {
   const [hov, setHov] = useState(false);
   const span = totalMax - totalMin;
   if (span <= 0) return null;
-
+ 
   const toPct = v => Math.min(Math.max((v - totalMin) / span, 0), 1) * 100;
   const bandLeft = toPct(rangeMin);
   const bandRight = toPct(rangeMax);
   const dotPct = toPct(forecast);
-
+ 
   // Color logic: red if forecast exceeds 30d range (above OR below), blue if within range
   const outsideRange = forecast > rangeMax || forecast < rangeMin;
   const valColor = outsideRange ? "#ff2d2d" : "#5eaaff";
-
+ 
   return (
     <div
       style={{ padding: "6px 0" }}
@@ -940,7 +956,7 @@ function WeatherRangeSlider({ label, unit, totalMin, totalMax, rangeMin, rangeMa
     </div>
   );
 }
-
+ 
 // ── HAZARD SLIDER (hover to reveal value) ────────────────────────
 function HazardSlider({ name, value, icon }) {
   const [hov, setHov] = useState(false);
@@ -953,7 +969,7 @@ function HazardSlider({ name, value, icon }) {
     : value > 0
     ? "linear-gradient(90deg, #5eaaff, #82c4ff)"
     : "linear-gradient(90deg, #1a2a3d, #1a2a3d)";
-
+ 
   return (
     <div
       style={{ display: "flex", alignItems: "center", gap: 8, padding: "5px 0", cursor: "default" }}
@@ -996,7 +1012,7 @@ function HazardSlider({ name, value, icon }) {
     </div>
   );
 }
-
+ 
 // ── WEATHER CONDITION ICON (Apple-style) ─────────────────────────
 function WeatherIcon({ station, size = 72 }) {
   const rain = num(station.rain_sum);
@@ -1004,13 +1020,13 @@ function WeatherIcon({ station, size = 72 }) {
   const temp = num(station.tx);
   const hu = num(station.hu);
   const tn = num(station.tn);
-
+ 
   let condition = "sun";
   if (tn < 0 || (temp < 3 && rain > 0)) condition = "snow";
   else if (rain > 15 && wind > 4) condition = "thunderstorm";
   else if (rain > 3) condition = "rain";
   else if (hu > 80 || rain > 0) condition = "cloudy";
-
+ 
   const icons = {
     sun: (
       <svg viewBox="0 0 80 80" width={size} height={size}>
@@ -1088,14 +1104,14 @@ function WeatherIcon({ station, size = 72 }) {
       </svg>
     ),
   };
-
+ 
   return (
     <div style={{ display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
       {icons[condition]}
     </div>
   );
 }
-
+ 
 // ── METEOALARM MOCK DATA ─────────────────────────────────────────
 // function WeatherView({ data, allData, dates, onSelect, searchTerm }) {
 //   const [meteoAlarms, setMeteoAlarms] = useState([]);
@@ -1106,24 +1122,25 @@ function WeatherIcon({ station, size = 72 }) {
 //       .catch(() => setMeteoAlarms([]));
 //   }, []);
   const SEVERITY_COLORS = { red: "#ff2d2d", orange: "#ff7a2d", yellow: "#ffc42d" };
-
+ 
 // ── ANALYTICS ───────────────────────────────────────────────────────
 function AnalyticsView({ data, historyData }) {
+  const isMobile = useIsMobile();
   const totalPop = data.reduce((a, s) => a + num(s.population_served), 0);
   const avgCI = data.length ? data.reduce((a, s) => a + num(s.criticality_index), 0) / data.length : 0;
   const avgDensity = data.length ? data.reduce((a, s) => a + num(s.substation_density_5km), 0) / data.length : 0;
   const avgEnt = data.length ? data.reduce((a, s) => a + num(s.ent_score), 0) / data.length : 0;
-
+ 
   const riskCounts = Object.fromEntries(RISK_ORDER.map(r => [r, data.filter(s => s.risk_class?.toLowerCase() === r).length]));
   const riskDist = RISK_ORDER.map(r => ({ label: r, count: riskCounts[r], color: RISK_COLORS[r] }));
-
+ 
   // ── Population, Enterprise & Critical Infra by risk class ──
   const popByRisk = RISK_ORDER.map(r => ({
     label: RISK_LABEL[r], color: RISK_COLORS[r],
     value: Math.round(data.filter(s => s.risk_class?.toLowerCase() === r).reduce((a, s) => a + num(s.population_served), 0)),
   }));
   const popMediumPlus = popByRisk.filter(p => ["High", "Elevated", "Medium"].includes(p.label)).reduce((a, p) => a + p.value, 0);
-
+ 
   // Enterprise: uses enterprise_count field (placeholder — will be populated later)
   const entByRisk = RISK_ORDER.map(r => ({
     label: RISK_LABEL[r], color: RISK_COLORS[r],
@@ -1131,7 +1148,7 @@ function AnalyticsView({ data, historyData }) {
   }));
   const entMediumPlus = entByRisk.filter(p => ["High", "Elevated", "Medium"].includes(p.label)).reduce((a, p) => a + p.value, 0);
   const totalEnt = entByRisk.reduce((a, p) => a + p.value, 0);
-
+ 
   // Critical Infrastructure: uses poi_count field (placeholder — will be populated later)
   const poiByRisk = RISK_ORDER.map(r => ({
     label: RISK_LABEL[r], color: RISK_COLORS[r],
@@ -1139,7 +1156,7 @@ function AnalyticsView({ data, historyData }) {
   }));
   const poiMediumPlus = poiByRisk.filter(p => ["High", "Elevated", "Medium"].includes(p.label)).reduce((a, p) => a + p.value, 0);
   const totalPoi = poiByRisk.reduce((a, p) => a + p.value, 0);
-
+ 
   // ── Historical analytics (cause breakdown, event/calm, peak month) ──
   const histDerived = useMemo(() => {
     if (!historyData || !historyData.length) return null;
@@ -1153,9 +1170,9 @@ function AnalyticsView({ data, historyData }) {
     const eventRows = historyData.filter(isEventRow);
     const calmRows = historyData.filter(r => !isEventRow(r));
     if (!eventRows.length) return null;
-
+ 
     const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-
+ 
     // Peak month
     const monthCounts = Array(12).fill(0);
     eventRows.forEach(r => {
@@ -1164,19 +1181,19 @@ function AnalyticsView({ data, historyData }) {
     });
     const peakMoIdx = monthCounts.reduce((bI, v, i, a) => v > a[bI] ? i : bI, 0);
     const peakMonth = MONTHS[peakMoIdx];
-
+ 
     // Dominant cause
     const causeCounts = {};
     eventRows.forEach(r => { const c = tagCause(r); causeCounts[c] = (causeCounts[c] || 0) + 1; });
     const dominantCause = Object.entries(causeCounts).sort(([, a], [, b]) => b - a)[0]?.[0] || "—";
-
+ 
     // Cause breakdown totals for visual bar
     const causeData = CAUSE_KEYS.map(k => ({
       key: k, label: CAUSE_META[k].label, color: CAUSE_META[k].color,
       count: causeCounts[k] || 0,
     }));
     const maxCause = Math.max(...causeData.map(c => c.count), 1);
-
+ 
     // Event vs calm comparison
     const avg = arr => arr.length ? +(arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(1) : 0;
     const wE = { fg: [], rr: [], hu: [], tg: [] };
@@ -1190,20 +1207,20 @@ function AnalyticsView({ data, historyData }) {
       { label: "Temp (°C)", event: avg(wE.tg), calm: avg(wC.tg) },
     ];
     const maxCompare = Math.max(...compare.flatMap(c => [c.event, c.calm]), 1);
-
+ 
     return { totalEvents: eventRows.length, totalCalm: calmRows.length, peakMonth, dominantCause, causeData, maxCause, compare, maxCompare, monthCounts, MONTHS };
   }, [historyData]);
-
+ 
   // ── Sorted lists for scrollable tables ──
   const popSorted = useMemo(() => [...data].sort((a, b) => num(b.population_served) - num(a.population_served)), [data]);
   const entSorted = useMemo(() => [...data].sort((a, b) => num(b.ent_score) - num(a.ent_score)), [data]);
   const poiSorted = useMemo(() => [...data].sort((a, b) => num(b.poi_score) - num(a.poi_score)), [data]);
-
+ 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 14, overflow: "auto", paddingBottom: 8 }}>
-
+ 
       {/* ── KPI Row ── */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(6, 1fr)", gap: 10 }}>
+      <div style={{ display: "grid", gridTemplateColumns: isMobile ? "repeat(2, 1fr)" : "repeat(6, 1fr)", gap: 10 }}>
         {[
           { l: "Substations", v: data.length, c: "#e4eaf0", sub: "total monitored" },
           { l: "High Risk", v: riskCounts.high, c: RISK_COLORS.high, sub: `${data.length ? ((riskCounts.high / data.length) * 100).toFixed(0) : 0}% of network` },
@@ -1219,15 +1236,15 @@ function AnalyticsView({ data, historyData }) {
           </Panel>
         ))}
       </div>
-
+ 
       {/* ── Risk Exposure Section ── */}
       <div>
         <div style={{ fontSize: 11, fontWeight: 700, color: "#e4eaf0", letterSpacing: -0.2, marginBottom: 10, display: "flex", alignItems: "center", gap: 8 }}>
           <span style={{ width: 3, height: 14, borderRadius: 2, background: "#5eaaff" }} />
           Risk Exposure by Category
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 12 }}>
-
+        <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr 1fr", gap: 12 }}>
+ 
           {/* Population */}
           <Panel style={{ padding: "16px 18px" }}>
             <SL>Population</SL>
@@ -1249,7 +1266,7 @@ function AnalyticsView({ data, historyData }) {
               />
             </div>
           </Panel>
-
+ 
           {/* Enterprise */}
           <Panel style={{ padding: "16px 18px" }}>
             <SL>Enterprise</SL>
@@ -1272,7 +1289,7 @@ function AnalyticsView({ data, historyData }) {
             </div>
             {totalEnt === 0 && <div style={{ fontSize: 8, color: "#3a4a5e", fontFamily: mono, marginTop: 6, fontStyle: "italic" }}></div>}
           </Panel>
-
+ 
           {/* Critical Infrastructure */}
           <Panel style={{ padding: "16px 18px" }}>
             <SL>Critical Infrastructure</SL>
@@ -1297,9 +1314,9 @@ function AnalyticsView({ data, historyData }) {
           </Panel>
         </div>
       </div>
-
+ 
       {/* ── Network Profile + Disturbance Reasons ── */}
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
+      <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: 14 }}>
         {/* Left: Network Profile */}
         <Panel style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           <div style={{ fontSize: 11, fontWeight: 700, color: "#e4eaf0", letterSpacing: -0.2, display: "flex", alignItems: "center", gap: 8 }}>
@@ -1324,14 +1341,14 @@ function AnalyticsView({ data, historyData }) {
             ))}
           </div>
         </Panel>
-
+ 
         {/* Right: Disturbance Reasons */}
         <Panel style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           <div style={{ fontSize: 11, fontWeight: 700, color: "#e4eaf0", letterSpacing: -0.2, display: "flex", alignItems: "center", gap: 8 }}>
             <span style={{ width: 3, height: 14, borderRadius: 2, background: "#ff7a2d" }} />
             Disturbance Reasons
           </div>
-
+ 
           {histDerived ? (
             <>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
@@ -1344,7 +1361,7 @@ function AnalyticsView({ data, historyData }) {
                   <div style={{ fontSize: 15, fontWeight: 700, color: CAUSE_META[histDerived.dominantCause]?.color || "#6b7a8e", fontFamily: mono }}>{CAUSE_META[histDerived.dominantCause]?.label || histDerived.dominantCause}</div>
                 </div>
               </div>
-
+ 
               {/* Cause breakdown bars */}
               <div>
                 <div style={{ fontSize: 8, color: "#4a5a6e", fontWeight: 700, letterSpacing: 0.8, textTransform: "uppercase", fontFamily: mono, marginBottom: 6 }}>Cause Breakdown</div>
@@ -1358,7 +1375,7 @@ function AnalyticsView({ data, historyData }) {
                   </div>
                 ))}
               </div>
-
+ 
               {/* Event vs Calm comparison */}
               <div>
                 <div style={{ fontSize: 8, color: "#4a5a6e", fontWeight: 700, letterSpacing: 0.8, textTransform: "uppercase", fontFamily: mono, marginBottom: 6 }}>
@@ -1394,9 +1411,9 @@ function AnalyticsView({ data, historyData }) {
           )}
         </Panel>
       </div>
-
+ 
       {/* ── Scrollable Tables Row ── */}
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 14 }}>
+      <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr 1fr", gap: 14 }}>
         {/* Population */}
         <Panel style={{ padding: 0, display: "flex", flexDirection: "column", maxHeight: 340 }}>
           <div style={{ padding: "12px 16px 8px", borderBottom: "1px solid #141e2e", flexShrink: 0 }}>
@@ -1425,7 +1442,7 @@ function AnalyticsView({ data, historyData }) {
             </table>
           </div>
         </Panel>
-
+ 
         {/* Enterprise */}
         <Panel style={{ padding: 0, display: "flex", flexDirection: "column", maxHeight: 340 }}>
           <div style={{ padding: "12px 16px 8px", borderBottom: "1px solid #141e2e", flexShrink: 0 }}>
@@ -1452,7 +1469,7 @@ function AnalyticsView({ data, historyData }) {
             </table>
           </div>
         </Panel>
-
+ 
         {/* Critical Infrastructure */}
         <Panel style={{ padding: 0, display: "flex", flexDirection: "column", maxHeight: 340 }}>
           <div style={{ padding: "12px 16px 8px", borderBottom: "1px solid #141e2e", flexShrink: 0 }}>
@@ -1480,9 +1497,9 @@ function AnalyticsView({ data, historyData }) {
           </div>
         </Panel>
       </div>
-
+ 
       {/* ── Scatter Charts ── */}
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
+      <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: 14 }}>
         <Panel>
           <SL>Criticality Index vs Hazard Exposure</SL>
           <div style={{ position: "relative", height: 180, marginLeft: 40, marginBottom: 20 }}>
@@ -1495,7 +1512,7 @@ function AnalyticsView({ data, historyData }) {
             ))}
           </div>
         </Panel>
-
+ 
         <Panel>
           <SL>Population Served vs Weather Risk</SL>
           <div style={{ position: "relative", height: 180, marginLeft: 40, marginBottom: 20 }}>
@@ -1523,9 +1540,10 @@ function AnalyticsView({ data, historyData }) {
     </div>
   );
 }
-
+ 
 // ── WEATHER & HAZARDS ────────────────────────────────────────────────
 function WeatherView({ data, allData, dates, onSelect, searchTerm }) {
+  const isMobile = useIsMobile();
   const [meteoAlarms, setMeteoAlarms] = useState([]);
     useEffect(() => {
       fetch(assetUrl("data/meteoalarm.json"))
@@ -1533,10 +1551,10 @@ function WeatherView({ data, allData, dates, onSelect, searchTerm }) {
         .then(setMeteoAlarms)
         .catch(() => setMeteoAlarms([]));
     }, []);
-
+ 
   const { hovered, hoverPos, handleHover } = useMapHover();
   const supplyWkt = useSupplyWkt(hovered);
-
+ 
   // Filter by search
   const filtered = useMemo(() => {
     if (!searchTerm) return data;
@@ -1546,10 +1564,10 @@ function WeatherView({ data, allData, dates, onSelect, searchTerm }) {
       s.installation_code?.toLowerCase().includes(q)
     );
   }, [data, searchTerm]);
-
+ 
   // Forecast data = latest date (what's shown on map)
   const vd = filtered;
-
+ 
   // Past data per station (all dates except the latest) for 30-day range bands
   const pastByStation = useMemo(() => {
     if (dates.length <= 1) return {};
@@ -1563,7 +1581,7 @@ function WeatherView({ data, allData, dates, onSelect, searchTerm }) {
     });
     return byS;
   }, [allData, dates]);
-
+ 
   // Total historical ranges across ALL data (defines the full slider length)
   const totalRanges = useMemo(() => {
     const fields = ["tg", "tx", "fg", "hu", "rain_sum"];
@@ -1587,13 +1605,13 @@ function WeatherView({ data, allData, dates, onSelect, searchTerm }) {
     result.rain_sum.min = 0;
     return result;
   }, [allData]);
-
+ 
   // Active station from forecast data
   const activeStation = useMemo(() => {
     if (!hovered) return null;
     return vd.find(s => s.station_name === hovered.station_name) || hovered;
   }, [hovered, vd]);
-
+ 
   // 30-day range for the active station
   const stationPastRange = useMemo(() => {
     if (!activeStation) return null;
@@ -1610,9 +1628,9 @@ function WeatherView({ data, allData, dates, onSelect, searchTerm }) {
     });
     return result;
   }, [activeStation, pastByStation]);
-
+ 
   const hazards = activeStation ? getHazards(activeStation) : [];
-
+ 
   // Helper: build slider props for a field
   const sliderProps = (field, label, unit) => {
     const forecast = Number(fmt(activeStation[field], field === "hu" ? 0 : 1));
@@ -1626,10 +1644,10 @@ function WeatherView({ data, allData, dates, onSelect, searchTerm }) {
       forecast,
     };
   };
-
+ 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 10, height: "calc(100vh - 160px)", minHeight: 500 }}>
-
+    <div style={{ display: "flex", flexDirection: "column", gap: 10, height: isMobile ? "auto" : "calc(100vh - 160px)", minHeight: isMobile ? "auto" : 500 }}>
+ 
       {/* MeteoAlarm Warnings Banner */}
       <div style={{
         background: "#0a1018", borderRadius: 8, border: "1px solid #141e2e",
@@ -1664,11 +1682,11 @@ function WeatherView({ data, allData, dates, onSelect, searchTerm }) {
           ))}
         </div>
       </div>
-
+ 
       {/* Map + Side Panel */}
-      <div style={{ display: "grid", gridTemplateColumns: "3fr 4fr", gap: 14, flex: 1, minHeight: 0 }}>
-        {/* Map (narrower) */}
-        <div style={{ position: "relative", borderRadius: 10, overflow: "hidden", border: "1px solid #141e2e", height: "100%" }}>
+      <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "3fr 4fr", gap: 14, flex: isMobile ? "none" : 1, minHeight: 0 }}>
+        {/* Map */}
+        <div style={{ position: "relative", borderRadius: 10, overflow: "hidden", border: "1px solid #141e2e", height: isMobile ? "40vh" : "100%", minHeight: isMobile ? 280 : "auto" }}>
           <style>{LEAFLET_CSS}</style>
           <MapContainer center={MAP_CENTER} zoom={MAP_ZOOM} scrollWheelZoom style={{ width: "100%", height: "100%" }}>
             <TileLayer url={TILE_URL} attribution={TILE_ATTR} />
@@ -1689,9 +1707,9 @@ function WeatherView({ data, allData, dates, onSelect, searchTerm }) {
           )}
           <MapLegend />
         </div>
-
-        {/* Side panel (wider) */}
-        <div style={{ display: "flex", flexDirection: "column", height: "100%", overflow: "hidden" }}>
+ 
+        {/* Side panel */}
+        <div style={{ display: "flex", flexDirection: "column", height: isMobile ? "auto" : "100%", maxHeight: isMobile ? "60vh" : "none", overflow: "hidden" }}>
           <Panel style={{ flex: 1, overflow: "auto", display: "flex", flexDirection: "column" }}>
             {activeStation ? (
               <>
@@ -1710,7 +1728,7 @@ function WeatherView({ data, allData, dates, onSelect, searchTerm }) {
                     <RiskBadge riskClass={activeStation.risk_class} />
                   </div>
                 </div>
-
+ 
                 {/* Weather section: Large icon + integrated range sliders */}
                 <div style={{ marginBottom: 8 }}>
                   <SL>Weather Forecast — {getDate(activeStation)}</SL>
@@ -1740,7 +1758,7 @@ function WeatherView({ data, allData, dates, onSelect, searchTerm }) {
                   }}>
                     <WeatherIcon station={activeStation} size={80} />
                   </div>
-
+ 
                   {/* Integrated range sliders */}
                   <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 2 }}>
                     <WeatherRangeSlider {...sliderProps("tg", "Avg Temp", "°C")} />
@@ -1750,7 +1768,7 @@ function WeatherView({ data, allData, dates, onSelect, searchTerm }) {
                     <WeatherRangeSlider {...sliderProps("hu", "Humidity", "%")} />
                   </div>
                 </div>
-
+ 
                 {/* Hazard sliders */}
                 <div style={{ borderTop: "1px solid #141e2e", paddingTop: 12 }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
@@ -1782,7 +1800,7 @@ function WeatherView({ data, allData, dates, onSelect, searchTerm }) {
     </div>
   );
 }
-
+ 
 // ── METHODOLOGY ──────────────────────────────────────────────────────
 function MethodologyView() {
   const sections = [
@@ -1842,7 +1860,7 @@ function MethodologyView() {
       content: `This dashboard was developed as part of a master thesis at Catolica Lisbon School of Business and Economics. Data usage is subject to the respective data provider terms. Model outputs are for research and planning support purposes only and should not replace operational engineering judgment.\n\nFull methodology documentation, training code, and evaluation notebooks will be made available in the project repository (link TBD). Contact: s-tbajramaj@ucp.pt.`,
     },
   ];
-
+ 
   return (
     <div style={{ maxWidth: 860, margin: "0 auto", paddingBottom: 32 }}>
       {/* Hero */}
@@ -1861,7 +1879,7 @@ function MethodologyView() {
           ))}
         </div>
       </div>
-
+ 
       {/* Sections */}
       {sections.map((sec, i) => (
         <div key={i} style={{ background: "#0a1018", borderRadius: 10, padding: "22px 26px", marginBottom: 14, border: "1px solid #141e2e", borderLeft: `3px solid ${sec.color}` }}>
@@ -1889,7 +1907,7 @@ function MethodologyView() {
           )}
         </div>
       ))}
-
+ 
       {/* Footer note */}
       <div style={{ textAlign: "center", fontSize: 10, color: "#3a4a5e", fontFamily: mono, padding: "12px 0" }}>
         ⚠ This dashboard is for research purposes only. Outputs should not replace operational engineering decisions.
@@ -1897,7 +1915,7 @@ function MethodologyView() {
     </div>
   );
 }
-
+ 
 // ═══════════════════════════════════════════════════════════════
 // SHARED CSV PARSER
 // ═══════════════════════════════════════════════════════════════
@@ -1912,7 +1930,7 @@ function parseCSV(text) {
     return o;
   });
 }
-
+ 
 // ═══════════════════════════════════════════════════════════════
 // UPLOAD BUTTON
 // ═══════════════════════════════════════════════════════════════
@@ -1926,7 +1944,7 @@ function UploadBtn({ onLoad }) {
     </>
   );
 }
-
+ 
 // ═══════════════════════════════════════════════════════════════
 // ROOT APP
 // ═══════════════════════════════════════════════════════════════
@@ -1936,7 +1954,7 @@ const TABS = [
   { id: "weather", label: "Weather & Hazards", icon: "⚡" },
   { id: "methodology", label: "Methodology", icon: "◧" },
 ];
-
+ 
 export default function App() {
   const [tab, setTab] = useState("map");
   const [allData, setAllData] = useState([]);
@@ -1947,7 +1965,8 @@ export default function App() {
   const [source, setSource] = useState("loading");
   const [time, setTime] = useState(new Date());
   const [historyData, setHistoryData] = useState([]);
-
+  const isMobile = useIsMobile();
+ 
   // Load historical disturbance dataset from public/history.csv
   useEffect(() => {
     (async () => {
@@ -1958,7 +1977,7 @@ export default function App() {
       } catch (e) {}
     })();
   }, []);
-
+ 
   useEffect(() => {
     (async () => {
       // Try split format first
@@ -1995,9 +2014,9 @@ export default function App() {
       } catch (e) { setSource("empty"); }
     })();
   }, []);
-
+ 
   useEffect(() => { const iv = setInterval(() => setTime(new Date()), 1000); return () => clearInterval(iv); }, []);
-
+ 
   const data = useMemo(() => {
     if (!selDate || !allData.length) {
       const byS = {};
@@ -2010,7 +2029,7 @@ export default function App() {
     allData.forEach(r => { const k = r.station_name; if (!byS[k] || r.date > byS[k].date) byS[k] = r; });
     return Object.values(byS);
   }, [allData, selDate]);
-
+ 
   const handleCSV = (rows) => {
     rows.forEach(r => { if (!r.date && r.forecast_date) r.date = r.forecast_date; });
     setAllData(rows);
@@ -2019,72 +2038,76 @@ export default function App() {
     setSelDate(ds.length > 0 ? ds[ds.length - 1] : null);
     setSource("csv");
   };
-
+ 
   const handleSelect = useCallback(s => setSelected(s), []);
   const handleClose = useCallback(() => setSelected(null), []);
-
+ 
   const hiN = data.filter(s => s.risk_class?.toLowerCase() === "high").length;
   const elN = data.filter(s => s.risk_class?.toLowerCase() === "elevated").length;
   const modelRun = dates.length > 0 ? dates[0] : "—";
-
+ 
   if (source === "loading") return (
     <div style={{ width: "100%", height: "100vh", background: "#070d15", display: "flex", alignItems: "center", justifyContent: "center", color: "#4a5a6e", fontFamily: mono }}>
       Loading…
     </div>
   );
-
+ 
   return (
     <div style={{ width: "100%", minHeight: "100vh", background: "#070d15", color: "#dde4ec", fontFamily: "'Inter','Segoe UI',sans-serif", display: "flex", flexDirection: "column" }}>
       <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
+ 
       {/* Header */}
-      <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 20px", borderBottom: "1px solid #141e2e", background: "#0a1018", flexShrink: 0, flexWrap: "wrap", gap: 8 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+      <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: isMobile ? "8px 12px" : "10px 20px", borderBottom: "1px solid #141e2e", background: "#0a1018", flexShrink: 0, flexWrap: "wrap", gap: 8 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: isMobile ? 8 : 14 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <div style={{ width: 7, height: 7, borderRadius: "50%", background: "#3ddc84", boxShadow: "0 0 8px #3ddc8470" }} />
-            <span style={{ fontWeight: 800, fontSize: 14, color: "#e4eaf0" }}>GRID</span>
-            <span style={{ fontWeight: 400, fontSize: 14, color: "#4a5a6e" }}>SENTINEL</span>
+            <span style={{ fontWeight: 800, fontSize: isMobile ? 12 : 14, color: "#e4eaf0" }}>GRID</span>
+            <span style={{ fontWeight: 400, fontSize: isMobile ? 12 : 14, color: "#4a5a6e" }}>SENTINEL</span>
           </div>
-          <span style={{ fontSize: 9, color: "#4a5a6e", fontFamily: mono, background: "#0a1018", padding: "2px 8px", borderRadius: 3, border: "1px solid #1a2a3d" }}>
-            Last Model Run: {modelRun}
-          </span>
+          {!isMobile && (
+            <span style={{ fontSize: 9, color: "#4a5a6e", fontFamily: mono, background: "#0a1018", padding: "2px 8px", borderRadius: 3, border: "1px solid #1a2a3d" }}>
+              Last Model Run: {modelRun}
+            </span>
+          )}
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: isMobile ? 6 : 10, flexWrap: "wrap" }}>
           {dates.length > 0 && (
-            <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
-              <span style={{ fontSize: 9, color: "#4a5a6e", fontFamily: mono, marginRight: 4 }}>Forecast:</span>
+            <div style={{ display: "flex", alignItems: "center", gap: 4, overflowX: "auto", maxWidth: isMobile ? "45vw" : "none" }}>
+              {!isMobile && <span style={{ fontSize: 9, color: "#4a5a6e", fontFamily: mono, marginRight: 4 }}>Forecast:</span>}
               {dates.map(d => (
-                <button key={d} onClick={() => setSelDate(d)} style={{ padding: "4px 10px", borderRadius: 5, fontSize: 10, fontFamily: mono, fontWeight: 600, cursor: "pointer", border: selDate === d ? "1px solid #5eaaff" : "1px solid #1a2a3d", background: selDate === d ? "#5eaaff20" : "transparent", color: selDate === d ? "#5eaaff" : "#4a5a6e" }}>{d}</button>
+                <button key={d} onClick={() => setSelDate(d)} style={{ padding: isMobile ? "3px 7px" : "4px 10px", borderRadius: 5, fontSize: isMobile ? 9 : 10, fontFamily: mono, fontWeight: 600, cursor: "pointer", border: selDate === d ? "1px solid #5eaaff" : "1px solid #1a2a3d", background: selDate === d ? "#5eaaff20" : "transparent", color: selDate === d ? "#5eaaff" : "#4a5a6e", whiteSpace: "nowrap", flexShrink: 0 }}>{d}</button>
               ))}
             </div>
           )}
           {(hiN > 0 || elN > 0) && (
-            <div style={{ padding: "3px 10px", borderRadius: 5, background: "#ff2d2d10", border: "1px solid #ff2d2d25", fontSize: 10, fontFamily: mono, color: "#ff6b6b" }}>
+            <div style={{ padding: "3px 10px", borderRadius: 5, background: "#ff2d2d10", border: "1px solid #ff2d2d25", fontSize: isMobile ? 9 : 10, fontFamily: mono, color: "#ff6b6b", whiteSpace: "nowrap" }}>
               ◈ {hiN} HIGH · {elN} ELEVATED
             </div>
           )}
-          <span style={{ fontSize: 10, color: "#4a5a6e", fontFamily: mono }}>{time.toLocaleTimeString("pt-PT")}</span>
+          {!isMobile && <span style={{ fontSize: 10, color: "#4a5a6e", fontFamily: mono }}>{time.toLocaleTimeString("pt-PT")}</span>}
         </div>
       </header>
-
+ 
       {/* Nav */}
-      <nav style={{ display: "flex", gap: 0, padding: "0 20px", borderBottom: "1px solid #141e2e", background: "#0a1018", flexShrink: 0, alignItems: "center" }}>
-        {TABS.map(t => (
-          <button key={t.id} onClick={() => setTab(t.id)} style={{ padding: "10px 18px", background: "none", border: "none", borderBottom: tab === t.id ? "2px solid #5eaaff" : "2px solid transparent", color: tab === t.id ? "#e4eaf0" : "#4a5a6e", fontSize: 11, fontWeight: 600, cursor: "pointer", display: "flex", alignItems: "center", gap: 7 }}>
-            <span style={{ fontSize: 13 }}>{t.icon}</span>{t.label}
-          </button>
-        ))}
-        <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 8 }}>
-          <div style={{ position: "relative" }}>
-            <input type="text" placeholder="Search substation…" value={search} onChange={e => setSearch(e.target.value)} style={{ background: "#0a1018", border: "1px solid #1a2a3d", borderRadius: 6, padding: "6px 12px 6px 30px", color: "#dde4ec", fontSize: 11, fontFamily: mono, width: 200, outline: "none" }} />
+      <nav style={{ display: "flex", flexDirection: isMobile ? "column" : "row", gap: 0, padding: isMobile ? "0" : "0 20px", borderBottom: "1px solid #141e2e", background: "#0a1018", flexShrink: 0 }}>
+        <div style={{ display: "flex", gap: 0, overflowX: "auto", padding: isMobile ? "0 8px" : 0, alignItems: "center", flex: isMobile ? "none" : 1 }}>
+          {TABS.map(t => (
+            <button key={t.id} onClick={() => setTab(t.id)} style={{ padding: isMobile ? "8px 12px" : "10px 18px", background: "none", border: "none", borderBottom: tab === t.id ? "2px solid #5eaaff" : "2px solid transparent", color: tab === t.id ? "#e4eaf0" : "#4a5a6e", fontSize: isMobile ? 10 : 11, fontWeight: 600, cursor: "pointer", display: "flex", alignItems: "center", gap: 7, whiteSpace: "nowrap", flexShrink: 0 }}>
+              <span style={{ fontSize: 13 }}>{t.icon}</span>{isMobile ? t.label.split(" ")[0] : t.label}
+            </button>
+          ))}
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, padding: isMobile ? "6px 8px" : 0, borderTop: isMobile ? "1px solid #141e2e" : "none", marginLeft: isMobile ? 0 : "auto" }}>
+          <div style={{ position: "relative", flex: isMobile ? 1 : "none" }}>
+            <input type="text" placeholder="Search substation…" value={search} onChange={e => setSearch(e.target.value)} style={{ background: "#0a1018", border: "1px solid #1a2a3d", borderRadius: 6, padding: "6px 12px 6px 30px", color: "#dde4ec", fontSize: 11, fontFamily: mono, width: isMobile ? "100%" : 200, outline: "none" }} />
             <span style={{ position: "absolute", left: 10, top: "50%", transform: "translateY(-50%)", fontSize: 12, color: "#4a5a6e" }}>🔍</span>
           </div>
           <UploadBtn onLoad={handleCSV} />
         </div>
       </nav>
-
+ 
       {/* Main content */}
-      <main style={{ flex: 1, padding: tab === "methodology" ? "20px 24px" : 16, overflow: tab === "methodology" ? "auto" : "visible" }}>
+      <main style={{ flex: 1, padding: tab === "methodology" ? (isMobile ? "12px 10px" : "20px 24px") : (isMobile ? 8 : 16), overflow: tab === "methodology" ? "auto" : "visible" }}>
         {tab === "methodology" ? (
           <MethodologyView />
         ) : data.length === 0 ? (
@@ -2100,17 +2123,17 @@ export default function App() {
           </>
         )}
       </main>
-
+ 
       {/* Popup — rendered via portal, always on top */}
       {selected && <SubstationPopup station={selected} onClose={handleClose} allData={allData} />}
-
+ 
       {/* Footer */}
-      <footer style={{ padding: "12px 24px", borderTop: "1px solid #141e2e", background: "#0a1018", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8, flexShrink: 0 }}>
-        <div style={{ fontSize: 10, color: "#3a4a5e", fontFamily: mono }}>Grid Sentinel PT · Substation Disturbance Risk</div>
-        <div style={{ fontSize: 10, color: "#3a4a5e", fontFamily: mono }}>Data: E-REDES · IPMA · Copernicus ERA5 · OSM · Open-Meteo</div>
-        <div style={{ fontSize: 10, color: "#3a4a5e", fontFamily: mono, width: "100%", textAlign: "center", marginTop: 2 }}>Collaboration: Católica School of Business and Economics · Contact: s-tbajramaj@ucp.pt</div>
+      <footer style={{ padding: isMobile ? "8px 12px" : "12px 24px", borderTop: "1px solid #141e2e", background: "#0a1018", display: "flex", flexDirection: isMobile ? "column" : "row", justifyContent: "space-between", alignItems: isMobile ? "flex-start" : "center", flexWrap: "wrap", gap: isMobile ? 2 : 8, flexShrink: 0 }}>
+        <div style={{ fontSize: isMobile ? 8 : 10, color: "#3a4a5e", fontFamily: mono }}>Grid Sentinel PT · Substation Disturbance Risk</div>
+        <div style={{ fontSize: isMobile ? 8 : 10, color: "#3a4a5e", fontFamily: mono }}>Data: E-REDES · IPMA · Copernicus ERA5 · OSM · Open-Meteo</div>
+        <div style={{ fontSize: isMobile ? 8 : 10, color: "#3a4a5e", fontFamily: mono, width: isMobile ? "auto" : "100%", textAlign: isMobile ? "left" : "center", marginTop: 2 }}>Collaboration: Católica School of Business and Economics · Contact: s-tbajramaj@ucp.pt</div>
       </footer>
-
+ 
       <style>{`
         @keyframes pulse-bg{0%,100%{opacity:1}50%{opacity:.65}}
         *{box-sizing:border-box;margin:0}
@@ -2118,6 +2141,10 @@ export default function App() {
         ::-webkit-scrollbar-track{background:#070d15}
         ::-webkit-scrollbar-thumb{background:#1a2a3d;border-radius:3px}
         input::placeholder{color:#3a4a5e}
+        @media(max-width:767px){
+          .leaflet-control-zoom{display:none!important}
+          nav{-webkit-overflow-scrolling:touch}
+        }
       `}</style>
     </div>
   );
