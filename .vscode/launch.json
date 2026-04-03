@@ -1,0 +1,25 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug in Brave",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:5173",
+      "webRoot": "${workspaceFolder}/src",
+      "runtimeExecutable": "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser"
+    }
+    },
+    {
+      "name": "Debug Python Model",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run_model.py",
+      "args": ["--test"],
+      "console": "integratedTerminal",
+      "env": {
+        "GOOGLE_API_KEY_": "your-key-here"
+      }
+    }
+  ]
+}

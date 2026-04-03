@@ -1,13 +1,13 @@
 # Grid Sentinel PT ⚡
 
-Real-time substation failure probability and risk monitoring for the Portuguese electrical grid.
+Real-time substation disturbance probability and risk monitoring for the Portuguese electrical grid.
 
-![Risk Map](https://img.shields.io/badge/status-active-3ddc84) ![License](https://img.shields.io/badge/license-academic-5eaaff)
+ ![Risk Map](https://img.shields.io/badge/status-active-3ddc84) ![License](https://img.shields.io/badge/license-academic-5eaaff)
 
 ## Features
 
 - **Interactive Risk Map** — Portugal-wide view of substations, color-coded by risk class with hover details
-- **Analytics Dashboard** — KPIs, risk distribution, failure probability ranking, criticality vs. failure scatter plot
+- **Analytics Dashboard** — KPIs, risk distribution, disturbance probability ranking, criticality vs. disturbance scatter plot
 - **Weather & Hazards** — Network-wide hazard exposure (9 natural hazards), weather risk rankings, spatial flags
 - **Criticality Index** — Full table with population/enterprise/POI scores and composite index
 - **Detailed Popups** — Per-station view with gauges, weather, hazard bars, and auto-derived risk reasons

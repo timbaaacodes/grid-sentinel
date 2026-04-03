@@ -954,6 +954,150 @@ def prepare():
     print("      This file is used at runtime by the daily run — it is not generated here.")
 
 
+def fetch_meteoalarm_warnings():
+    """Fetch live MeteoAlarm ATOM/CAP warnings for Portugal and save as JSON."""
+    import requests
+    import xml.etree.ElementTree as ET
+    from datetime import datetime, timezone
+
+    FEED_URL = "https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-portugal"
+
+    print("Fetching MeteoAlarm warnings (ATOM feed)...")
+    try:
+        resp = requests.get(FEED_URL, timeout=30)
+        resp.raise_for_status()
+    except Exception as e:
+        print(f"  ⚠ MeteoAlarm fetch failed: {e}")
+        with open(live("meteoalarm.json"), "w") as f:
+            json.dump([], f)
+        return []
+
+    root = ET.fromstring(resp.content)
+
+    # Namespace map for ATOM + CAP
+    ns = {
+        "atom": "http://www.w3.org/2005/Atom",
+        "cap":  "urn:oasis:names:tc:emergency:cap:1.2",
+    }
+
+    warnings = []
+    for entry in root.findall("atom:entry", ns):
+        entry_id    = entry.findtext("atom:id", "", ns)
+        entry_title = entry.findtext("atom:title", "", ns).strip()
+        entry_updated = entry.findtext("atom:updated", "", ns).strip()
+
+        # The CAP alert may be embedded directly or linked.
+        # MeteoAlarm legacy feeds embed <cap:alert> or inline CAP fields
+        # in the entry. Try both patterns.
+
+        # Pattern A: Full CAP alert embedded inside entry
+        alert = entry.find("cap:alert", ns)
+        if alert is not None:
+            infos = alert.findall("cap:info", ns)
+        else:
+            # Pattern B: CAP info fields directly in entry (flattened)
+            infos = entry.findall("cap:info", ns)
+
+        if not infos:
+            # Pattern C: No CAP — parse from ATOM content/summary
+            summary = entry.findtext("atom:summary", "", ns).strip()
+            if entry_title or summary:
+                warnings.append({
+                    "id":       entry_id,
+                    "severity": "yellow",
+                    "title":    entry_title,
+                    "headline": entry_title,
+                    "description": summary,
+                    "region":   "Portugal",
+                    "onset":    entry_updated,
+                    "expires":  "",
+                })
+            continue
+
+        # Pick English info block, fall back to first
+        info = next(
+            (i for i in infos if (i.findtext("cap:language", "", ns) or "").startswith("en")),
+            infos[0]
+        )
+
+        # Extract severity from awareness_level parameter
+        # Format: "3; orange; Severe" or "2; yellow; Moderate"
+        severity = "yellow"
+        awareness_type_str = ""
+        for param in info.findall("cap:parameter", ns):
+            vname = param.findtext("cap:valueName", "", ns)
+            val   = param.findtext("cap:value", "", ns)
+            if vname == "awareness_level" and val:
+                parts = val.split(";")
+                if len(parts) >= 2:
+                    color = parts[1].strip().lower()
+                    if color in ("red", "orange", "yellow"):
+                        severity = color
+            if vname == "awareness_type" and val:
+                awareness_type_str = val
+
+        # Fallback: map CAP severity to color
+        if severity == "yellow":
+            sev_text = (info.findtext("cap:severity", "", ns) or "").lower()
+            if "extreme" in sev_text:
+                severity = "red"
+            elif "severe" in sev_text:
+                severity = "orange"
+
+        # Region from area/areaDesc
+        areas = [a.findtext("cap:areaDesc", "", ns)
+                 for a in info.findall("cap:area", ns)]
+        region = ", ".join(a for a in areas if a) or "Portugal"
+
+        # EMMA geocodes (useful for mapping to districts)
+        geocodes = []
+        for area in info.findall("cap:area", ns):
+            for gc in area.findall("cap:geocode", ns):
+                vn = gc.findtext("cap:valueName", "", ns)
+                vv = gc.findtext("cap:value", "", ns)
+                if vn == "EMMA_ID" and vv:
+                    geocodes.append(vv)
+
+        warnings.append({
+            "id":             entry_id,
+            "severity":       severity,
+            "title":          info.findtext("cap:event", "", ns)
+                              or info.findtext("cap:headline", "", ns)
+                              or entry_title,
+            "headline":       info.findtext("cap:headline", "", ns) or entry_title,
+            "description":    info.findtext("cap:description", "", ns) or "",
+            "region":         region,
+            "geocodes":       geocodes,
+            "awareness_type": awareness_type_str,
+            "onset":          info.findtext("cap:onset", "", ns) or "",
+            "expires":        info.findtext("cap:expires", "", ns) or "",
+            "sender":         info.findtext("cap:senderName", "", ns) or "",
+            "web":            info.findtext("cap:web", "", ns) or "",
+        })
+
+    # Filter expired warnings
+    now = datetime.now(timezone.utc)
+    active = []
+    for w in warnings:
+        if w.get("expires"):
+            try:
+                exp = datetime.fromisoformat(w["expires"])
+                if exp <= now:
+                    continue
+            except (ValueError, TypeError):
+                pass
+        active.append(w)
+
+    # Sort: red → orange → yellow
+    order = {"red": 0, "orange": 1, "yellow": 2}
+    active.sort(key=lambda w: order.get(w["severity"], 3))
+
+    out_path = live("meteoalarm.json")
+    with open(out_path, "w", encoding="utf-8") as f:
+        json.dump(active, f, ensure_ascii=False, indent=2)
+    print(f"  ✓ {len(active)} active warnings saved → {out_path}")
+    return active
+
 # ═════════════════════════════════════════════════════════════════════════════
 # DAILY RUN
 # ═════════════════════════════════════════════════════════════════════════════
@@ -962,6 +1106,9 @@ def daily_run(test=False):
     print("=" * 60)
     print("DAILY MODEL RUN — v3")
     print("=" * 60)
+    
+    # Fetch live MeteoAlarm warnings
+    fetch_meteoalarm_warnings()
 
     # Load static files
     print("\nLoading static files...")

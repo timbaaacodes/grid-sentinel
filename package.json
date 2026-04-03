@@ -2,7 +2,7 @@
   "name": "grid-sentinel-pt",
   "private": true,
   "version": "1.0.0",
-  "description": "Substation Failure Risk Map — Portugal Grid Infrastructure Monitor",
+  "description": "Substation Disturbance Risk Map — Portugal Grid Infrastructure Monitor",
   "type": "module",
   "scripts": {
     "dev": "vite",

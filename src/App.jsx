@@ -1097,14 +1097,15 @@ function WeatherIcon({ station, size = 72 }) {
 }
 
 // ── METEOALARM MOCK DATA ─────────────────────────────────────────
-const MOCK_METEOALARM = [
-  { id: 1, severity: "red", title: "Extreme Wind Warning", region: "Lisbon District", expires: "2026-04-03 18:00" },
-  { id: 2, severity: "orange", title: "Heavy Rainfall Warning", region: "Porto & Braga", expires: "2026-04-03 06:00" },
-  { id: 3, severity: "yellow", title: "Thunderstorm Watch", region: "Alentejo Coast", expires: "2026-04-02 23:00" },
-  { id: 4, severity: "yellow", title: "High Temperature Alert", region: "Algarve", expires: "2026-04-04 12:00" },
-  { id: 5, severity: "orange", title: "Coastal Flooding Risk", region: "Setúbal Peninsula", expires: "2026-04-03 12:00" },
-];
-const SEVERITY_COLORS = { red: "#ff2d2d", orange: "#ff7a2d", yellow: "#ffc42d" };
+// function WeatherView({ data, allData, dates, onSelect, searchTerm }) {
+//   const [meteoAlarms, setMeteoAlarms] = useState([]);
+//   useEffect(() => {
+//     fetch(assetUrl("data/meteoalarm.json"))
+//       .then(r => r.ok ? r.json() : [])
+//       .then(setMeteoAlarms)
+//       .catch(() => setMeteoAlarms([]));
+//   }, []);
+  const SEVERITY_COLORS = { red: "#ff2d2d", orange: "#ff7a2d", yellow: "#ffc42d" };
 
 // ── ANALYTICS ───────────────────────────────────────────────────────
 function AnalyticsView({ data, historyData }) {
@@ -1525,6 +1526,14 @@ function AnalyticsView({ data, historyData }) {
 
 // ── WEATHER & HAZARDS ────────────────────────────────────────────────
 function WeatherView({ data, allData, dates, onSelect, searchTerm }) {
+  const [meteoAlarms, setMeteoAlarms] = useState([]);
+    useEffect(() => {
+      fetch(assetUrl("data/meteoalarm.json"))
+        .then(r => r.ok ? r.json() : [])
+        .then(setMeteoAlarms)
+        .catch(() => setMeteoAlarms([]));
+    }, []);
+
   const { hovered, hoverPos, handleHover } = useMapHover();
   const supplyWkt = useSupplyWkt(hovered);
 
@@ -1637,7 +1646,7 @@ function WeatherView({ data, allData, dates, onSelect, searchTerm }) {
           </div>
         </div>
         <div style={{ display: "flex", gap: 0, overflowX: "auto", padding: "6px 0" }}>
-          {MOCK_METEOALARM.map(w => (
+          {meteoAlarms.map(w => (
             <div key={w.id} style={{
               display: "flex", alignItems: "center", gap: 10, padding: "8px 16px",
               borderRight: "1px solid #141e2e", minWidth: 220, flexShrink: 0,
@@ -1805,7 +1814,7 @@ function MethodologyView() {
       icon: "🤖",
       title: "Risk Model",
       color: "#ff7a2d",
-      content: `Failure probability is estimated by a gradient-boosted classifier trained on historical disturbance records from 2015–2024. The model outputs a continuous probability in [0, 1] for each station-day pair. Risk class is assigned via calibrated thresholds derived from ROC analysis: Low (< 0.25), Medium (0.25–0.50), Elevated (0.50–0.75), and High (> 0.75).`, 
+      content: `Disturbance probability is estimated by a gradient-boosted classifier trained on historical disturbance records from 2015–2024. The model outputs a continuous probability in [0, 1] for each station-day pair. Risk class is assigned via calibrated thresholds derived from ROC analysis: Low (< 0.25), Medium (0.25–0.50), Elevated (0.50–0.75), and High (> 0.75).`, 
       //The model is retrained quarterly as new outage data accumulates. Uncertainty is not yet propagated to the interface — this is a planned enhancement.`,
     },
     {
@@ -1842,7 +1851,7 @@ function MethodologyView() {
         <div style={{ fontSize: 9, color: "#4a5a6e", fontFamily: mono, fontWeight: 700, letterSpacing: 2, textTransform: "uppercase", marginBottom: 10 }}>Methodology</div>
         <h1 style={{ margin: 0, fontSize: 26, fontWeight: 800, color: "#e4eaf0", letterSpacing: -0.5, marginBottom: 10 }}>Grid Sentinel PT</h1>
         <p style={{ margin: 0, fontSize: 13, color: "#6b7a8e", lineHeight: 1.7 }}>
-          Substation failure risk forecasting for the Portuguese electrical distribution grid.
+          Substation disturbance risk forecasting for the Portuguese electrical distribution grid.
           This page summarises the data sources, feature engineering, modelling approach, and validation results underpinning the dashboard.
           Content is preliminary — full methodology paper in preparation.
         </p>
@@ -2097,9 +2106,9 @@ export default function App() {
 
       {/* Footer */}
       <footer style={{ padding: "12px 24px", borderTop: "1px solid #141e2e", background: "#0a1018", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8, flexShrink: 0 }}>
-        <div style={{ fontSize: 10, color: "#3a4a5e", fontFamily: mono }}>Grid Sentinel PT · Substation Failure Risk</div>
-        <div style={{ fontSize: 10, color: "#3a4a5e", fontFamily: mono }}>Data: E-REDES · IPMA · Copernicus ERA5 · OSM · EFFIS</div>
-        <div style={{ fontSize: 10, color: "#3a4a5e", fontFamily: mono, width: "100%", textAlign: "center", marginTop: 2 }}>Collaboration: [Your institution] · [Partner] · Contact: [email]</div>
+        <div style={{ fontSize: 10, color: "#3a4a5e", fontFamily: mono }}>Grid Sentinel PT · Substation Disturbance Risk</div>
+        <div style={{ fontSize: 10, color: "#3a4a5e", fontFamily: mono }}>Data: E-REDES · IPMA · Copernicus ERA5 · OSM · Open-Meteo</div>
+        <div style={{ fontSize: 10, color: "#3a4a5e", fontFamily: mono, width: "100%", textAlign: "center", marginTop: 2 }}>Collaboration: Católica School of Business and Economics · Contact: s-tbajramaj@ucp.pt</div>
       </footer>
 
       <style>{`

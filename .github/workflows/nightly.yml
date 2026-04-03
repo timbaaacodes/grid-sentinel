@@ -36,6 +36,36 @@ jobs:
       - name: Export JSON data files
         run: python export_to_json.py predictions.csv public/data/
 
+      - name: Delete forecast JSON older than 14 days
+        run: |
+          cutoff=$(date -u -d '14 days ago' +'%Y-%m-%d')
+          echo "Cutoff date: $cutoff — deleting files older than this"
+          deleted=0
+          for f in public/data/20[0-9][0-9]-[0-1][0-9]-[0-3][0-9].json; do
+            [ -f "$f" ] || continue
+            # Extract the date from the filename
+            basename=$(basename "$f" .json)
+            if [[ "$basename" < "$cutoff" ]]; then
+              echo "  Removing $f"
+              rm "$f"
+              deleted=$((deleted + 1))
+            fi
+          done
+          echo "Deleted $deleted old forecast file(s)"
+
+          # Update manifest.json to reflect only the remaining date files
+          remaining=$(ls public/data/20[0-9][0-9]-[0-1][0-9]-[0-3][0-9].json 2>/dev/null \
+            | xargs -I{} basename {} .json | sort)
+          if [ -n "$remaining" ]; then
+            stations=$(python3 -c "import json; print(json.load(open('public/data/manifest.json'))['stations'])")
+            wkt=$(python3 -c "import json; print(str(json.load(open('public/data/manifest.json')).get('wkt_available', False)).lower())")
+            dates_json=$(echo "$remaining" | python3 -c "import sys,json; print(json.dumps([l.strip() for l in sys.stdin]))")
+            echo "{\"dates\": $dates_json, \"stations\": $stations, \"wkt_available\": $wkt}" \
+              | python3 -m json.tool > public/data/manifest.json.tmp \
+              && mv public/data/manifest.json.tmp public/data/manifest.json
+            echo "Updated manifest.json with $(echo "$remaining" | wc -l) dates"
+          fi
+
       - name: Commit updated data files
         run: |
           git config user.name  "github-actions[bot]"
