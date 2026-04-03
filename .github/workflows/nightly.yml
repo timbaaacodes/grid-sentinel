@@ -3,11 +3,11 @@ name: Nightly Model Run & Deploy
 on:
   schedule:
     - cron: "0 3 * * *"   # 03:00 UTC daily
-  workflow_dispatch:       # allow manual trigger from GitHub UI
+  workflow_dispatch:       # manual trigger from GitHub UI
 
 permissions:
-  contents: write          # needed to commit data files back to repo
-  pages: write             # needed to deploy to GitHub Pages
+  contents: write
+  pages: write
   id-token: write
 
 jobs:
@@ -16,8 +16,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repo
+      - name: Checkout repo (with LFS)
         uses: actions/checkout@v4
+        with:
+          lfs: true          # ← pulls actual LFS file content, not pointers
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -30,7 +32,6 @@ jobs:
 
       - name: Run prediction model
         run: python run_model.py
-        # Produces predictions.csv in the repo root
 
       - name: Export JSON data files
         run: python export_to_json.py predictions.csv public/data/
@@ -55,7 +56,7 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v4
         with:
-          ref: main             # pick up the data commit from the previous job
+          ref: main
 
       - name: Set up Node
         uses: actions/setup-node@v4
