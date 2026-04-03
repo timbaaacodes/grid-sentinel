@@ -162,38 +162,52 @@ def add_zscore_columns_from_stats(df, stats_df, season, location_id, debugg=Fals
 # thresholds are scaled up to reduce false positives.
 # ═════════════════════════════════════════════════════════════════════════════
 
-def assign_risk_bins(probas, df=None, thresholds=None, calm_factor=1.0, debug=False):
+def assign_risk_bins(probas, df=None, thresholds=None, labels=None, calm_factor=1.0, debug=False):
     """
     Assign risk class labels to probability array.
 
-    thresholds can be:
-      - dict:  {"medium": 0.25, "elevated": 0.50, "high": 0.75}
+    thresholds + labels formats supported:
+      - dict:        {"medium": 0.25, "elevated": 0.50, "high": 0.75}
+      - bare list + labels list:
+            thresholds=[0.15, 0.30, 0.70], labels=["low","medium","elevated","high"]
+            → prob < 0.15 = labels[0], 0.15–0.30 = labels[1], etc.
       - list of pairs:  [["medium", 0.25], ["elevated", 0.50], ...]
       - list of dicts:  [{"label": "medium", "threshold": 0.25}, ...]
-      - bare list:  [0.25, 0.50, 0.75]  (mapped to medium/elevated/high)
     """
     DEFAULT = {"medium": 0.25, "elevated": 0.50, "high": 0.75}
 
     if thresholds is None:
         thresholds = DEFAULT
 
-    # Normalise to dict — risk_config.json may store thresholds in various formats
+    # Normalise to dict
     if isinstance(thresholds, dict):
         thresh_dict = thresholds
     elif isinstance(thresholds, (list, tuple)):
         if len(thresholds) == 0:
             thresh_dict = DEFAULT
         elif isinstance(thresholds[0], (list, tuple)):
+            # [["medium", 0.25], ...]
             thresh_dict = {str(k): float(v) for k, v in thresholds}
         elif isinstance(thresholds[0], dict):
+            # [{"label": "medium", "threshold": 0.25}, ...]
             thresh_dict = {}
             for item in thresholds:
                 label = item.get("label") or item.get("name") or item.get("risk_class")
                 value = item.get("threshold") or item.get("value") or item.get("cutoff")
                 if label and value is not None:
                     thresh_dict[str(label)] = float(value)
+        elif labels is not None:
+            # Bare list of cutoffs + separate labels list
+            # e.g. thresholds=[0.15,0.30,0.70], labels=["low","medium","elevated","high"]
+            # labels[0] is the default (below all thresholds)
+            # thresholds[i] is the lower bound for labels[i+1]
+            thresh_dict = {
+                str(labels[i + 1]): float(thresholds[i])
+                for i in range(len(thresholds))
+                if i + 1 < len(labels)
+            }
         else:
-            # Bare list of floats — map to medium/elevated/high
+            # Bare list, no labels — map to medium/elevated/high
             keys = ["medium", "elevated", "high"]
             thresh_dict = {keys[i]: float(v) for i, v in enumerate(thresholds) if i < len(keys)}
     else:
@@ -1059,6 +1073,7 @@ def daily_run(test=False):
         df=result_gdf,
         calm_factor=1.5,
         thresholds=risk_config["thresholds"],
+        labels=risk_config.get("labels"),
         debug=True,
     )
     result_gdf["risk_class"] = risk_labels
