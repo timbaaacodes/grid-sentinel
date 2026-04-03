@@ -1,0 +1,6 @@
+{
+  "threshold": 0.4,
+  "method": "FN_FP_TRADEOFF",
+  "false_negative_cost": 2,
+  "false_positive_cost": 1
+}

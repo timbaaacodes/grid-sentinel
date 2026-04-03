@@ -1,0 +1,79 @@
+name: Nightly Model Run & Deploy
+
+on:
+  schedule:
+    - cron: "0 3 * * *"   # 03:00 UTC daily
+  workflow_dispatch:       # allow manual trigger from GitHub UI
+
+permissions:
+  contents: write          # needed to commit data files back to repo
+  pages: write             # needed to deploy to GitHub Pages
+  id-token: write
+
+jobs:
+  # ── 1. Run model, export JSON, commit data files ──────────────────
+  run-model:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run prediction model
+        run: python run_model.py
+        # Produces predictions.csv in the repo root
+
+      - name: Export JSON data files
+        run: python export_to_json.py predictions.csv public/data/
+
+      - name: Commit updated data files
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add public/data/
+          git diff --cached --quiet || git commit -m "data: nightly update $(date -u +'%Y-%m-%d')"
+          git push
+
+  # ── 2. Build Vite app and deploy to GitHub Pages ──────────────────
+  deploy:
+    needs: run-model
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          ref: main             # pick up the data commit from the previous job
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install JS dependencies
+        run: npm ci
+
+      - name: Build Vite app
+        run: npm run build
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4

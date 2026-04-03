@@ -1,0 +1,36 @@
+{
+  "thresholds": [
+    0.15,
+    0.3,
+    0.7
+  ],
+  "labels": [
+    "low",
+    "medium",
+    "elevated",
+    "high"
+  ],
+  "baseline_bin_stats": {
+    "low": {
+      "n": 320,
+      "outage_rate": 0.1469,
+      "mean_p": 0.0705
+    },
+    "medium": {
+      "n": 100,
+      "outage_rate": 0.31,
+      "mean_p": 0.2051
+    },
+    "elevated": {
+      "n": 70,
+      "outage_rate": 0.6286,
+      "mean_p": 0.4878
+    },
+    "high": {
+      "n": 199,
+      "outage_rate": 0.8392,
+      "mean_p": 0.8839
+    }
+  },
+  "note": "If actual outage_rate per bin drifts >5pp from baseline, consider retraining."
+}
