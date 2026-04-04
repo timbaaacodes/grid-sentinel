@@ -12,6 +12,7 @@ Output structure:
 """
 
 import os, sys, re, json
+from datetime import datetime, timezone
 import pandas as pd
 
 
@@ -192,21 +193,11 @@ def export(input_path, output_dir):
         "dates": dates,
         "stations": len(recs),
         "wkt_available": wkt_count > 0,
+        "model_run": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
     }
     with open(os.path.join(output_dir, "manifest.json"), "w") as f:
         json.dump(manifest, f, indent=2)
     print(f"  + manifest.json")
-
-
-    # After writing manifest.json:
-    meteoalarm_src = os.path.join(
-        os.path.dirname(input_path), "DATA", "09_LIVE_DATA", "meteoalarm.json"
-    )
-    import shutil
-
-    if os.path.exists(meteoalarm_src):
-        shutil.copy2(meteoalarm_src, os.path.join(output_dir, "meteoalarm.json"))
-        manifest["meteoalarm"] = True
 
     print(f"\nDone. Output written to: {output_dir}")
     print(f"  static.json : {os.path.getsize(os.path.join(output_dir, 'static.json')) / 1024 / 1024:.1f} MB (no WKT)")

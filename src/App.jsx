@@ -4,6 +4,7 @@ import { MapContainer, TileLayer, Marker, Polyline, Polygon, useMap, useMapEvent
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import Chart from "chart.js/auto";
+import OnboardingTour from "./OnboardingTour";
  
 // ── CONFIG ──────────────────────────────────────────────────────────
 const RISK_COLORS = { low: "#5eaaff", medium: "#ffc42d", elevated: "#ff7a2d", high: "#ff2d2d" };
@@ -1808,18 +1809,21 @@ function MethodologyView() {
       icon: "◈",
       title: "Overview",
       color: "#5eaaff",
-      content: `Grid Sentinel PT is a short-term risk forecasting system for the Portuguese substation grid. It integrates meteorological forecasts, static infrastructure data, and machine learning to produce daily disturbance-probability estimates for each substation of the medium and high voltage E-REDES grid. The platform is designed to support grid operators and emergency response planning during adverse weather events.`,
+      content: `Grid Sentinel PT is a short-term risk forecasting system for the Portuguese substation grid. It integrates meteorological forecasts, static infrastructure data, and machine learning to produce daily disturbance-probability estimates for each substation of the medium and high voltage E-REDES grid. The platform is designed to support grid operators and emergency response planning during adverse weather events.
+      This project and the accompanying dashboard were developed as part of a master thesis at Catolica Lisbon School of Business and Economics.`
     },
     {
       icon: "📡",
       title: "Data Sources",
       color: "#ffc42d",
       items: [
-        { name: "E-REDES Infrastructure", desc: "Substation locations, installation codes, type classifications, supply area geometries, and grid topology for the Portuguese electrical distribution network." },
-        { name: "ERA5 Reanalysis", desc: "Historical daily climate variables (temperature, humidity, precipitation, wind) at the station level, sourced from ECMWF ERA5 via Copernicus CDS and validated against IPMA ground observations." },
+        { name: "E-REDES Infrastructure", desc: "Substation locations, installation codes, type classifications, supply area geometries, and grid topology for the Portuguese electrical distribution network" },
+        { name: "OpenMeteo", desc: "Daily Live Weather Forecast for ~1734 weather stations across the Portuguese Mainland, identical to the historical climate variables" },
+        { name: "Copernicus", desc: "ERA5 Reanalysis -  Historical daily climate variables (temperature, humidity, precipitation, wind) at the station level, sourced from ECMWF ERA5 via Copernicus CDS" },
         { name: "ThinkHazard! ", desc: "Natural hazard risks" },
         { name: "INE ", desc: "Population density, enterprise footprints used for criticality scoring" },
-        { name: "OSM", desc: "Points of interest data (hospitals, schools, critical facilities) within each substation supply area, used for criticality scoring." },
+        { name: "OSM", desc: "Points of interest location (hospitals, schools, critical facilities) within each substation supply area, used for criticality scoring" },
+        { name: "Google Places API", desc: "Substation elvation" },
       ],
     },
     {
@@ -1874,7 +1878,7 @@ function MethodologyView() {
           Content is preliminary — full methodology paper in preparation.
         </p>
         <div style={{ marginTop: 16, display: "flex", gap: 10, flexWrap: "wrap" }}>
-          {[["75 features", "#5eaaff"], ["9 hazard layers", "#ffc42d"], ["Daily forecasts", "#3ddc84"], ["LightGBM ensemble", "#c084fc"]].map(([l, c]) => (
+          {[[">100 features", "#5eaaff"], ["9 hazard types", "#ffc42d"], ["Daily forecasts", "#3ddc84"], ["GB ensemble", "#c084fc"]].map(([l, c]) => (
             <span key={l} style={{ fontSize: 10, fontFamily: mono, color: c, background: c + "15", border: `1px solid ${c}30`, padding: "3px 10px", borderRadius: 4 }}>{l}</span>
           ))}
         </div>
@@ -1932,19 +1936,217 @@ function parseCSV(text) {
 }
  
 // ═══════════════════════════════════════════════════════════════
-// UPLOAD BUTTON
+// FORECAST TIMELINE SCRUBBER
 // ═══════════════════════════════════════════════════════════════
-function UploadBtn({ onLoad }) {
-  const ref = useRef(null);
-  const handleFile = f => { if (!f) return; const r = new FileReader(); r.onload = e => onLoad(parseCSV(e.target.result)); r.readAsText(f); };
+function ForecastTimeline({ dates, selected, onSelect, isMobile }) {
+  if (!dates || dates.length === 0) return null;
+
+  const today = new Date().toISOString().slice(0, 10);
+
+  // Classify each date
+  const items = dates.map(d => {
+    const isPast = d < today;
+    const isToday = d === today;
+    const isFuture = d > today;
+    return { date: d, isPast, isToday, isFuture };
+  });
+
+  const selectedIdx = dates.indexOf(selected);
+
+  // Format date label: "Mon 07" style
+  const fmtLabel = (d) => {
+    try {
+      const dt = new Date(d + "T00:00:00");
+      const day = dt.toLocaleDateString("en-US", { weekday: "short" });
+      const num = dt.getDate();
+      return { day, num: String(num).padStart(2, "0") };
+    } catch { return { day: "—", num: d.slice(-2) }; }
+  };
+
+  // Find the index of the first future/today date for the divider
+  const todayIdx = items.findIndex(it => it.isToday || it.isFuture);
+
   return (
-    <>
-      <input ref={ref} type="file" accept=".csv" style={{ display: "none" }} onChange={e => handleFile(e.target.files[0])} />
-      <button onClick={() => ref.current?.click()} style={{ background: "#141e2e", border: "1px solid #1a2a3d", borderRadius: 6, padding: "6px 14px", color: "#6b7a8e", fontSize: 10, fontFamily: mono, cursor: "pointer", display: "flex", alignItems: "center", gap: 6 }}>📂 CSV</button>
-    </>
+    <div style={{ display: "flex", alignItems: "center", gap: isMobile ? 4 : 8, minWidth: 0, flex: 1 }}>
+      {!isMobile && (
+        <span style={{ fontSize: 8, color: "#4a5a6e", fontFamily: mono, textTransform: "uppercase", letterSpacing: 1, flexShrink: 0, marginRight: 4 }}>
+          Timeline
+        </span>
+      )}
+
+      <div style={{
+        display: "flex",
+        alignItems: "stretch",
+        flex: 1,
+        minWidth: 0,
+        background: "#070d15",
+        borderRadius: 8,
+        border: "1px solid #141e2e",
+        padding: isMobile ? "2px 2px" : "3px 6px",
+        gap: 0,
+        position: "relative",
+        overflow: "hidden",
+      }}>
+        {items.map((it, i) => {
+          const { day, num } = fmtLabel(it.date);
+          const isActive = it.date === selected;
+          const showDivider = todayIdx > 0 && i === todayIdx;
+
+          // Colors
+          let tickColor = "#3a4a5e";     // past default
+          let labelColor = "#3a4a5e";
+          let bgColor = "transparent";
+
+          if (it.isToday) {
+            tickColor = "#3ddc84";
+            labelColor = "#3ddc84";
+          } else if (it.isFuture) {
+            tickColor = "#5eaaff";
+            labelColor = "#5a7a9e";
+          }
+
+          if (isActive) {
+            bgColor = it.isPast
+              ? "rgba(122, 146, 176, 0.12)"
+              : it.isToday
+                ? "rgba(61, 220, 132, 0.12)"
+                : "rgba(94, 170, 255, 0.15)";
+            labelColor = it.isPast ? "#7a92b0" : it.isToday ? "#3ddc84" : "#5eaaff";
+          }
+
+          return (
+            <div key={it.date} style={{ display: "flex", alignItems: "stretch", flex: 1, minWidth: 0 }}>
+              {/* "TODAY" divider line */}
+              {showDivider && (
+                <div style={{
+                  width: 1,
+                  alignSelf: "stretch",
+                  background: "linear-gradient(180deg, transparent, #3ddc84, transparent)",
+                  flexShrink: 0,
+                  margin: "0 2px",
+                  position: "relative",
+                }}>
+                  <span style={{
+                    position: "absolute",
+                    top: -10,
+                    left: "50%",
+                    transform: "translateX(-50%)",
+                    fontSize: 6,
+                    fontFamily: mono,
+                    color: "#3ddc84",
+                    letterSpacing: 0.8,
+                    whiteSpace: "nowrap",
+                    textTransform: "uppercase",
+                    fontWeight: 700,
+                  }}>now</span>
+                </div>
+              )}
+
+              <button
+                onClick={() => onSelect(it.date)}
+                title={it.date}
+                style={{
+                  flex: 1,
+                  minWidth: 0,
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  gap: 1,
+                  padding: isMobile ? "2px 1px 2px" : "3px 2px 3px",
+                  background: bgColor,
+                  border: "none",
+                  borderRadius: 5,
+                  cursor: "pointer",
+                  position: "relative",
+                  transition: "background 0.2s",
+                }}
+              >
+                {/* Weekday */}
+                <span style={{
+                  fontSize: isMobile ? 7 : 8,
+                  fontFamily: mono,
+                  fontWeight: 500,
+                  color: isActive ? labelColor : (it.isPast ? "#2a3545" : "#3a4a5e"),
+                  letterSpacing: 0.3,
+                  lineHeight: 1,
+                  textTransform: "uppercase",
+                }}>
+                  {isMobile ? day.charAt(0) : day}
+                </span>
+
+                {/* Day number */}
+                <span style={{
+                  fontSize: isMobile ? 11 : 13,
+                  fontFamily: mono,
+                  fontWeight: isActive ? 800 : 600,
+                  color: isActive ? labelColor : (it.isPast ? "#2e3e50" : tickColor),
+                  lineHeight: 1.1,
+                }}>
+                  {num}
+                </span>
+
+                {/* Dot indicator for today */}
+                {it.isToday && (
+                  <div style={{
+                    width: 4,
+                    height: 4,
+                    borderRadius: "50%",
+                    background: "#3ddc84",
+                    boxShadow: "0 0 6px #3ddc8470",
+                    marginTop: 1,
+                  }} />
+                )}
+
+                {/* Selection underline */}
+                {isActive && (
+                  <div style={{
+                    position: "absolute",
+                    bottom: 1,
+                    left: "20%",
+                    right: "20%",
+                    height: 2,
+                    borderRadius: 1,
+                    background: labelColor,
+                    boxShadow: `0 0 8px ${labelColor}60`,
+                  }} />
+                )}
+
+                {/* Past/Future zone indicator bar (bottom edge) */}
+                <div style={{
+                  position: "absolute",
+                  bottom: 0,
+                  left: 0,
+                  right: 0,
+                  height: 1,
+                  background: it.isPast
+                    ? "rgba(122, 146, 176, 0.15)"
+                    : it.isToday
+                      ? "rgba(61, 220, 132, 0.3)"
+                      : "rgba(94, 170, 255, 0.15)",
+                }} />
+              </button>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Legend */}
+      {!isMobile && (
+        <div style={{ display: "flex", flexDirection: "column", gap: 2, flexShrink: 0, marginLeft: 4 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
+            <div style={{ width: 6, height: 2, borderRadius: 1, background: "#7a92b0" }} />
+            <span style={{ fontSize: 7, fontFamily: mono, color: "#4a5a6e", letterSpacing: 0.3 }}>PAST</span>
+          </div>
+          <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
+            <div style={{ width: 6, height: 2, borderRadius: 1, background: "#5eaaff" }} />
+            <span style={{ fontSize: 7, fontFamily: mono, color: "#4a5a6e", letterSpacing: 0.3 }}>FORECAST</span>
+          </div>
+        </div>
+      )}
+    </div>
   );
 }
- 
+
 // ═══════════════════════════════════════════════════════════════
 // ROOT APP
 // ═══════════════════════════════════════════════════════════════
@@ -1965,6 +2167,7 @@ export default function App() {
   const [source, setSource] = useState("loading");
   const [time, setTime] = useState(new Date());
   const [historyData, setHistoryData] = useState([]);
+  const [modelRunTs, setModelRunTs] = useState(null);
   const isMobile = useIsMobile();
  
   // Load historical disturbance dataset from public/history.csv
@@ -1996,6 +2199,7 @@ export default function App() {
           setAllData(all);
           setDates(manifest.dates);
           setSelDate(manifest.dates[manifest.dates.length - 1]);
+          if (manifest.model_run) setModelRunTs(manifest.model_run);
           setSource("split");
           return;
         }
@@ -2030,21 +2234,12 @@ export default function App() {
     return Object.values(byS);
   }, [allData, selDate]);
  
-  const handleCSV = (rows) => {
-    rows.forEach(r => { if (!r.date && r.forecast_date) r.date = r.forecast_date; });
-    setAllData(rows);
-    const ds = [...new Set(rows.map(r => r.date))].filter(Boolean).sort();
-    setDates(ds);
-    setSelDate(ds.length > 0 ? ds[ds.length - 1] : null);
-    setSource("csv");
-  };
- 
   const handleSelect = useCallback(s => setSelected(s), []);
   const handleClose = useCallback(() => setSelected(null), []);
  
   const hiN = data.filter(s => s.risk_class?.toLowerCase() === "high").length;
   const elN = data.filter(s => s.risk_class?.toLowerCase() === "elevated").length;
-  const modelRun = dates.length > 0 ? dates[0] : "—";
+  const modelRun = modelRunTs || (dates.length > 0 ? dates[0] : "—");
  
   if (source === "loading") return (
     <div style={{ width: "100%", height: "100vh", background: "#070d15", display: "flex", alignItems: "center", justifyContent: "center", color: "#4a5a6e", fontFamily: mono }}>
@@ -2057,12 +2252,12 @@ export default function App() {
       <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
  
       {/* Header */}
-      <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: isMobile ? "8px 12px" : "10px 20px", borderBottom: "1px solid #141e2e", background: "#0a1018", flexShrink: 0, flexWrap: "wrap", gap: 8 }}>
+      <header data-tour="header" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: isMobile ? "8px 12px" : "10px 20px", borderBottom: "1px solid #141e2e", background: "#0a1018", flexShrink: 0, flexWrap: "wrap", gap: 8 }}>
         <div style={{ display: "flex", alignItems: "center", gap: isMobile ? 8 : 14 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <div style={{ width: 7, height: 7, borderRadius: "50%", background: "#3ddc84", boxShadow: "0 0 8px #3ddc8470" }} />
-            <span style={{ fontWeight: 800, fontSize: isMobile ? 12 : 14, color: "#e4eaf0" }}>GRID</span>
-            <span style={{ fontWeight: 400, fontSize: isMobile ? 12 : 14, color: "#4a5a6e" }}>SENTINEL</span>
+            <span style={{ fontWeight: 800, fontSize: isMobile ? 14 : 17, color: "#e4eaf0" }}>GRID</span>
+            <span style={{ fontWeight: 400, fontSize: isMobile ? 14 : 17, color: "#4a5a6e" }}>SENTINEL</span>
           </div>
           {!isMobile && (
             <span style={{ fontSize: 9, color: "#4a5a6e", fontFamily: mono, background: "#0a1018", padding: "2px 8px", borderRadius: 3, border: "1px solid #1a2a3d" }}>
@@ -2070,39 +2265,32 @@ export default function App() {
             </span>
           )}
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: isMobile ? 6 : 10, flexWrap: "wrap" }}>
-          {dates.length > 0 && (
-            <div style={{ display: "flex", alignItems: "center", gap: 4, overflowX: "auto", maxWidth: isMobile ? "45vw" : "none" }}>
-              {!isMobile && <span style={{ fontSize: 9, color: "#4a5a6e", fontFamily: mono, marginRight: 4 }}>Forecast:</span>}
-              {dates.map(d => (
-                <button key={d} onClick={() => setSelDate(d)} style={{ padding: isMobile ? "3px 7px" : "4px 10px", borderRadius: 5, fontSize: isMobile ? 9 : 10, fontFamily: mono, fontWeight: 600, cursor: "pointer", border: selDate === d ? "1px solid #5eaaff" : "1px solid #1a2a3d", background: selDate === d ? "#5eaaff20" : "transparent", color: selDate === d ? "#5eaaff" : "#4a5a6e", whiteSpace: "nowrap", flexShrink: 0 }}>{d}</button>
-              ))}
-            </div>
-          )}
-          {(hiN > 0 || elN > 0) && (
-            <div style={{ padding: "3px 10px", borderRadius: 5, background: "#ff2d2d10", border: "1px solid #ff2d2d25", fontSize: isMobile ? 9 : 10, fontFamily: mono, color: "#ff6b6b", whiteSpace: "nowrap" }}>
-              ◈ {hiN} HIGH · {elN} ELEVATED
-            </div>
-          )}
-          {!isMobile && <span style={{ fontSize: 10, color: "#4a5a6e", fontFamily: mono }}>{time.toLocaleTimeString("pt-PT")}</span>}
+        <div style={{ display: "flex", alignItems: "center", gap: isMobile ? 6 : 10, flexWrap: "nowrap", flex: 1, minWidth: 0 }}>
+          <ForecastTimeline dates={dates} selected={selDate} onSelect={setSelDate} isMobile={isMobile} />
+          <div style={{ padding: "3px 10px", borderRadius: 5, background: (hiN > 0 || elN > 0) ? "#ff2d2d10" : "#141e2e", border: (hiN > 0 || elN > 0) ? "1px solid #ff2d2d25" : "1px solid #1a2a3d", fontSize: isMobile ? 9 : 10, fontFamily: mono, color: (hiN > 0 || elN > 0) ? "#ff6b6b" : "#3a4a5e", whiteSpace: "nowrap", flexShrink: 0, minWidth: isMobile ? "auto" : 160, textAlign: "center" }}>
+            ◈ {hiN} HIGH · {elN} ELEVATED
+          </div>
+          {!isMobile && <span style={{ fontSize: 10, color: "#4a5a6e", fontFamily: mono, flexShrink: 0 }}>{time.toLocaleTimeString("pt-PT")}</span>}
         </div>
       </header>
+
+      
  
       {/* Nav */}
       <nav style={{ display: "flex", flexDirection: isMobile ? "column" : "row", gap: 0, padding: isMobile ? "0" : "0 20px", borderBottom: "1px solid #141e2e", background: "#0a1018", flexShrink: 0 }}>
         <div style={{ display: "flex", gap: 0, overflowX: "auto", padding: isMobile ? "0 8px" : 0, alignItems: "center", flex: isMobile ? "none" : 1 }}>
           {TABS.map(t => (
-            <button key={t.id} onClick={() => setTab(t.id)} style={{ padding: isMobile ? "8px 12px" : "10px 18px", background: "none", border: "none", borderBottom: tab === t.id ? "2px solid #5eaaff" : "2px solid transparent", color: tab === t.id ? "#e4eaf0" : "#4a5a6e", fontSize: isMobile ? 10 : 11, fontWeight: 600, cursor: "pointer", display: "flex", alignItems: "center", gap: 7, whiteSpace: "nowrap", flexShrink: 0 }}>
+            <button key={t.id} data-tour={`nav-${t.id}`} onClick={() => setTab(t.id)} style={{ padding: isMobile ? "8px 12px" : "10px 18px", background: "none", border: "none", borderBottom: tab === t.id ? "2px solid #5eaaff" : "2px solid transparent", color: tab === t.id ? "#e4eaf0" : "#4a5a6e", fontSize: isMobile ? 10 : 11, fontWeight: 600, cursor: "pointer", display: "flex", alignItems: "center", gap: 7, whiteSpace: "nowrap", flexShrink: 0 }}>
               <span style={{ fontSize: 13 }}>{t.icon}</span>{isMobile ? t.label.split(" ")[0] : t.label}
             </button>
           ))}
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 8, padding: isMobile ? "6px 8px" : 0, borderTop: isMobile ? "1px solid #141e2e" : "none", marginLeft: isMobile ? 0 : "auto" }}>
-          <div style={{ position: "relative", flex: isMobile ? 1 : "none" }}>
+          <div data-tour="search-bar" style={{ position: "relative", flex: isMobile ? 1 : "none" }}>
             <input type="text" placeholder="Search substation…" value={search} onChange={e => setSearch(e.target.value)} style={{ background: "#0a1018", border: "1px solid #1a2a3d", borderRadius: 6, padding: "6px 12px 6px 30px", color: "#dde4ec", fontSize: 11, fontFamily: mono, width: isMobile ? "100%" : 200, outline: "none" }} />
             <span style={{ position: "absolute", left: 10, top: "50%", transform: "translateY(-50%)", fontSize: 12, color: "#4a5a6e" }}>🔍</span>
           </div>
-          <UploadBtn onLoad={handleCSV} />
+          
         </div>
       </nav>
  
@@ -2113,7 +2301,7 @@ export default function App() {
         ) : data.length === 0 ? (
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", height: 400, gap: 16, color: "#4a5a6e" }}>
             <div style={{ fontSize: 48 }}>📂</div>
-            <div>No data — upload a CSV or add substations.json to public/</div>
+            <div>No data — add substations.json to public/</div>
           </div>
         ) : (
           <>
@@ -2133,6 +2321,9 @@ export default function App() {
         <div style={{ fontSize: isMobile ? 8 : 10, color: "#3a4a5e", fontFamily: mono }}>Data: E-REDES · IPMA · Copernicus ERA5 · OSM · Open-Meteo</div>
         <div style={{ fontSize: isMobile ? 8 : 10, color: "#3a4a5e", fontFamily: mono, width: isMobile ? "auto" : "100%", textAlign: isMobile ? "left" : "center", marginTop: 2 }}>Collaboration: Católica School of Business and Economics · Contact: s-tbajramaj@ucp.pt</div>
       </footer>
+
+      {/* Onboarding tour for new visitors */}
+      <OnboardingTour />
  
       <style>{`
         @keyframes pulse-bg{0%,100%{opacity:1}50%{opacity:.65}}
