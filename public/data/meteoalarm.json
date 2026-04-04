@@ -1,0 +1,22 @@
+[
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/c07ddfa3-b42a-405f-8a0d-f9c9f4ed704d?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Coastalevent Warning issued for Portugal - Açores - Grupo Ocidental",
+    "headline": "Yellow Coastalevent Warning issued for Portugal - Açores - Grupo Ocidental",
+    "description": "",
+    "region": "Portugal",
+    "onset": "2026-04-03T21:12:19Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/7131c0e1-7448-49fe-ba0b-2391cf112240?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Wind Warning issued for Portugal - Açores - Grupo Ocidental",
+    "headline": "Yellow Wind Warning issued for Portugal - Açores - Grupo Ocidental",
+    "description": "",
+    "region": "Portugal",
+    "onset": "2026-04-03T21:12:19Z",
+    "expires": ""
+  }
+]
