@@ -1,7 +1,7 @@
 {
   "thresholds": [
-    0.15,
-    0.3,
+    0.25,
+    0.45,
     0.7
   ],
   "labels": [
@@ -32,5 +32,5 @@
       "mean_p": 0.8839
     }
   },
-  "note": "If actual outage_rate per bin drifts >5pp from baseline, consider retraining."
+  "note": "Thresholds raised manually from [0.15, 0.30, 0.70] to [0.25, 0.45, 0.70] to reduce over-classification on calm-weather days. calm_factor trigger also updated in assign_risk_bins. If actual outage_rate per bin drifts >5pp from baseline, consider retraining."
 }

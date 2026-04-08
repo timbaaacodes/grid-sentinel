@@ -218,18 +218,35 @@ def assign_risk_bins(probas, df=None, thresholds=None, labels=None, calm_factor=
 
     adjusted = dict(thresh_dict)
 
-    # Apply calm_factor: if the 90th-percentile probability is below the
-    # lowest threshold, scale all thresholds up to reduce over-classification
+    # Apply calm_factor: when the overall probability distribution indicates
+    # calm weather, scale thresholds up to reduce false positives.
+    #
+    # Trigger: p_max < elevated_threshold  →  no station is near "elevated",
+    #          so this is a benign day and thresholds should be raised.
+    # Partial: p_max >= elevated but p75 < medium_threshold  →  only a few
+    #          outliers; apply a half-strength adjustment.
     if calm_factor != 1.0 and len(probas) > 0:
-        p90 = np.percentile(probas, 90)
-        lowest_threshold = min(thresh_dict.values())
-        if p90 < lowest_threshold:
+        p_max = np.max(probas)
+        p75   = np.percentile(probas, 75)
+        sorted_thresh = sorted(thresh_dict.values())
+        medium_thresh   = sorted_thresh[0]                              # lowest = medium boundary
+        elevated_thresh = sorted_thresh[1] if len(sorted_thresh) > 1 else medium_thresh
+
+        if p_max < elevated_thresh:
+            # Full calm adjustment — no station anywhere near elevated
             adjusted = {k: min(v * calm_factor, 0.99) for k, v in thresh_dict.items()}
             if debug:
-                print(f"  calm_factor applied ({calm_factor}x): p90={p90:.4f} < {lowest_threshold:.4f}")
+                print(f"  calm_factor FULL ({calm_factor}x): p_max={p_max:.4f} < elevated={elevated_thresh:.4f}")
+                print(f"  Adjusted thresholds: {adjusted}")
+        elif p75 < medium_thresh:
+            # Partial calm — most stations low, a few outliers
+            partial = 1.0 + (calm_factor - 1.0) * 0.5
+            adjusted = {k: min(v * partial, 0.99) for k, v in thresh_dict.items()}
+            if debug:
+                print(f"  calm_factor PARTIAL ({partial:.2f}x): p75={p75:.4f} < medium={medium_thresh:.4f}")
                 print(f"  Adjusted thresholds: {adjusted}")
         elif debug:
-            print(f"  calm_factor not applied: p90={p90:.4f} >= {lowest_threshold:.4f}")
+            print(f"  calm_factor not applied: p_max={p_max:.4f}, p75={p75:.4f}")
 
     labels = np.full(len(probas), "low", dtype=object)
     for label, cutoff in sorted(adjusted.items(), key=lambda x: x[1]):
