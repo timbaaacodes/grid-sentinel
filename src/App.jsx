@@ -1113,16 +1113,7 @@ function WeatherIcon({ station, size = 72 }) {
   );
 }
  
-// ── METEOALARM MOCK DATA ─────────────────────────────────────────
-// function WeatherView({ data, allData, dates, onSelect, searchTerm }) {
-//   const [meteoAlarms, setMeteoAlarms] = useState([]);
-//   useEffect(() => {
-//     fetch(assetUrl("data/meteoalarm.json"))
-//       .then(r => r.ok ? r.json() : [])
-//       .then(setMeteoAlarms)
-//       .catch(() => setMeteoAlarms([]));
-//   }, []);
-  const SEVERITY_COLORS = { red: "#ff2d2d", orange: "#ff7a2d", yellow: "#ffc42d" };
+const SEVERITY_COLORS = { red: "#ff2d2d", orange: "#ff7a2d", yellow: "#ffc42d" };
  
 // ── ANALYTICS ───────────────────────────────────────────────────────
 function AnalyticsView({ data, historyData }) {
@@ -1677,10 +1668,15 @@ function WeatherView({ data, allData, dates, onSelect, searchTerm }) {
               }} />
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ fontSize: 10, fontWeight: 600, color: "#dde4ec", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{w.title}</div>
-                <div style={{ fontSize: 9, color: "#4a5a6e", fontFamily: mono }}>{w.region} · until {w.expires.split(" ")[1]}</div>
+                <div style={{ fontSize: 9, color: "#4a5a6e", fontFamily: mono }}>{w.region}{w.expires ? ` · until ${(() => { try { const d = new Date(w.expires); return isNaN(d.getTime()) ? w.expires : d.toLocaleString("pt-PT", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }); } catch { return w.expires; } })()}` : ""}</div>
               </div>
             </div>
           ))}
+          {meteoAlarms.length === 0 && (
+            <div style={{ padding: "8px 16px", fontSize: 10, color: "#3a4a5e", fontFamily: mono, fontStyle: "italic" }}>
+              No active warnings for mainland Portugal
+            </div>
+          )}
         </div>
       </div>
  
@@ -1924,15 +1920,60 @@ function MethodologyView() {
 // SHARED CSV PARSER
 // ═══════════════════════════════════════════════════════════════
 function parseCSV(text) {
-  const lines = text.trim().split("\n");
-  if (lines.length < 2) return [];
-  const h = lines[0].split(",").map(h => h.trim().replace(/^"|"$/g, ''));
-  return lines.slice(1).map(l => {
-    const v = l.split(",").map(v => v.trim().replace(/^"|"$/g, ''));
-    const o = {};
-    h.forEach((k, i) => { const x = v[i]; const n = Number(x); o[k] = isNaN(n) || x === "" ? x : n; });
-    return o;
-  });
+  // Proper CSV parser: handles quoted fields containing commas, newlines, escaped quotes
+  const rows = [];
+  let i = 0;
+  const len = text.length;
+
+  function parseField() {
+    if (i >= len) return "";
+    if (text[i] === '"') {
+      i++;
+      let val = "";
+      while (i < len) {
+        if (text[i] === '"') {
+          if (i + 1 < len && text[i + 1] === '"') { val += '"'; i += 2; }
+          else { i++; break; }
+        } else { val += text[i]; i++; }
+      }
+      return val;
+    }
+    let val = "";
+    while (i < len && text[i] !== ',' && text[i] !== '\n' && text[i] !== '\r') { val += text[i]; i++; }
+    return val.trim();
+  }
+
+  function parseLine() {
+    const fields = [];
+    while (i < len) {
+      fields.push(parseField());
+      if (i >= len || text[i] === '\n' || text[i] === '\r') {
+        if (i < len && text[i] === '\r') i++;
+        if (i < len && text[i] === '\n') i++;
+        break;
+      }
+      if (text[i] === ',') i++;
+    }
+    return fields;
+  }
+
+  if (text.charCodeAt(0) === 0xFEFF) i = 1; // skip BOM
+  const headers = parseLine().map(h => h.trim());
+  if (headers.length === 0) return [];
+
+  while (i < len) {
+    if (text[i] === '\n' || text[i] === '\r') { i++; continue; }
+    const values = parseLine();
+    if (values.length === 0 || (values.length === 1 && values[0] === "")) continue;
+    const obj = {};
+    headers.forEach((k, idx) => {
+      const x = values[idx] ?? "";
+      const n = Number(x);
+      obj[k] = isNaN(n) || x === "" ? x : n;
+    });
+    rows.push(obj);
+  }
+  return rows;
 }
  
 // ═══════════════════════════════════════════════════════════════
@@ -2175,9 +2216,11 @@ export default function App() {
     (async () => {
       try {
         const r = await fetch(assetUrl("history.csv"));
-        if (!r.ok) return;
-        setHistoryData(parseCSV(await r.text()));
-      } catch (e) {}
+        if (!r.ok) { console.warn("history.csv not found:", r.status); return; }
+        const parsed = parseCSV(await r.text());
+        console.log(`history.csv loaded: ${parsed.length} rows` + (parsed.length > 0 ? `, columns: ${Object.keys(parsed[0]).join(", ")}` : ""));
+        setHistoryData(parsed);
+      } catch (e) { console.error("history.csv load error:", e); }
     })();
   }, []);
  

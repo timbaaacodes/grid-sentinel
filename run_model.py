@@ -717,7 +717,6 @@ def build_forecast_features(substations_gdf, forecast_df, weather_gdf_historical
                       "nominal voltage (v)", "municipality", "nuts iii", "elevation_m"]
     all_static_cols = list(dict.fromkeys(extra_cols + HAZARD_ENCODED_COLS))
 
-    # Prepare forecast GDF
     forecast_df = forecast_df.copy()
     if "fg" in forecast_df.columns:
         forecast_df["fg"] = forecast_df["fg"] / 3.6
@@ -735,7 +734,6 @@ def build_forecast_features(substations_gdf, forecast_df, weather_gdf_historical
             forecast_gdf["longitude"].round(4).astype(str)
         )
 
-    # Combine with historical
     if has_historical:
         weather_gdf_historical = weather_gdf_historical.copy()
         weather_gdf_historical["date"] = pd.to_datetime(weather_gdf_historical["date"])
@@ -751,7 +749,6 @@ def build_forecast_features(substations_gdf, forecast_df, weather_gdf_historical
     else:
         combined_weather = forecast_gdf.copy()
 
-    # Calibrate
     if calibration_refs:
         for var, ref_vals in calibration_refs.items():
             if var in combined_weather.columns:
@@ -759,7 +756,6 @@ def build_forecast_features(substations_gdf, forecast_df, weather_gdf_historical
         if "rr" in combined_weather.columns:
             combined_weather["rr"] = combined_weather["rr"].clip(lower=0)
 
-    # Spatial lookups
     substations_spatial = add_spatial_distance_features(substations_gdf.copy())
     KM_COLS = {"distance_to_coast", "distance_to_center", "distance_to_urban_center", "distance_to_nearest_substation"}
     spatial_cols = list(KM_COLS) + ["substation_density_5km", "is_coastal_region"]
@@ -773,7 +769,6 @@ def build_forecast_features(substations_gdf, forecast_df, weather_gdf_historical
     }
 
     weather_stations = combined_weather.drop_duplicates("location_id")[["location_id", "geometry"]].to_crs(3857)
-    # Also keep lat/lon for stats_location_id lookup
     if "latitude" in combined_weather.columns and "longitude" in combined_weather.columns:
         weather_stations = weather_stations.merge(
             combined_weather.drop_duplicates("location_id")[["location_id", "latitude", "longitude"]],
@@ -797,7 +792,6 @@ def build_forecast_features(substations_gdf, forecast_df, weather_gdf_historical
         ws["distance"] = ws.geometry.distance(target_proj)
         closest = ws.nsmallest(n_closest, "distance")
 
-        # Build stats_location_id from nearest station (v3 behaviour)
         top_station = closest.iloc[0]
         if "latitude" in top_station.index and "longitude" in top_station.index:
             stats_location_id = f"{round(top_station['latitude'], 3)}_{round(top_station['longitude'], 3)}"
@@ -820,11 +814,6 @@ def build_forecast_features(substations_gdf, forecast_df, weather_gdf_historical
                 nearby = nearby.merge(closest[["location_id", "distance"]], on="location_id", how="left")
                 gdf_interp = interpolate_daily_weather(nearby, point)
 
-                # PRE-ENGINEERING: inject static substation attributes needed
-                # during feature engineering. elevation_m is required by
-                # engineer_hazard_features for elevation_normalized and
-                # rain_landslide_risk. Hazard encoded cols and nominal voltage
-                # are also needed before engineering runs.
                 sub_statics = static_lookup.get(inst_code, {})
                 pre_engineer_cols = (
                     ['elevation_m', 'nominal voltage (v)'] +
@@ -834,7 +823,6 @@ def build_forecast_features(substations_gdf, forecast_df, weather_gdf_historical
                     if col in sub_statics:
                         gdf_interp[col] = sub_statics[col]
 
-                # v3: season + location-aware z-scores
                 season_str = SEASON_MAP[pd.Timestamp(fdate).month]
                 if use_df_stats:
                     gdf_interp = add_zscore_columns_from_stats(
@@ -842,7 +830,6 @@ def build_forecast_features(substations_gdf, forecast_df, weather_gdf_historical
                         season=season_str, location_id=stats_location_id,
                     )
                 else:
-                    # Legacy dict fallback
                     from run_model import _add_zscore_from_dict
                     gdf_interp = _add_zscore_from_dict(gdf_interp, historical_stats)
 
@@ -856,8 +843,6 @@ def build_forecast_features(substations_gdf, forecast_df, weather_gdf_historical
                 if inst_code in spatial_lookup:
                     for c, v in spatial_lookup[inst_code].items():
                         gdf_v1[c] = v
-                # Voltage interaction features — must be after spatial_lookup
-                # so substation_density_5km and distance_to_nearest_substation are present
                 gdf_v1 = add_voltage_interaction_features(gdf_v1)
 
                 gdf_v2 = engineer_temporal_features(gdf_v1, lookback_days=lookback_days, require_full_window=require_full_window)
@@ -911,7 +896,6 @@ def prepare():
     print("PREPARATION — building static files (run once)")
     print("=" * 60)
 
-    # 1. Substations
     print("\n1. Loading substations...")
     substations_gdf = gpd.read_file(str(data_path("02_substation", "Full_Substation_Data_extracted_15_11_2025.geojson")))
     outage_gdf      = gpd.read_file(str(data_path("04_outage", "Outage_data_merged_v1.geojson")))
@@ -926,16 +910,13 @@ def prepare():
     substations_gdf["station_geometry"]  = substations_gdf["station_geometry"].apply(wkt.loads)
     substations_gdf = substations_gdf.set_geometry("station_geometry").set_crs(epsg=4326).rename_geometry("geometry")
 
-    # 2. Hazards
     print("2. Attaching hazards...")
     hazard_gdf = load_hazard_geodata(str(data_path("03_hazard", "INCOMPLETE_HAZARD_DATA_EXTRACTED_15_11_2025.geojson")))
     substations_gdf = attach_hazards_to_substations(substations_gdf, hazard_gdf, debugg=True)
 
-    # 3. Spatial features
     print("3. Computing spatial features...")
     substations_gdf = add_spatial_distance_features(substations_gdf, debugg=True)
 
-    # 4. Elevation
     if "elevation_m" not in substations_gdf.columns:
         if not API_KEY:
             print("4. GOOGLE_API_KEY_ not set — skipping elevation fetch. Set it in .env")
@@ -948,7 +929,6 @@ def prepare():
     substations_gdf.to_file(str(live("LIVE_MODEL_substation_static.geojson")), driver="GeoJSON")
     print(f"   Saved: LIVE_MODEL_substation_static.geojson ({len(substations_gdf)} substations)")
 
-    # 5. Weather stations (from openmeteo CSV — v3 uses _openmeteo variant)
     print("5. Building weather station list...")
     wx_file = "weather_data_portugal_openmeteo.csv"
     weather_data = pd.read_csv(data_path("01_weather", wx_file))
@@ -958,7 +938,6 @@ def prepare():
     ).to_file(str(live("LIVE_MODEL_weather_stations_static.geojson")), driver="GeoJSON")
     print(f"   Saved: LIVE_MODEL_weather_stations_static.geojson ({len(coords)} stations)")
 
-    # 6. Calibration refs (v3 uses _v3 CSV)
     print("6. Building calibration refs...")
     weather_all = pd.read_csv(data_path("01_weather", "weather_data_portugal_extreme_weather_incl_v3.csv"))
     np.savez(str(live("LIVE_MODEL_calibration_refs.npz")),
@@ -991,7 +970,6 @@ def fetch_meteoalarm_warnings():
 
     root = ET.fromstring(resp.content)
 
-    # Namespace map for ATOM + CAP
     ns = {
         "atom": "http://www.w3.org/2005/Atom",
         "cap":  "urn:oasis:names:tc:emergency:cap:1.2",
@@ -1003,20 +981,13 @@ def fetch_meteoalarm_warnings():
         entry_title = entry.findtext("atom:title", "", ns).strip()
         entry_updated = entry.findtext("atom:updated", "", ns).strip()
 
-        # The CAP alert may be embedded directly or linked.
-        # MeteoAlarm legacy feeds embed <cap:alert> or inline CAP fields
-        # in the entry. Try both patterns.
-
-        # Pattern A: Full CAP alert embedded inside entry
         alert = entry.find("cap:alert", ns)
         if alert is not None:
             infos = alert.findall("cap:info", ns)
         else:
-            # Pattern B: CAP info fields directly in entry (flattened)
             infos = entry.findall("cap:info", ns)
 
         if not infos:
-            # Pattern C: No CAP — parse from ATOM content/summary
             summary = entry.findtext("atom:summary", "", ns).strip()
             if entry_title or summary:
                 warnings.append({
@@ -1026,19 +997,17 @@ def fetch_meteoalarm_warnings():
                     "headline": entry_title,
                     "description": summary,
                     "region":   "Portugal",
+                    "geocodes": [],
                     "onset":    entry_updated,
                     "expires":  "",
                 })
             continue
 
-        # Pick English info block, fall back to first
         info = next(
             (i for i in infos if (i.findtext("cap:language", "", ns) or "").startswith("en")),
             infos[0]
         )
 
-        # Extract severity from awareness_level parameter
-        # Format: "3; orange; Severe" or "2; yellow; Moderate"
         severity = "yellow"
         awareness_type_str = ""
         for param in info.findall("cap:parameter", ns):
@@ -1053,7 +1022,6 @@ def fetch_meteoalarm_warnings():
             if vname == "awareness_type" and val:
                 awareness_type_str = val
 
-        # Fallback: map CAP severity to color
         if severity == "yellow":
             sev_text = (info.findtext("cap:severity", "", ns) or "").lower()
             if "extreme" in sev_text:
@@ -1061,12 +1029,10 @@ def fetch_meteoalarm_warnings():
             elif "severe" in sev_text:
                 severity = "orange"
 
-        # Region from area/areaDesc
         areas = [a.findtext("cap:areaDesc", "", ns)
                  for a in info.findall("cap:area", ns)]
         region = ", ".join(a for a in areas if a) or "Portugal"
 
-        # EMMA geocodes (useful for mapping to districts)
         geocodes = []
         for area in info.findall("cap:area", ns):
             for gc in area.findall("cap:geocode", ns):
@@ -1105,6 +1071,28 @@ def fetch_meteoalarm_warnings():
                 pass
         active.append(w)
 
+    # Exclude Azores and Madeira — dashboard covers mainland Portugal only
+    EXCLUDED_REGIONS = {"açores", "azores", "madeira"}
+    # MeteoAlarm EMMA_IDs: PT03x = Azores, PT04x = Madeira
+    EXCLUDED_EMMA = {"PT031", "PT032", "PT033", "PT034", "PT035", "PT036",
+                     "PT041", "PT042"}
+
+    def _is_island_warning(w):
+        """Return True if warning applies only to Azores or Madeira."""
+        region_lower = (w.get("region") or "").lower()
+        if any(excl in region_lower for excl in EXCLUDED_REGIONS):
+            return True
+        geocodes = w.get("geocodes", [])
+        if geocodes and all(
+            any(gc.startswith(prefix) for prefix in EXCLUDED_EMMA)
+            for gc in geocodes
+        ):
+            return True
+        return False
+
+    active = [w for w in active if not _is_island_warning(w)]
+    print(f"  ✓ Filtered to mainland: {len(active)} warnings (excluded Azores/Madeira)")
+
     # Sort: red → orange → yellow
     order = {"red": 0, "orange": 1, "yellow": 2}
     active.sort(key=lambda w: order.get(w["severity"], 3))
@@ -1127,7 +1115,6 @@ def daily_run(test=False):
     # Fetch live MeteoAlarm warnings
     fetch_meteoalarm_warnings()
 
-    # Load static files
     print("\nLoading static files...")
     substation_gdf   = gpd.read_file(str(live("LIVE_MODEL_substation_static.geojson")))
     weather_stations = gpd.read_file(str(live("LIVE_MODEL_weather_stations_static.geojson")))
@@ -1135,14 +1122,12 @@ def daily_run(test=False):
     cal = np.load(str(live("LIVE_MODEL_calibration_refs.npz")))
     calibration_refs = {k: cal[k] for k in cal.files}
 
-    # v3: season+location-aware stats from CSV
     stats_path = ROOT / "weather_extreme_baseline_stats_v2.csv"
     if not stats_path.exists():
         raise FileNotFoundError(f"Missing: {stats_path}\nRun --prepare or place the file in the repo root.")
     stats_df = pd.read_csv(str(stats_path))
     print(f"   Loaded stats_df: {len(stats_df)} rows, columns: {list(stats_df.columns)}")
 
-    # Load model (v3: cal_cv_full.pkl in GB_final_v5)
     import joblib
     model_dir = ROOT / "models" / "GB_final_v5"
     cal_model_path = model_dir / "cal_cv_full.pkl"
@@ -1162,7 +1147,6 @@ def daily_run(test=False):
     print(f"Model loaded: {type(model).__name__}, calibrated={hasattr(model, 'calibrated_classifiers_')}")
     print(f"Risk thresholds: {risk_config['thresholds']}")
 
-    # Fetch forecast
     print("\nFetching weather forecast...")
     def to_geodf(df, lon="longitude", lat="latitude"):
         return gpd.GeoDataFrame(df, geometry=gpd.points_from_xy(df[lon], df[lat]), crs="EPSG:4326")
@@ -1173,22 +1157,20 @@ def daily_run(test=False):
     historical_gdf["location_id"] = historical_gdf["latitude"].astype(str) + "," + historical_gdf["longitude"].astype(str)
     forecast_gdf["location_id"]   = forecast_gdf["latitude"].astype(str) + "," + forecast_gdf["longitude"].astype(str)
 
-    # Build features (v3: pass stats_df DataFrame)
     print("\nBuilding forecast features...")
     forecast_features, errors = build_forecast_features(
         substations_gdf=substation_gdf,
         forecast_df=forecast_gdf,
         weather_gdf_historical=historical_gdf,
         lookback_days=14, n_closest=5,
-        historical_stats=stats_df,         # DataFrame, not dict
+        historical_stats=stats_df,
         calibration_refs=calibration_refs,
         debugg=True,
-        extra_cols=["nominal voltage (v)", "elevation_m"],  # matches v3 cell 17
+        extra_cols=["nominal voltage (v)", "elevation_m"],
     )
     if errors:
         print(f"{len(errors)} errors (first 3): {errors[:3]}")
 
-    # Score — v3 encoder handling
     print("\nScoring...")
     result_gdf = forecast_features.copy()
     if "lon" not in result_gdf.columns:
@@ -1210,12 +1192,10 @@ def daily_run(test=False):
 
     print(f"Categorical cols: {categorical_cols}")
 
-    # Fill missing categorical cols
     for col in categorical_cols:
         if col not in result_gdf.columns:
             result_gdf[col] = "Subestação" if col == "type of installation" else "Unknown"
 
-    # Sanity check
     missing_num = [f for f in numeric_feature_names if f not in result_gdf.columns]
     if missing_num:
         print(f"WARNING — missing numeric features: {missing_num}")
@@ -1231,7 +1211,6 @@ def daily_run(test=False):
 
     result_gdf["probability"] = probas
 
-    # v3: calm_factor=1.5 risk binning
     risk_labels = assign_risk_bins(
         probas,
         df=result_gdf,
@@ -1245,7 +1224,6 @@ def daily_run(test=False):
     print("Risk distribution:")
     print(result_gdf["risk_class"].value_counts().to_string())
 
-    # Merge criticality (v3 also pulls poi_count, enterprise_count)
     print("\nMerging criticality data...")
     criticality_gdf = gpd.read_file(str(data_path("06_Output", "Criticality_Index_Output_26022026.geojson")))
 
@@ -1266,7 +1244,6 @@ def daily_run(test=False):
         left_on="installation code", right_on="installation_code", how="left",
     )
 
-    # Drop intermediate columns — v3 drop list
     drop_auto = [c for c in merged.columns if
                  "extreme_indicator" in c or "is_extreme" in c or
                  c == "iso_week" or c in ["is_winter", "is_spring", "is_summer", "is_autumn"]]
@@ -1282,7 +1259,7 @@ def daily_run(test=False):
         "is_peak_demand", "month_sin", "month_cos", "week_sin", "week_cos",
         "risk_level", "is_critical_conditions", "total_hazard_risk", "avg_hazard_risk",
         "max_hazard_risk", "high_risk_hazards", "is_multi_hazard_site",
-        "elevation_category", "is_mid_elevation", "is_mountain",   # v3: is_mountain dropped
+        "elevation_category", "is_mid_elevation", "is_mountain",
         "elevation_normalized", "flood_exposure", "flood_prone", "rain_flood_risk",
         "extreme_rain_flood", "heavy_rain_flood", "urban_flood_active",
         "heat_fire_risk", "fire_weather", "extreme_fire_weather", "wind_fire_risk",
@@ -1290,7 +1267,7 @@ def daily_run(test=False):
         "elevation_temp_gradient", "compound_weather_hazard", "is_compound_critical",
         "stress_hazard_product", "high_stress_high_risk", "summer_drought_stress",
         "hazard_activation_score", "is_hazard_activated",
-        "fg_max_7d", "fg_max_14d",           # v3: fg_max_3d kept, 7d/14d dropped
+        "fg_max_7d", "fg_max_14d",
         "tn_min_7d", "temp_range_max_7d",
         "consecutive_extreme_days", "consecutive_freeze_days", "consecutive_wind_extreme_days",
         "weather_stress_mean_7d", "weather_stress_max_7d", "weather_risk_mean_7d",
@@ -1304,7 +1281,6 @@ def daily_run(test=False):
     merged = merged.drop(columns=all_drop, errors="ignore")
     merged = merged.rename(columns={"installation code": "installation_code"})
 
-    # Save
     out_path = ROOT / "predictions.csv"
     merged.drop(columns="geometry", errors="ignore").to_csv(str(out_path), index=False)
     print(f"\nSaved: {out_path} ({len(merged)} rows, {merged['installation_code'].nunique()} substations)")

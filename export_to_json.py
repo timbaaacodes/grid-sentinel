@@ -12,7 +12,6 @@ Output structure:
 """
 
 import os, sys, re, json
-from datetime import datetime, timezone
 import pandas as pd
 
 
@@ -189,11 +188,31 @@ def export(input_path, output_dir):
     wkt_dir = os.path.join(output_dir, "wkt")
     wkt_count = export_wkt(static, wkt_dir)
 
+    # Copy MeteoAlarm warnings JSON (produced by run_model.py) into output
+    import shutil
+    meteoalarm_src = os.path.join(
+        os.path.dirname(os.path.abspath(input_path)), "DATA", "09_LIVE_DATA", "meteoalarm.json"
+    )
+    # Also check relative to script location
+    if not os.path.exists(meteoalarm_src):
+        meteoalarm_src = os.path.join(
+            os.path.dirname(os.path.abspath(__file__)), "DATA", "09_LIVE_DATA", "meteoalarm.json"
+        )
+    meteoalarm_dst = os.path.join(output_dir, "meteoalarm.json")
+    if os.path.exists(meteoalarm_src):
+        shutil.copy2(meteoalarm_src, meteoalarm_dst)
+        print(f"  + meteoalarm.json (copied from {meteoalarm_src})")
+    else:
+        # Write an empty array so the frontend doesn't 404
+        with open(meteoalarm_dst, "w") as f:
+            json.dump([], f)
+        print(f"  + meteoalarm.json (empty — no source found at {meteoalarm_src})")
+
     manifest = {
         "dates": dates,
         "stations": len(recs),
         "wkt_available": wkt_count > 0,
-        "model_run": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+        "model_run": dates[-1] if dates else None,
     }
     with open(os.path.join(output_dir, "manifest.json"), "w") as f:
         json.dump(manifest, f, indent=2)
