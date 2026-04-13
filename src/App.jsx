@@ -1534,15 +1534,37 @@ function AnalyticsView({ data, historyData }) {
 }
  
 // ── WEATHER & HAZARDS ────────────────────────────────────────────────
-function WeatherView({ data, allData, dates, onSelect, searchTerm }) {
+function WeatherView({ data, allData, dates, selDate, onSelect, searchTerm }) {
   const isMobile = useIsMobile();
-  const [meteoAlarms, setMeteoAlarms] = useState([]);
+  const [meteoAlarmsRaw, setMeteoAlarmsRaw] = useState([]);
     useEffect(() => {
       fetch(assetUrl("data/meteoalarm.json"))
         .then(r => r.ok ? r.json() : [])
-        .then(setMeteoAlarms)
-        .catch(() => setMeteoAlarms([]));
+        .then(setMeteoAlarmsRaw)
+        .catch(() => setMeteoAlarmsRaw([]));
     }, []);
+
+  // Filter MeteoAlarm warnings to only those active on the selected forecast day
+  const meteoAlarms = useMemo(() => {
+    if (!meteoAlarmsRaw.length) return [];
+    if (!selDate) return meteoAlarmsRaw;
+    const dayStart = new Date(selDate + "T00:00:00");
+    const dayEnd = new Date(selDate + "T23:59:59");
+    return meteoAlarmsRaw.filter(w => {
+      // If no timestamps at all, show on every day (safe fallback)
+      if (!w.onset && !w.expires) return true;
+      const onset = w.onset ? new Date(w.onset) : null;
+      const expires = w.expires ? new Date(w.expires) : null;
+      // Skip if onset is invalid or expires is invalid
+      if (onset && isNaN(onset.getTime())) return true;
+      if (expires && isNaN(expires.getTime())) return true;
+      // Warning must overlap with the selected day:
+      // onset <= end of day AND expires >= start of day
+      if (expires && expires < dayStart) return false; // expired before this day
+      if (onset && onset > dayEnd) return false;       // starts after this day
+      return true;
+    });
+  }, [meteoAlarmsRaw, selDate]);
  
   const { hovered, hoverPos, handleHover } = useMapHover();
   const supplyWkt = useSupplyWkt(hovered);
@@ -1667,14 +1689,14 @@ function WeatherView({ data, allData, dates, onSelect, searchTerm }) {
                 boxShadow: `0 0 8px ${SEVERITY_COLORS[w.severity]}60`,
               }} />
               <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontSize: 10, fontWeight: 600, color: "#dde4ec", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{w.title}</div>
-                <div style={{ fontSize: 9, color: "#4a5a6e", fontFamily: mono }}>{w.region}{w.expires ? ` · until ${(() => { try { const d = new Date(w.expires); return isNaN(d.getTime()) ? w.expires : d.toLocaleString("pt-PT", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }); } catch { return w.expires; } })()}` : ""}</div>
+                <div style={{ fontSize: 10, fontWeight: 600, color: "#dde4ec", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{(w.title || "").replace(/\b(yellow|orange|red|extreme|severe|moderate)\b/gi, "").replace(/^\s*[-—–:]+\s*/, "").replace(/\s{2,}/g, " ").trim()}</div>
+                <div style={{ fontSize: 9, color: "#4a5a6e", fontFamily: mono }}>{(() => { const r = (w.region || "").replace(/\bPortugal\b/gi, "").replace(/,\s*,/g, ",").replace(/^[,\s]+|[,\s]+$/g, "").trim(); const exp = w.expires ? (() => { try { const d = new Date(w.expires); return isNaN(d.getTime()) ? "" : d.toLocaleString("pt-PT", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }); } catch { return ""; } })() : ""; const parts = [r, exp ? "until " + exp : ""].filter(Boolean); return parts.join(" — "); })()}</div>
               </div>
             </div>
           ))}
           {meteoAlarms.length === 0 && (
             <div style={{ padding: "8px 16px", fontSize: 10, color: "#3a4a5e", fontFamily: mono, fontStyle: "italic" }}>
-              No active warnings for mainland Portugal
+              No active warnings for mainland Portugal{selDate ? ` on ${selDate}` : ""}
             </div>
           )}
         </div>
@@ -2282,7 +2304,7 @@ export default function App() {
  
   const hiN = data.filter(s => s.risk_class?.toLowerCase() === "high").length;
   const elN = data.filter(s => s.risk_class?.toLowerCase() === "elevated").length;
-  const modelRun = modelRunTs || (dates.length > 0 ? dates[0] : "—");
+  const modelRun = modelRunTs || (dates.length > 0 ? dates[dates.length - 1] : "—");
  
   if (source === "loading") return (
     <div style={{ width: "100%", height: "100vh", background: "#070d15", display: "flex", alignItems: "center", justifyContent: "center", color: "#4a5a6e", fontFamily: mono }}>
@@ -2350,7 +2372,7 @@ export default function App() {
           <>
             {tab === "map" && <RiskMapView data={data} searchTerm={search} allData={allData} />}
             {tab === "analytics" && <AnalyticsView data={data} historyData={historyData} />}
-            {tab === "weather" && <WeatherView data={data} allData={allData} dates={dates} onSelect={handleSelect} searchTerm={search} />}
+            {tab === "weather" && <WeatherView data={data} allData={allData} dates={dates} selDate={selDate} onSelect={handleSelect} searchTerm={search} />}
           </>
         )}
       </main>
