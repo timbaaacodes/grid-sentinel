@@ -75,16 +75,5 @@
     "geocodes": [],
     "onset": "2026-04-15T11:08:47Z",
     "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/da423b26-5952-4bb7-ac5a-72c3565f2c20?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Coastalevent Warning issued for Portugal - Açores - Grupo Ocidental",
-    "headline": "Yellow Coastalevent Warning issued for Portugal - Açores - Grupo Ocidental",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-04-13T09:42:10Z",
-    "expires": ""
   }
 ]
