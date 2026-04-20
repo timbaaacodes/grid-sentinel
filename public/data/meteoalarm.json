@@ -1,13 +1,46 @@
 [
   {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/110b138d-62bf-43fc-bf90-3ddbe15f2d53?index_info=1&index_area=0&index_geocode=0",
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/56e6cd3a-92de-4de2-b86e-c6d0c0b72f9d?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
-    "title": "Yellow Rain Warning issued for Portugal - Açores - Grupo Oriental",
-    "headline": "Yellow Rain Warning issued for Portugal - Açores - Grupo Oriental",
+    "title": "Yellow Coastalevent Warning issued for Portugal - Açores - Grupo Central",
+    "headline": "Yellow Coastalevent Warning issued for Portugal - Açores - Grupo Central",
     "description": "",
     "region": "Portugal",
     "geocodes": [],
-    "onset": "2026-04-18T10:01:15Z",
+    "onset": "2026-04-19T21:22:49Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/455fde25-07aa-4c01-b335-8bd9f6037294?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Wind Warning issued for Portugal - Açores - Grupo Central",
+    "headline": "Yellow Wind Warning issued for Portugal - Açores - Grupo Central",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-04-19T21:22:49Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/540f8572-5e25-4aa0-96d4-bcaaf7e61025?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Coastalevent Warning issued for Portugal - Açores - Grupo Ocidental",
+    "headline": "Yellow Coastalevent Warning issued for Portugal - Açores - Grupo Ocidental",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-04-19T21:22:49Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/d41f7428-a744-4cd1-a010-2e1d69cf2dd8?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Wind Warning issued for Portugal - Açores - Grupo Ocidental",
+    "headline": "Yellow Wind Warning issued for Portugal - Açores - Grupo Ocidental",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-04-19T21:22:49Z",
     "expires": ""
   }
 ]
