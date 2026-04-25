@@ -1,5 +1,71 @@
 [
   {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/41938e04-4ed9-4e85-ba1a-f5ff1b28900c?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Rain Warning issued for Portugal - Castelo Branco",
+    "headline": "Yellow Rain Warning issued for Portugal - Castelo Branco",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-04-24T18:26:14Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/844975bd-37d8-4bba-81ed-2d8f2c77a46f?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Rain Warning issued for Portugal - Guarda",
+    "headline": "Yellow Rain Warning issued for Portugal - Guarda",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-04-24T18:26:14Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/94fd4c47-c083-4e6f-9f33-a8d68a7ad83c?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Rain Warning issued for Portugal - Bragança",
+    "headline": "Yellow Rain Warning issued for Portugal - Bragança",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-04-24T18:26:14Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/cf0ec1b2-fb72-4fb6-abcc-1758258001eb?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Rain Warning issued for Portugal - Castelo Branco",
+    "headline": "Yellow Rain Warning issued for Portugal - Castelo Branco",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-04-24T06:12:23Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/87818709-cf58-4aa2-aea5-1df31295af8f?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Rain Warning issued for Portugal - Guarda",
+    "headline": "Yellow Rain Warning issued for Portugal - Guarda",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-04-24T06:12:23Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/f83f502b-1c08-489a-afce-c825ffeb92bb?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Rain Warning issued for Portugal - Bragança",
+    "headline": "Yellow Rain Warning issued for Portugal - Bragança",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-04-24T06:12:23Z",
+    "expires": ""
+  },
+  {
     "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/2bbac47b-f927-4901-a634-0902e1ea5f56?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Yellow Thunderstorm Warning issued for Portugal - Viseu",
