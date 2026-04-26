@@ -16,11 +16,13 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repo (with LFS)
+      - name: Checkout repo
         uses: actions/checkout@v4
         with:
-          lfs: true          # ← pulls actual LFS file content, not pointers
+          lfs: false
 
+      - name: Pull only required LFS files
+        run: git lfs pull --include="models/GB_final_v5/*.pkl,DATA/02_substation/*.geojson,DATA/03_hazard/*.geojson,DATA/01_weather/*.csv,DATA/04_outage/*.geojson,DATA/06_Output/*.geojson,weather_extreme_baseline_stats_v2.csv"
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -70,6 +72,7 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          git rm --cached predictions.csv 2>/dev/null || true
           git add public/data/
           git diff --cached --quiet || git commit -m "data: nightly update $(date -u +'%Y-%m-%d')"
           git push
