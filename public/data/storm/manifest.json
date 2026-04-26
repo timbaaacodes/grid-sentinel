@@ -1,0 +1,13 @@
+{
+  "dates": [
+    "2026-01-28",
+    "2026-01-29",
+    "2026-01-30",
+    "2026-01-31"
+  ],
+  "stations": 397,
+  "event": "Storm Kristin",
+  "description": "Historical storm event \u2014 Jan 28\u201331 2026",
+  "generated_at": "2026-04-26T14:15:15.313718",
+  "static": true
+}

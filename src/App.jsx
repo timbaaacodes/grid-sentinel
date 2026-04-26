@@ -1838,48 +1838,69 @@ function MethodologyView() {
         { name: "E-REDES Infrastructure", desc: "Substation locations, installation codes, type classifications, supply area geometries, and grid topology for the Portuguese electrical distribution network" },
         { name: "OpenMeteo", desc: "Daily Live Weather Forecast for ~1734 weather stations across the Portuguese Mainland, identical to the historical climate variables" },
         { name: "Copernicus", desc: "ERA5 Reanalysis -  Historical daily climate variables (temperature, humidity, precipitation, wind) at the station level, sourced from ECMWF ERA5 via Copernicus CDS" },
-        { name: "ThinkHazard! ", desc: "Natural hazard risks" },
-        { name: "INE ", desc: "Population density, enterprise footprints used for criticality scoring" },
-        { name: "OSM", desc: "Points of interest location (hospitals, schools, critical facilities) within each substation supply area, used for criticality scoring" },
+        { name: "ThinkHazard! ", desc: "Natural hazard risks such as flood risk, wildifire risk for >300 communes." },
+        { name: "INE ", desc: "Population density, enterprise footprints across > 3,000 parishes" },
+        { name: "OSM", desc: "Points of interest location (hospitals, schools, critical facilities) within each substation supply area" },
         { name: "Google Places API", desc: "Substation elvation" },
       ],
     },
     {
-      icon: "⚙️",
-      title: "Feature Engineering",
-      color: "#c084fc",
-      content: `The model ingests 75 engineered features across four categories. Static infrastructure features encode each station's physical location (elevation, coastal distance, terrain type) and natural hazard exposure from nine hazard layers. Dynamic meteorological features include daily observations and ECMWF short-range forecasts: temperature extremes, wind gust magnitude, precipitation accumulation, and humidity. Rolling aggregates (3-day, 7-day, 14-day windows) capture antecedent soil saturation and cumulative stress. Compound features combine spatial and meteorological signals—for example, lowland_river_flood activates when a lowland station has received >30 mm rainfall in 3 days in a river flood zone.`,
-    },
+    icon: "⚙️",
+    title: "Feature Engineering",
+    color: "#c084fc",
+    items: [
+      { name: "Overview", desc: "114 candidate features engineered from 9 datasets across 7 sources. After multicollinearity reduction (VIF > 10 or pairwise correlation > 0.85 removed), 26 features across 7 categories are retained for the final model." },
+      { name: "Raw Weather", desc: "Daily observations from the E-OBS gridded dataset (0.1° resolution, ≈9 km): wind speed, precipitation, mean/min/max temperature, relative humidity, and shortwave radiation. Substation-level values are interpolated from the 5 nearest grid points using Inverse Distance Weighting (IDW, power p=2)." },
+      { name: "Temporal Rolling Features", desc: "Rolling aggregates over 3-day, 7-day, and 14-day lookback windows capture cumulative atmospheric stress preceding an event: cumulative precipitation, maximum wind speed, consecutive rain days, and consecutive heavy rain days. Disturbed installations show nearly double the consecutive rain days of undisturbed ones (4.54 vs 2.46)." },
+      { name: "Extreme Weather Indicators", desc: "Each weather variable is normalised using a station- and season-specific z-score, ensuring a cold spell in the south and north receive equivalent scores relative to their local climate. Binary flags are activated when the z-score exceeds a seasonally calibrated threshold. Heavy rain (rr > 20 mm) is the strongest binary predictor, active on 46.6% of disturbed vs 17.7% of undisturbed days." },
+      { name: "Compound & Hazard Features", desc: "Interaction terms combine dynamic weather with static hazard exposure from 9 ThinkHazard! dimensions (river flood, urban flood, coastal flood, landslide, wildfire, extreme heat, and others). Examples: rain_flood_risk multiplies daily precipitation by flood exposure score; fire_weather flags days where temperature exceeds 30°C, humidity falls below 30%, and wildfire exposure is elevated." },
+      { name: "Spatial & Infrastructure Features", desc: "Static per-substation features include elevation (4 categories), distance to coast, distance to nearest substation, substation density within 5 km, and coastal binary flag. Voltage interaction terms isolate structural vulnerability: isolated_15kv (the top-ranked feature by permutation importance), rural_15kv_exposure, and isolated_15kv_distance." },
+      { name: "Temporal Encoding", desc: "Cyclical sine/cosine encodings of month and ISO week preserve the circular nature of seasonality without ordinal bias. An autumn binary flag is included separately given the pronounced October–February disturbance concentration aligned with the Atlantic storm season." },
+    ],
+  },
     {
       icon: "🤖",
       title: "Risk Model",
       color: "#ff7a2d",
-      content: `Disturbance probability is estimated by a gradient-boosted classifier trained on historical disturbance records from 2015–2024. The model outputs a continuous probability in [0, 1] for each station-day pair. Risk class is assigned via calibrated thresholds derived from ROC analysis: Low (< 0.25), Medium (0.25–0.50), Elevated (0.50–0.75), and High (> 0.75).`, 
-      //The model is retrained quarterly as new outage data accumulates. Uncertainty is not yet propagated to the interface — this is a planned enhancement.`,
+      items: [
+        { name: "Algorithm", desc: "Gradient Boosting classifier (scikit-learn), selected after benchmarking against Random Forest, XGBoost, and LightGBM on identical train/validation/test splits. GB delivered the strongest baseline accuracy and F2-score; hyperparameters were optimised via RandomizedSearchCV with 500 iterations and 5-fold stratified cross-validation, using F2-score as the optimisation metric." },
+        { name: "Probability Calibration", desc: "Raw model scores are post-processed with isotonic regression calibration (CalibratedClassifierCV, cv=5), reducing expected calibration error by 30% relative to the uncalibrated model. Calibrated probabilities are used for all threshold decisions and dashboard outputs." },
+        { name: "Decision Threshold", desc: "Operating threshold set at t = 0.40, selected as the best trade-off between false negatives (missed disturbances) and false positives (unnecessary alerts). At this threshold: 82.0% precision, 70.9% recall, 11.3% false alarm rate. The F2-score is used as the primary metric throughout, penalising missed disturbances roughly twice as heavily as false alarms." },
+        { name: "Static Risk Thresholds", desc: "Risk classes are derived from ROC analysis on the held-out test set: Low (< 0.15), Medium (0.15–0.30), Elevated (0.30–0.70), High (≥ 0.70). The top tercile of stations by predicted probability captures 70.9% of all actual disturbances, yielding a cumulative lift of ≈ 2.0." },
+        { name: "Dynamic Calm-Weather Adjustment", desc: "Because the model was trained on extreme-weather event days, baseline probabilities can reach 0.15–0.40 even under calm conditions, driven by rolling features such as 7-day cumulative precipitation. If the 90th-percentile network-wide probability falls below 0.15, all thresholds are scaled up by a factor of 1.5 (adjusted boundaries: 0.225 / 0.45 / 0.99), suppressing noise on routine days while preserving full sensitivity during genuine events." },
+        { name: "Sampling Strategy", desc: "Three-type sampling provides dual learning signals: Type A (disturbed stations on event dates, label=1) vs. Type B (same disturbed stations on calm dates, label=0) teaches weather thresholds; Type A vs. Type C (non-disturbed stations on the same event dates, label=0) teaches installation vulnerability. This prevents the model from treating station identity as a sufficient predictor." },
+      ],
     },
     {
       icon: "⬡",
       title: "Criticality Index",
       color: "#3ddc84",
-      content: `The Criticality Index (CI) is a composite score in [0, 1] measuring each substation's socio-economic importance, independent of weather conditions. It is computed as a weighted average of three normalised sub-scores: Population Score (POP) based on the number of people served; Enterprise Score (ENT) reflecting the density and economic weight of businesses in the supply area; and POI Score reflecting the count and category of critical infrastructure (hospitals, schools, emergency services). Weights are currently equal (1/3 each) and will be refined through stakeholder consultation.`,
+      items: [
+        { name: "Purpose", desc: "A composite score in [0, 1] ranking each substation by its socio-economic consequence in case of disturbance, independent of weather conditions. Metropolitan substations (Greater Lisbon, Porto) dominate the upper range, with top-ranked installations scoring above 0.90." },
+        { name: "Population (POP) — weight 0.4", desc: "Resident population allocated to each substation via a line-length-proportional mechanism across all 2,882 mainland parishes. Allocated population ranges from 675 to 110,577 residents (median 21,465). Log-transformed before normalisation to compress right skew." },
+        { name: "Critical Infrastructure (POI) — weight 0.4", desc: "Tier-weighted count of critical facilities from OpenStreetMap within each substation's supply area. Tier 1 (hospitals, emergency services, utilities): weight 10 — Tier 2 (schools, pharmacies, government offices): weight 5 — Tier 3 (railway stations, airports): weight 3 — Tier 4 (fuel stations): weight 1." },
+        { name: "Enterprise Activity (ENT) — weight 0.2", desc: "Sector-weighted enterprise count per supply area. High electricity-dependency sectors (health, energy, water & waste): weight 3 — Moderate dependency (manufacturing, transport, ICT): weight 2 — Remaining sectors: weight 1. Receives the lowest pillar weight as economic activity is spatially more diffuse and less uniquely attributable to a single substation." },
+        { name: "Allocation Method", desc: "Socio-economic data is available at parish level, while substation impact is line-defined. Each supply-line network is intersected with all 2,882 parish polygons, and each substation receives a share of a parish's population and enterprises proportional to its line length within that parish. Full coverage is achieved across all parishes with zero population leakage." },
+        // { name: "Usage", desc: "The CI is used for prioritisation and visualisation only — it does not influence risk classification thresholds. Substations with CI above 0.70 are rendered with a larger map marker regardless of weather conditions. High-risk stations with a high CI are surfaced as priority alerts in Grid Sentinel PT." },
+      ],
     },
     {
       icon: "📊",
       title: "Validation & Performance",
       color: "#ff2d2d",
       items: [
-        { name: "Dataset", desc: "~850,000 station-day records from 2015–2024, with approximately 2.1% positive (outage) labels. Strict temporal cross-validation (training on years T−2 and earlier, evaluating on T−1)." },
-        { name: "AUC-ROC", desc: "0.83 (95% CI: 0.81–0.85) on the 2023 held-out test set, indicating strong discriminative ability across the full probability range." },
-        { name: "Precision @ High Risk", desc: "~61% — approximately 6 in 10 High-risk predictions correspond to observed outages within the forecast horizon." },
-        { name: "Recall @ High + Elevated", desc: "~79% — the model captures nearly 4 in 5 actual outage events when both risk tiers are treated as positive." },
-        { name: "Known Limitations", desc: "The model underperforms for very rare compound events (e.g., simultaneous earthquake + storm). Vegetation state (drought stress) is approximated rather than directly observed. Outage labels include maintenance events not caused by weather, adding label noise." },
+        { name: "Dataset", desc: "397 primary substations (HV/MV interface) on the Portuguese mainland, spanning 2015–2024. Three-type sampling strategy yields 4,699 training, 977 validation, and 694 test samples across 29 extreme weather event dates. Installation-level split ensures the model is evaluated on entirely unseen substations." },
+        { name: "AUC-ROC", desc: "0.866 on the held-out test set (61 unseen installations), nearly doubling the random baseline average precision of 0.419." },
+        { name: "Precision & Recall", desc: "82.0% precision and 70.9% recall at the selected operating threshold (t = 0.40), with a false alarm rate of 11.3%. The top tercile of stations by predicted probability captures 70.9% of all actual disturbances (cumulative lift ≈ 2.0)." },
+        { name: "Overall Accuracy", desc: "81.3% on the held-out test set (560/689 correct predictions), with an F1-score of 76.1%. The F2-score is prioritised during training to penalise missed disturbances more heavily than false alarms." },
+        { name: "Known Limitations", desc: "Systematic blind spot for isolated 15 kV substations disturbed by moderate but persistent rainfall rather than peak intensity events — all 84 missed disturbances fall into this category. E-OBS reanalysis has reduced coverage in coastal areas. OSM-based critical infrastructure data has varying regional completeness." },
       ],
-    },
+      },
     {
       icon: "📋",
       title: "References & Acknowledgements",
       color: "#6b7a8e",
-      content: `This dashboard was developed as part of a master thesis at Catolica Lisbon School of Business and Economics. Data usage is subject to the respective data provider terms. Model outputs are for research and planning support purposes only and should not replace operational engineering judgment.\n\nFull methodology documentation, training code, and evaluation notebooks will be made available in the project repository (link TBD). Contact: s-tbajramaj@ucp.pt.`,
+      content: `This dashboard was developed as part of a master thesis at Catolica Lisbon School of Business and Economics. Data usage is subject to the respective data provider terms. Model outputs are for research and planning support purposes only and should not replace operational engineering judgment. Contact: s-tbajramaj@ucp.pt.`,
     },
   ];
  
@@ -1893,7 +1914,6 @@ function MethodologyView() {
         <p style={{ margin: 0, fontSize: 13, color: "#6b7a8e", lineHeight: 1.7 }}>
           Substation disturbance risk forecasting for the Portuguese electrical distribution grid.
           This page summarises the data sources, feature engineering, modelling approach, and validation results underpinning the dashboard.
-          Content is preliminary — full methodology paper in preparation.
         </p>
         <div style={{ marginTop: 16, display: "flex", gap: 10, flexWrap: "wrap" }}>
           {[[">100 features", "#5eaaff"], ["9 hazard types", "#ffc42d"], ["Daily forecasts", "#3ddc84"], ["GB ensemble", "#c084fc"]].map(([l, c]) => (
@@ -2001,7 +2021,7 @@ function parseCSV(text) {
 // ═══════════════════════════════════════════════════════════════
 // FORECAST TIMELINE SCRUBBER
 // ═══════════════════════════════════════════════════════════════
-function ForecastTimeline({ dates, selected, onSelect, isMobile }) {
+function ForecastTimeline({ dates, selected, onSelect, isMobile, mode }) {
   if (!dates || dates.length === 0) return null;
 
   const today = new Date().toISOString().slice(0, 10);
@@ -2060,12 +2080,16 @@ function ForecastTimeline({ dates, selected, onSelect, isMobile }) {
           let labelColor = "#3a4a5e";
           let bgColor = "transparent";
 
+          const stormAccent = "#ff7a2d";
+          const liveAccent  = "#5eaaff";
+          const accent = mode === "storm" ? stormAccent : liveAccent;
+
           if (it.isToday) {
-            tickColor = "#3ddc84";
-            labelColor = "#3ddc84";
+            tickColor = mode === "storm" ? stormAccent : "#3ddc84";
+            labelColor = mode === "storm" ? stormAccent : "#3ddc84";
           } else if (it.isFuture) {
-            tickColor = "#5eaaff";
-            labelColor = "#5a7a9e";
+            tickColor = accent;
+            labelColor = mode === "storm" ? stormAccent : "#5a7a9e";
           }
 
           if (isActive) {
@@ -2073,8 +2097,8 @@ function ForecastTimeline({ dates, selected, onSelect, isMobile }) {
               ? "rgba(122, 146, 176, 0.12)"
               : it.isToday
                 ? "rgba(61, 220, 132, 0.12)"
-                : "rgba(94, 170, 255, 0.15)";
-            labelColor = it.isPast ? "#7a92b0" : it.isToday ? "#3ddc84" : "#5eaaff";
+                : mode === "storm" ? "rgba(255, 122, 45, 0.15)" : "rgba(94, 170, 255, 0.15)";
+            labelColor = it.isPast ? "#7a92b0" : it.isToday ? (mode === "storm" ? "#ff7a2d" : "#3ddc84") : (mode === "storm" ? "#ff7a2d" : "#5eaaff");
           }
 
           return (
@@ -2230,6 +2254,11 @@ export default function App() {
   const [source, setSource] = useState("loading");
   const [time, setTime] = useState(new Date());
   const [historyData, setHistoryData] = useState([]);
+  // ── Storm demo mode ──────────────────────────────────────
+  const [mode,           setMode]           = useState("live"); // "live" | "storm"
+  const [stormAllData,   setStormAllData]   = useState([]);
+  const [stormDates,     setStormDates]     = useState([]);
+  const [stormAvailable, setStormAvailable] = useState(false);;
   const [modelRunTs, setModelRunTs] = useState(null);
   const isMobile = useIsMobile();
  
@@ -2245,9 +2274,43 @@ export default function App() {
       } catch (e) { console.error("history.csv load error:", e); }
     })();
   }, []);
- 
+
+  // Load static storm data from public/data/storm/
   useEffect(() => {
     (async () => {
+      try {
+        const m = await fetch(assetUrl("data/storm/manifest.json"));
+        if (!m.ok) { console.log("Storm manifest not found:", m.status); return; }
+        const manifest = await m.json();
+        console.log("Storm manifest loaded:", manifest);
+
+        // static.json is optional — storm files already contain merged metadata
+        let sm = {};
+        try {
+          const st = await (await fetch(assetUrl("data/static.json"))).json();
+          st.forEach(s => { sm[s.station_name] = s; });
+        } catch (e) { console.warn("data/static.json not available, using storm data as-is"); }
+
+        const all = [];
+        for (const d of manifest.dates) {
+          try {
+            const dr = await (await fetch(assetUrl(`data/storm/${d}.json`))).json();
+            dr.forEach(r => {
+              all.push({ ...sm[r.station_name], ...r, date: r.forecast_date || r.date || d });
+            });
+            console.log(`Storm ${d}: ${dr.length} stations loaded`);
+          } catch (e) { console.warn(`Storm date ${d} missing`, e); }
+        }
+        console.log(`Storm total: ${all.length} rows, setting stormAvailable=${all.length > 0}`);
+        setStormAllData(all);
+        setStormDates(manifest.dates);
+        setStormAvailable(all.length > 0);
+      } catch (e) { console.error("Storm load failed:", e); }
+    })();
+  }, []); 
+  useEffect(() => {
+    (async () => {
+      
       // Try split format first
       try {
         const m = await fetch(assetUrl("data/manifest.json"));
@@ -2287,21 +2350,38 @@ export default function App() {
   useEffect(() => { const iv = setInterval(() => setTime(new Date()), 1000); return () => clearInterval(iv); }, []);
  
   const data = useMemo(() => {
-    if (!selDate || !allData.length) {
-      const byS = {};
-      allData.forEach(r => { const k = r.station_name; if (!byS[k] || (r.date > (byS[k].date || ""))) byS[k] = r; });
-      return Object.values(byS);
+    const src = mode === "storm" ? stormAllData : allData;
+    if (!selDate || !src.length) {
+    const byS = {};
+    src.forEach(r => { const k = r.station_name; if (!byS[k] || (r.date > (byS[k].date || ""))) byS[k] = r; });
+    return Object.values(byS);
     }
-    const f = allData.filter(r => r.date === selDate);
+    const f = src.filter(r => r.date === selDate);
     if (f.length > 0) return f;
     const byS = {};
-    allData.forEach(r => { const k = r.station_name; if (!byS[k] || r.date > byS[k].date) byS[k] = r; });
+    src.forEach(r => { const k = r.station_name; if (!byS[k] || r.date > byS[k].date) byS[k] = r; });
     return Object.values(byS);
-  }, [allData, selDate]);
+    }, [allData, stormAllData, selDate, mode]);
+
  
   const handleSelect = useCallback(s => setSelected(s), []);
   const handleClose = useCallback(() => setSelected(null), []);
  
+  const handleModeSwitch = useCallback((newMode) => {
+    setMode(newMode);
+    if (newMode === "storm") {
+    setSelDate(stormDates.length ? stormDates[stormDates.length - 1] : null);
+    } else {
+    setSelDate(dates.length ? dates[dates.length - 1] : null);
+    }
+    }, [stormDates, dates]);
+    // Live: last 5 past days + up to 3 future days  |  Storm: all 4 Jan 28-31 dates
+    const visibleDates = useMemo(() => {
+    if (mode === "storm") return stormDates;
+    const pastCutoff   = new Date(Date.now() - 5 * 86400000).toISOString().slice(0, 10);
+    const futureCutoff = new Date(Date.now() + 3 * 86400000).toISOString().slice(0, 10);
+    return dates.filter(d => d >= pastCutoff && d <= futureCutoff);
+    }, [mode, dates, stormDates]);
   const hiN = data.filter(s => s.risk_class?.toLowerCase() === "high").length;
   const elN = data.filter(s => s.risk_class?.toLowerCase() === "elevated").length;
   const modelRun = modelRunTs || (dates.length > 0 ? dates[dates.length - 1] : "—");
@@ -2331,7 +2411,35 @@ export default function App() {
           )}
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: isMobile ? 6 : 10, flexWrap: "nowrap", flex: 1, minWidth: 0 }}>
-          <ForecastTimeline dates={dates} selected={selDate} onSelect={setSelDate} isMobile={isMobile} />
+          {stormAvailable && (
+            <div data-tour="storm-toggle" style={{
+                display: "flex", background: "#0d1520",
+                border: "1px solid #1a2a3d", borderRadius: 6,
+                overflow: "hidden", flexShrink: 0,
+              }}>
+              <button
+                onClick={() => handleModeSwitch("live")}
+                style={{
+                  padding: isMobile ? "3px 8px" : "4px 12px", fontSize: 9, fontFamily: mono, fontWeight: 700,
+                  cursor: "pointer", border: "none", borderRight: "1px solid #1a2a3d",
+                  background: mode === "live" ? "#5eaaff18" : "transparent",
+                  color:      mode === "live" ? "#5eaaff"   : "#4a5a6e",
+                  transition: "background 0.15s, color 0.15s", whiteSpace: "nowrap",
+                }}
+              >📡 {!isMobile && "LIVE"}</button>
+              <button
+                onClick={() => handleModeSwitch("storm")}
+                style={{
+                  padding: isMobile ? "3px 8px" : "4px 12px", fontSize: 9, fontFamily: mono, fontWeight: 700,
+                  cursor: "pointer", border: "none",
+                  background: mode === "storm" ? "#ff7a2d18" : "transparent",
+                  color:      mode === "storm" ? "#ff7a2d"   : "#4a5a6e",
+                  transition: "background 0.15s, color 0.15s", whiteSpace: "nowrap",
+                }}
+              >⛈ {!isMobile && "STORM"}</button>
+            </div>
+          )}
+          <ForecastTimeline dates={visibleDates} selected={selDate} onSelect={setSelDate} isMobile={isMobile} mode={mode} />
           <div style={{ padding: "3px 10px", borderRadius: 5, background: (hiN > 0 || elN > 0) ? "#ff2d2d10" : "#141e2e", border: (hiN > 0 || elN > 0) ? "1px solid #ff2d2d25" : "1px solid #1a2a3d", fontSize: isMobile ? 9 : 10, fontFamily: mono, color: (hiN > 0 || elN > 0) ? "#ff6b6b" : "#3a4a5e", whiteSpace: "nowrap", flexShrink: 0, minWidth: isMobile ? "auto" : 160, textAlign: "center" }}>
             ◈ {hiN} HIGH · {elN} ELEVATED
           </div>

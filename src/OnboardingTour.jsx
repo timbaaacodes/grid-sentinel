@@ -24,7 +24,7 @@ const STEPS = [
     title: "Welcome to Grid Sentinel PT ⚡",
     description:
       "This dashboard monitors substation disturbance risk across the Portuguese electrical grid. " +
-      "Here in the header you can select the past seven forecasts and the next three days and active alerts",
+       "Here in the header you can select forecast dates, switch between Live and Storm replay modes, and see active MeteoAlarm alerts.",
     position: "bottom",
   },
   {
@@ -57,6 +57,16 @@ const STEPS = [
     description:
       "Read about the data sources, feature engineering, the underlying ensemble model, " +
       "and validation approach behind the risk predictions.",
+    position: "bottom",
+  },
+  {
+    target: "storm-toggle",
+    title: "⛈ Storm Replay Mode",
+    description:
+      "Switch between Live mode (today's forecast) and Storm mode — a replay of " +
+      "Storm Kristin (Jan 28–31 2026), one of the most severe Atlantic storms to " +
+      "hit Portugal in recent years. See how the model would have predicted risk " +
+      "across the grid during a real extreme weather event.",
     position: "bottom",
   },
   {
@@ -462,10 +472,14 @@ export default function OnboardingTour() {
     const step = STEPS[stepIndex];
     const findTarget = () => {
       const el = document.querySelector(`[data-tour="${step.target}"]`);
+      if (!el) {
+        // Element not present (e.g. storm toggle hidden) — skip this step
+        setStepIndex(i => Math.min(i + 1, STEPS.length - 1));
+        return;
+      }
       if (el) {
         const r = el.getBoundingClientRect();
-        setTargetRect(r);
-        // Scroll into view if needed
+        setTargetRect(r);        // Scroll into view if needed
         if (r.top < 0 || r.bottom > window.innerHeight) {
           el.scrollIntoView({ behavior: "smooth", block: "center" });
           // Re-measure after scroll
