@@ -22,7 +22,8 @@ jobs:
           lfs: false
 
       - name: Pull only required LFS files
-        run: git lfs pull --include="models/GB_final_v5/*.pkl,DATA/02_substation/*.geojson,DATA/03_hazard/*.geojson,DATA/01_weather/*.csv,DATA/04_outage/*.geojson,DATA/06_Output/*.geojson,weather_extreme_baseline_stats_v2.csv"
+        run: git lfs pull --include="models/GB_final_v5/*.pkl,DATA/02_substation/*.geojson,DATA/03_hazard/*.geojson,DATA/01_weather/*.csv,DATA/04_outage/*.geojson,DATA/06_Output/*.geojson,weather_extreme_baseline_stats_v2.csv,DATA/09_LIVE_DATA/*.geojson,DATA/09_LIVE_DATA/*.npz"
+      
       - name: Set up Python
         uses: actions/setup-python@v5
         with:

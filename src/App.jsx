@@ -2436,7 +2436,7 @@ export default function App() {
                   color:      mode === "storm" ? "#ff7a2d"   : "#4a5a6e",
                   transition: "background 0.15s, color 0.15s", whiteSpace: "nowrap",
                 }}
-              >⛈ {!isMobile && "STORM"}</button>
+              >⛈ {!isMobile && "STORM KIRSTIN"}</button>
             </div>
           )}
           <ForecastTimeline dates={visibleDates} selected={selDate} onSelect={setSelDate} isMobile={isMobile} mode={mode} />
