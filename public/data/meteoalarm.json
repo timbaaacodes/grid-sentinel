@@ -176,50 +176,6 @@
     "expires": ""
   },
   {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/2ebe713a-ad7b-4225-a6f9-945813a78a3a?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Thunderstorm Warning issued for Portugal - Guarda",
-    "headline": "Yellow Thunderstorm Warning issued for Portugal - Guarda",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-05-26T10:26:37Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/35678698-21df-4355-9a9a-9ff7144d3f2d?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Thunderstorm Warning issued for Portugal - Viseu",
-    "headline": "Yellow Thunderstorm Warning issued for Portugal - Viseu",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-05-26T10:26:37Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/1b61fac1-5628-4cb0-a85f-f1d53f74dc01?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Thunderstorm Warning issued for Portugal - Bragança",
-    "headline": "Yellow Thunderstorm Warning issued for Portugal - Bragança",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-05-26T10:26:37Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/bfe57180-f0fa-423c-8d28-7a73c11c329c?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Thunderstorm Warning issued for Portugal - Vila Real",
-    "headline": "Yellow Thunderstorm Warning issued for Portugal - Vila Real",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-05-26T10:26:37Z",
-    "expires": ""
-  },
-  {
     "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/e8bb0d3d-5d22-4d28-8e06-1fd67b6f7d1e?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Yellow High-temperature Warning issued for Portugal - Santarém",
