@@ -1,1 +1,24 @@
-[]
+[
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/ea85ddab-548a-4623-90d5-67db8e713796?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Wind Warning issued for Portugal - Lisboa",
+    "headline": "Yellow Wind Warning issued for Portugal - Lisboa",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-06-08T08:54:59Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/eac0f736-096f-4e6a-83eb-20150f6a6d36?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Wind Warning issued for Portugal - Leiria",
+    "headline": "Yellow Wind Warning issued for Portugal - Leiria",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-06-08T08:54:59Z",
+    "expires": ""
+  }
+]
