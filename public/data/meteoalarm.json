@@ -1,5 +1,27 @@
 [
   {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/bbed461f-a137-4340-8817-c58145612a3b?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Thunderstorm Warning issued for Portugal - Portalegre",
+    "headline": "Yellow Thunderstorm Warning issued for Portugal - Portalegre",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-06-16T15:24:38Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/55bde5b3-435d-45f3-9994-09935b473816?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Rain Warning issued for Portugal - Portalegre",
+    "headline": "Yellow Rain Warning issued for Portugal - Portalegre",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-06-16T15:24:38Z",
+    "expires": ""
+  },
+  {
     "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/3a0b66e1-044c-4597-88ce-85a80c6492d5?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Yellow Thunderstorm Warning issued for Portugal - Castelo Branco",
@@ -12,17 +34,6 @@
   },
   {
     "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/80569350-157a-468d-ad43-96d234094287?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Thunderstorm Warning issued for Portugal - Castelo Branco",
-    "headline": "Yellow Thunderstorm Warning issued for Portugal - Castelo Branco",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-06-15T15:16:49Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/01670a46-26f6-4acd-b60c-20f50c632e1f?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Yellow Thunderstorm Warning issued for Portugal - Castelo Branco",
     "headline": "Yellow Thunderstorm Warning issued for Portugal - Castelo Branco",
@@ -55,17 +66,6 @@
     "expires": ""
   },
   {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/c86bf1fd-733e-4993-8ae5-028ae09685d5?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Rain Warning issued for Portugal - Castelo Branco",
-    "headline": "Yellow Rain Warning issued for Portugal - Castelo Branco",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-06-15T15:16:49Z",
-    "expires": ""
-  },
-  {
     "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/2b568970-5745-4d5c-9128-3b14479751f5?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Yellow Thunderstorm Warning issued for Portugal - Guarda",
@@ -78,17 +78,6 @@
   },
   {
     "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/ddc194fb-eed7-4253-84d1-305f39275c5b?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Thunderstorm Warning issued for Portugal - Guarda",
-    "headline": "Yellow Thunderstorm Warning issued for Portugal - Guarda",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-06-15T15:16:49Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/b1240321-8413-4069-acb5-01bace1e69b2?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Yellow Thunderstorm Warning issued for Portugal - Guarda",
     "headline": "Yellow Thunderstorm Warning issued for Portugal - Guarda",
@@ -121,17 +110,6 @@
     "expires": ""
   },
   {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/c1930709-fc33-4611-9038-767870b8a001?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Rain Warning issued for Portugal - Guarda",
-    "headline": "Yellow Rain Warning issued for Portugal - Guarda",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-06-15T15:16:49Z",
-    "expires": ""
-  },
-  {
     "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/c61e12f1-d92e-4fa4-8dc3-b2854fea13d6?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Yellow Thunderstorm Warning issued for Portugal - Viseu",
@@ -144,17 +122,6 @@
   },
   {
     "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/d466ae2c-06d2-49ba-a8be-dde70988340a?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Thunderstorm Warning issued for Portugal - Viseu",
-    "headline": "Yellow Thunderstorm Warning issued for Portugal - Viseu",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-06-15T15:16:49Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/5a1d6deb-f054-4184-a906-08a2a02a20b5?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Yellow Thunderstorm Warning issued for Portugal - Viseu",
     "headline": "Yellow Thunderstorm Warning issued for Portugal - Viseu",
@@ -187,17 +154,6 @@
     "expires": ""
   },
   {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/50a1b8a0-899d-466a-8e79-82de7d23f0a5?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Rain Warning issued for Portugal - Viseu",
-    "headline": "Yellow Rain Warning issued for Portugal - Viseu",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-06-15T15:16:49Z",
-    "expires": ""
-  },
-  {
     "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/b9bf2885-ec07-47f4-827d-ef531f8a25f9?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Yellow Thunderstorm Warning issued for Portugal - Bragança",
@@ -210,17 +166,6 @@
   },
   {
     "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/ed8c94ee-556f-434c-a150-4ebd2069d33a?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Thunderstorm Warning issued for Portugal - Bragança",
-    "headline": "Yellow Thunderstorm Warning issued for Portugal - Bragança",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-06-15T15:16:49Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/ea8cbf52-90c0-43aa-bb72-776f1f05763f?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Yellow Thunderstorm Warning issued for Portugal - Bragança",
     "headline": "Yellow Thunderstorm Warning issued for Portugal - Bragança",
@@ -253,17 +198,6 @@
     "expires": ""
   },
   {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/d772b414-058c-4c21-9f2b-b9c4f3c6a86a?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Rain Warning issued for Portugal - Bragança",
-    "headline": "Yellow Rain Warning issued for Portugal - Bragança",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-06-15T15:16:49Z",
-    "expires": ""
-  },
-  {
     "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/f6447c85-e1d7-4262-9f75-c0120b1f091c?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Yellow Thunderstorm Warning issued for Portugal - Vila Real",
@@ -286,17 +220,6 @@
     "expires": ""
   },
   {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/04667d86-67c1-4542-b7f7-b4fc8357e957?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Thunderstorm Warning issued for Portugal - Vila Real",
-    "headline": "Yellow Thunderstorm Warning issued for Portugal - Vila Real",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-06-15T15:16:49Z",
-    "expires": ""
-  },
-  {
     "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/5e114829-7b4c-469e-a634-b764f9cc66c0?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Yellow Rain Warning issued for Portugal - Vila Real",
@@ -309,17 +232,6 @@
   },
   {
     "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/201e966c-420a-46e7-8a94-d5e04b3ed24d?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Rain Warning issued for Portugal - Vila Real",
-    "headline": "Yellow Rain Warning issued for Portugal - Vila Real",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-06-15T15:16:49Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/f798612d-51fb-4d59-99ae-51de03b1a208?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Yellow Rain Warning issued for Portugal - Vila Real",
     "headline": "Yellow Rain Warning issued for Portugal - Vila Real",
