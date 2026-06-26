@@ -1,5 +1,16 @@
 [
   {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/2340ede7-4ef1-4162-9d48-bab4c2d086af?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Rain Warning issued for Portugal - Madeira - Regiões Montanhosas",
+    "headline": "Yellow Rain Warning issued for Portugal - Madeira - Regiões Montanhosas",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-06-26T01:03:52Z",
+    "expires": ""
+  },
+  {
     "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/def9bba1-790b-4744-b848-ed9f6a77bc6a?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Yellow Thunderstorm Warning issued for Portugal - Coimbra",
@@ -96,39 +107,6 @@
     "region": "Portugal",
     "geocodes": [],
     "onset": "2026-06-24T16:34:40Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/b7cf9bf6-e3f6-4d9c-b5a4-0e7a6674c6d6?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow High-temperature Warning issued for Portugal - Guarda",
-    "headline": "Yellow High-temperature Warning issued for Portugal - Guarda",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-06-21T22:48:06Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/3e498aa0-5ebd-49d7-9400-6b6d3d28d020?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow High-temperature Warning issued for Portugal - Bragança",
-    "headline": "Yellow High-temperature Warning issued for Portugal - Bragança",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-06-21T22:48:06Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/a6577f46-a934-40d2-9565-f15ce203116e?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow High-temperature Warning issued for Portugal - Vila Real",
-    "headline": "Yellow High-temperature Warning issued for Portugal - Vila Real",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-06-21T22:48:06Z",
     "expires": ""
   }
 ]
