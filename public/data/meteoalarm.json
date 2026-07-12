@@ -1,24 +1,46 @@
 [
   {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/a0dcab91-b72d-404f-b809-8d5f7f8c0438?index_info=1&index_area=0&index_geocode=0",
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/80508ad5-ac2c-49e4-b369-bc55ac60e8e2?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Yellow Rain Warning issued for Portugal - Açores - Grupo Central",
     "headline": "Yellow Rain Warning issued for Portugal - Açores - Grupo Central",
     "description": "",
     "region": "Portugal",
     "geocodes": [],
-    "onset": "2026-07-10T20:26:23Z",
+    "onset": "2026-07-11T19:07:05Z",
     "expires": ""
   },
   {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/282f52bc-28dd-4e9b-a357-76fde828f75f?index_info=1&index_area=0&index_geocode=0",
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/ccc930fb-e3e2-4f2d-88dc-2d0a2e4abfd6?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Thunderstorm Warning issued for Portugal - Viana do Castelo",
+    "headline": "Yellow Thunderstorm Warning issued for Portugal - Viana do Castelo",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-07-11T16:15:03Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/bd5fba2b-e059-493f-b5e1-2a82266af047?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Rain Warning issued for Portugal - Viana do Castelo",
+    "headline": "Yellow Rain Warning issued for Portugal - Viana do Castelo",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-07-11T16:15:03Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/2e1c221f-1229-40c8-a678-a135a01e87ea?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Yellow Rain Warning issued for Portugal - Açores - Grupo Ocidental",
     "headline": "Yellow Rain Warning issued for Portugal - Açores - Grupo Ocidental",
     "description": "",
     "region": "Portugal",
     "geocodes": [],
-    "onset": "2026-07-10T20:26:23Z",
+    "onset": "2026-07-11T10:51:36Z",
     "expires": ""
   },
   {
