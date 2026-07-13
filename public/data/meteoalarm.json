@@ -11,28 +11,6 @@
     "expires": ""
   },
   {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/ccc930fb-e3e2-4f2d-88dc-2d0a2e4abfd6?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Thunderstorm Warning issued for Portugal - Viana do Castelo",
-    "headline": "Yellow Thunderstorm Warning issued for Portugal - Viana do Castelo",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-07-11T16:15:03Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/bd5fba2b-e059-493f-b5e1-2a82266af047?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Rain Warning issued for Portugal - Viana do Castelo",
-    "headline": "Yellow Rain Warning issued for Portugal - Viana do Castelo",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-07-11T16:15:03Z",
-    "expires": ""
-  },
-  {
     "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/2e1c221f-1229-40c8-a678-a135a01e87ea?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Yellow Rain Warning issued for Portugal - Açores - Grupo Ocidental",
@@ -41,28 +19,6 @@
     "region": "Portugal",
     "geocodes": [],
     "onset": "2026-07-11T10:51:36Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/022a7aef-a0c0-43cb-a04f-95a577934477?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow High-temperature Warning issued for Portugal - Guarda",
-    "headline": "Yellow High-temperature Warning issued for Portugal - Guarda",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-07-08T18:23:24Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/4696380e-7314-4f94-968a-618098e6e1fd?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow High-temperature Warning issued for Portugal - Bragança",
-    "headline": "Yellow High-temperature Warning issued for Portugal - Bragança",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-07-08T18:23:24Z",
     "expires": ""
   }
 ]
