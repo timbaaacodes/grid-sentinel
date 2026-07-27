@@ -1,5 +1,16 @@
 [
   {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/69afbf12-3d17-4349-ab3b-89392c7294dc?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow High-temperature Warning issued for Portugal - Braga",
+    "headline": "Yellow High-temperature Warning issued for Portugal - Braga",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-07-26T18:32:08Z",
+    "expires": ""
+  },
+  {
     "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/33f4af41-f97d-41a6-a487-33ed65a2a081?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Yellow High-temperature Warning issued for Portugal - Aveiro",
@@ -169,17 +180,6 @@
     "severity": "yellow",
     "title": "Yellow High-temperature Warning issued for Portugal - Vila Real",
     "headline": "Yellow High-temperature Warning issued for Portugal - Vila Real",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-07-25T18:21:47Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/02ae041b-bfee-4289-b606-c62a7d471039?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow High-temperature Warning issued for Portugal - Braga",
-    "headline": "Yellow High-temperature Warning issued for Portugal - Braga",
     "description": "",
     "region": "Portugal",
     "geocodes": [],
