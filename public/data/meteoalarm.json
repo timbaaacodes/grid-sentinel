@@ -1,5 +1,16 @@
 [
   {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/ee11fb14-10d5-4f7c-b098-37ee5b176bc8?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow High-temperature Warning issued for Portugal - Madeira - Regiões Montanhosas",
+    "headline": "Yellow High-temperature Warning issued for Portugal - Madeira - Regiões Montanhosas",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-08-01T18:14:19Z",
+    "expires": ""
+  },
+  {
     "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/e4768b64-9a13-4987-9faf-ac1001a3345a?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Yellow High-temperature Warning issued for Portugal - Faro",
@@ -15,17 +26,6 @@
     "severity": "yellow",
     "title": "Yellow High-temperature Warning issued for Portugal - Madeira - Costa Sul",
     "headline": "Yellow High-temperature Warning issued for Portugal - Madeira - Costa Sul",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-07-31T21:15:25Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/31937e31-8c01-4942-bb5a-023cd6ffc268?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow High-temperature Warning issued for Portugal - Madeira - Regiões Montanhosas",
-    "headline": "Yellow High-temperature Warning issued for Portugal - Madeira - Regiões Montanhosas",
     "description": "",
     "region": "Portugal",
     "geocodes": [],
