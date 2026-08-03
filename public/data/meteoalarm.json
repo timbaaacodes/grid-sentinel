@@ -1,13 +1,24 @@
 [
   {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/ee11fb14-10d5-4f7c-b098-37ee5b176bc8?index_info=1&index_area=0&index_geocode=0",
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/ea8b1a72-e2d2-4632-9452-edcc127197d4?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow High-temperature Warning issued for Portugal - Madeira - Costa Sul",
+    "headline": "Yellow High-temperature Warning issued for Portugal - Madeira - Costa Sul",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-08-02T18:30:29Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/ec23f340-f893-4ef1-81e2-0a12d4d38397?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Yellow High-temperature Warning issued for Portugal - Madeira - Regiões Montanhosas",
     "headline": "Yellow High-temperature Warning issued for Portugal - Madeira - Regiões Montanhosas",
     "description": "",
     "region": "Portugal",
     "geocodes": [],
-    "onset": "2026-08-01T18:14:19Z",
+    "onset": "2026-08-02T18:30:29Z",
     "expires": ""
   },
   {
@@ -19,17 +30,6 @@
     "region": "Portugal",
     "geocodes": [],
     "onset": "2026-07-31T21:24:11Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/550af227-70b9-4535-a17a-0bfce1c0dcf1?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow High-temperature Warning issued for Portugal - Madeira - Costa Sul",
-    "headline": "Yellow High-temperature Warning issued for Portugal - Madeira - Costa Sul",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-07-31T21:15:25Z",
     "expires": ""
   }
 ]
