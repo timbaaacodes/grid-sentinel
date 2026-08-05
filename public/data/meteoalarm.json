@@ -1,35 +1,90 @@
 [
   {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/8b62669d-7417-4c0c-9141-6f87402c7a1d?index_info=1&index_area=0&index_geocode=0",
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/2a2b3359-a894-49d3-982c-99532fdb3697?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Rain Warning issued for Portugal - Açores - Grupo Central",
+    "headline": "Yellow Rain Warning issued for Portugal - Açores - Grupo Central",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-08-05T03:02:31Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/40e39625-60f4-4f00-9b7c-8ac6d51679a6?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow High-temperature Warning issued for Portugal - Faro",
+    "headline": "Yellow High-temperature Warning issued for Portugal - Faro",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-08-04T23:44:20Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/94f38bdd-4878-4ab1-ac7e-7499c76744c2?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Yellow High-temperature Warning issued for Portugal - Madeira - Porto Santo",
     "headline": "Yellow High-temperature Warning issued for Portugal - Madeira - Porto Santo",
     "description": "",
     "region": "Portugal",
     "geocodes": [],
-    "onset": "2026-08-03T18:22:40Z",
+    "onset": "2026-08-04T23:42:42Z",
     "expires": ""
   },
   {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/5a057eeb-a0a6-4f1d-bb9d-d31be5325410?index_info=1&index_area=0&index_geocode=0",
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/1c1d8d2c-0700-4638-a535-b2a99347f702?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Yellow High-temperature Warning issued for Portugal - Madeira - Costa Sul",
     "headline": "Yellow High-temperature Warning issued for Portugal - Madeira - Costa Sul",
     "description": "",
     "region": "Portugal",
     "geocodes": [],
-    "onset": "2026-08-03T18:22:40Z",
+    "onset": "2026-08-04T23:42:42Z",
     "expires": ""
   },
   {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/27c9ade3-6cfe-4a33-b152-3fe3c2966a5c?index_info=1&index_area=0&index_geocode=0",
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/bf0234a6-6dfc-4112-a67a-a152e4496697?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Yellow High-temperature Warning issued for Portugal - Madeira - Regiões Montanhosas",
     "headline": "Yellow High-temperature Warning issued for Portugal - Madeira - Regiões Montanhosas",
     "description": "",
     "region": "Portugal",
     "geocodes": [],
-    "onset": "2026-08-03T18:22:40Z",
+    "onset": "2026-08-04T23:42:42Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/c40086cb-c104-424f-8370-bea66b44ec9f?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow High-temperature Warning issued for Portugal - Madeira - Costa Norte",
+    "headline": "Yellow High-temperature Warning issued for Portugal - Madeira - Costa Norte",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-08-04T23:42:42Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/259fa83c-f431-4937-b7d6-4b8bd99fe0c1?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Rain Warning issued for Portugal - Açores - Grupo Oriental",
+    "headline": "Yellow Rain Warning issued for Portugal - Açores - Grupo Oriental",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-08-04T10:34:54Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/6893d433-ef09-4018-85a7-4ca5043dea2c?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Rain Warning issued for Portugal - Açores - Grupo Central",
+    "headline": "Yellow Rain Warning issued for Portugal - Açores - Grupo Central",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-08-04T10:34:54Z",
     "expires": ""
   },
   {
