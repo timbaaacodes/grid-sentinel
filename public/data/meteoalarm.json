@@ -1,5 +1,27 @@
 [
   {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/12a26a30-09e0-405f-ad7e-5066d77f4378?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Orange Rain Warning issued for Portugal - Açores - Grupo Oriental",
+    "headline": "Orange Rain Warning issued for Portugal - Açores - Grupo Oriental",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-08-06T17:01:51Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/c1b4bd5e-287a-4b99-aed4-08e08ee25417?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow High-temperature Warning issued for Portugal - Faro",
+    "headline": "Yellow High-temperature Warning issued for Portugal - Faro",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-08-06T06:01:58Z",
+    "expires": ""
+  },
+  {
     "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/1375a43a-19e4-469c-815b-84d0f808240b?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Yellow High-temperature Warning issued for Portugal - Madeira - Porto Santo",
@@ -85,28 +107,6 @@
     "region": "Portugal",
     "geocodes": [],
     "onset": "2026-08-05T10:09:36Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/2a2b3359-a894-49d3-982c-99532fdb3697?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Rain Warning issued for Portugal - Açores - Grupo Central",
-    "headline": "Yellow Rain Warning issued for Portugal - Açores - Grupo Central",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-08-05T03:02:31Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/40e39625-60f4-4f00-9b7c-8ac6d51679a6?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow High-temperature Warning issued for Portugal - Faro",
-    "headline": "Yellow High-temperature Warning issued for Portugal - Faro",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-08-04T23:44:20Z",
     "expires": ""
   }
 ]
