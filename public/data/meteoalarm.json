@@ -1,5 +1,16 @@
 [
   {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/3a398a14-ac76-43b4-bd4a-2ce4ed93592d?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow High-temperature Warning issued for Portugal - Faro",
+    "headline": "Yellow High-temperature Warning issued for Portugal - Faro",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-08-08T10:41:42Z",
+    "expires": ""
+  },
+  {
     "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/574e80a0-392d-4174-9618-b13874e2236a?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Yellow High-temperature Warning issued for Portugal - Madeira - Porto Santo",
@@ -30,28 +41,6 @@
     "region": "Portugal",
     "geocodes": [],
     "onset": "2026-08-07T18:25:07Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/c1b4bd5e-287a-4b99-aed4-08e08ee25417?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow High-temperature Warning issued for Portugal - Faro",
-    "headline": "Yellow High-temperature Warning issued for Portugal - Faro",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-08-06T06:01:58Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/f15fa7ab-2429-4e3e-99bc-76697adf084a?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow High-temperature Warning issued for Portugal - Madeira - Regiões Montanhosas",
-    "headline": "Yellow High-temperature Warning issued for Portugal - Madeira - Regiões Montanhosas",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-08-05T21:49:37Z",
     "expires": ""
   }
 ]
