@@ -1,5 +1,27 @@
 [
   {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/e825775e-25a8-4767-8dd1-560f2f5c48bd?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow High-temperature Warning issued for Portugal - Madeira - Porto Santo",
+    "headline": "Yellow High-temperature Warning issued for Portugal - Madeira - Porto Santo",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-09-06T14:33:12Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/249dbd96-76b5-4044-997a-0080585e4932?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow High-temperature Warning issued for Portugal - Madeira - Costa Sul",
+    "headline": "Yellow High-temperature Warning issued for Portugal - Madeira - Costa Sul",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-09-06T14:33:12Z",
+    "expires": ""
+  },
+  {
     "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/422848f5-83c7-4d60-97a1-0ec0d5907080?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Yellow Thunderstorm Warning issued for Portugal - Aveiro",
@@ -77,94 +99,6 @@
     "expires": ""
   },
   {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/cbebd104-f640-4b16-9f28-1011d76f08e4?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Thunderstorm Warning issued for Portugal - Porto",
-    "headline": "Yellow Thunderstorm Warning issued for Portugal - Porto",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-09-05T21:12:40Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/5693fb5e-3824-429f-be8e-fb69f222b93c?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Thunderstorm Warning issued for Portugal - Porto",
-    "headline": "Yellow Thunderstorm Warning issued for Portugal - Porto",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-09-05T20:07:13Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/fa392991-b9ca-4839-b90b-ac0c13b3d074?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Thunderstorm Warning issued for Portugal - Aveiro",
-    "headline": "Yellow Thunderstorm Warning issued for Portugal - Aveiro",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-09-05T19:16:46Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/3d034e0b-0221-45ee-98db-82b83e60ea3f?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Thunderstorm Warning issued for Portugal - Leiria",
-    "headline": "Yellow Thunderstorm Warning issued for Portugal - Leiria",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-09-05T18:40:21Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/440a283c-224f-4121-8d13-e7de4e50ca5a?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Thunderstorm Warning issued for Portugal - Coimbra",
-    "headline": "Yellow Thunderstorm Warning issued for Portugal - Coimbra",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-09-05T18:40:21Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/5ff59b76-95a0-4c3c-be8f-a9ef0d69f918?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Thunderstorm Warning issued for Portugal - Porto",
-    "headline": "Yellow Thunderstorm Warning issued for Portugal - Porto",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-09-05T18:40:21Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/c5aa3722-f50d-4454-a46d-99b0eba34122?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Thunderstorm Warning issued for Portugal - Aveiro",
-    "headline": "Yellow Thunderstorm Warning issued for Portugal - Aveiro",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-09-05T18:40:21Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/f7050e1a-713b-4f9b-a4d1-996122459c4f?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Thunderstorm Warning issued for Portugal - Braga",
-    "headline": "Yellow Thunderstorm Warning issued for Portugal - Braga",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-09-05T18:40:21Z",
-    "expires": ""
-  },
-  {
     "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/7911ce1e-75fc-4f08-b534-b23ed2842d72?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Yellow High-temperature Warning issued for Portugal - Faro",
@@ -231,39 +165,6 @@
     "expires": ""
   },
   {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/f87e78ec-dd85-4faa-a7a6-800571c4b5a1?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Thunderstorm Warning issued for Portugal - Leiria",
-    "headline": "Yellow Thunderstorm Warning issued for Portugal - Leiria",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-09-05T12:27:35Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/cccd75f5-92fc-4f99-9ffc-e5ac9e53d3bc?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Thunderstorm Warning issued for Portugal - Aveiro",
-    "headline": "Yellow Thunderstorm Warning issued for Portugal - Aveiro",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-09-05T12:27:35Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/e5223bf8-e32d-4162-8fb3-7747c6a7bac0?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Thunderstorm Warning issued for Portugal - Coimbra",
-    "headline": "Yellow Thunderstorm Warning issued for Portugal - Coimbra",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-09-05T12:27:35Z",
-    "expires": ""
-  },
-  {
     "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/0cff8ab9-8206-4ef8-97fe-9941667ff4d2?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Yellow High-temperature Warning issued for Portugal - Castelo Branco",
@@ -275,83 +176,6 @@
     "expires": ""
   },
   {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/6f9aad6a-9c4e-4a8f-a239-0f6763ee849e?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Thunderstorm Warning issued for Portugal - Porto",
-    "headline": "Yellow Thunderstorm Warning issued for Portugal - Porto",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-09-05T12:27:35Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/c3aa5855-8a27-4952-8e0d-a70360b6ba5d?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Thunderstorm Warning issued for Portugal - Braga",
-    "headline": "Yellow Thunderstorm Warning issued for Portugal - Braga",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-09-05T12:27:35Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/1e9439fa-afdb-471d-bbf9-3d3847b8657e?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Thunderstorm Warning issued for Portugal - Guarda",
-    "headline": "Yellow Thunderstorm Warning issued for Portugal - Guarda",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-09-04T23:26:45Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/0405dbc6-1574-48b6-b3d2-c196a74c44e4?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Thunderstorm Warning issued for Portugal - Castelo Branco",
-    "headline": "Yellow Thunderstorm Warning issued for Portugal - Castelo Branco",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-09-04T23:26:45Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/fccc4f57-b61d-4cee-8f6e-226c6fa6787f?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Thunderstorm Warning issued for Portugal - Viseu",
-    "headline": "Yellow Thunderstorm Warning issued for Portugal - Viseu",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-09-04T23:26:45Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/949481fc-f414-4472-9bfe-ac17fcaaa72a?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Thunderstorm Warning issued for Portugal - Bragança",
-    "headline": "Yellow Thunderstorm Warning issued for Portugal - Bragança",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-09-04T23:26:45Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/126b7ebd-d593-4a3c-b789-f2db0286372f?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Thunderstorm Warning issued for Portugal - Vila Real",
-    "headline": "Yellow Thunderstorm Warning issued for Portugal - Vila Real",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-09-04T23:26:45Z",
-    "expires": ""
-  },
-  {
     "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/d13b1798-76a5-4947-ac3b-1bcc6b6eff16?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Yellow Rain Warning issued for Portugal - Açores - Grupo Ocidental",
@@ -360,83 +184,6 @@
     "region": "Portugal",
     "geocodes": [],
     "onset": "2026-09-04T21:23:12Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/40ce259b-a91d-4cfc-a213-22e9fe2bfb92?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow High-temperature Warning issued for Portugal - Santarém",
-    "headline": "Yellow High-temperature Warning issued for Portugal - Santarém",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-09-02T18:21:37Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/274dbd12-d459-4a96-9e9b-12d59270477d?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow High-temperature Warning issued for Portugal - Leiria",
-    "headline": "Yellow High-temperature Warning issued for Portugal - Leiria",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-09-02T18:21:37Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/327bd6e0-9a80-4f30-9600-562726c573ee?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow High-temperature Warning issued for Portugal - Coimbra",
-    "headline": "Yellow High-temperature Warning issued for Portugal - Coimbra",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-09-02T18:21:37Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/afe43b78-6411-4c4b-b584-595ae7e716da?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow High-temperature Warning issued for Portugal - Guarda",
-    "headline": "Yellow High-temperature Warning issued for Portugal - Guarda",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-09-02T18:21:37Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/1c6aa223-1a74-4537-ae96-2fcc406ecc41?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow High-temperature Warning issued for Portugal - Viseu",
-    "headline": "Yellow High-temperature Warning issued for Portugal - Viseu",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-09-02T18:21:37Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/36f59cb8-90ac-4214-8e60-e6626eb648a4?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow High-temperature Warning issued for Portugal - Bragança",
-    "headline": "Yellow High-temperature Warning issued for Portugal - Bragança",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-09-02T18:21:37Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/c9e2dc05-2922-44cc-86d4-d5b927f6bae0?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow High-temperature Warning issued for Portugal - Vila Real",
-    "headline": "Yellow High-temperature Warning issued for Portugal - Vila Real",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-09-02T18:21:37Z",
     "expires": ""
   }
 ]
