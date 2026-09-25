@@ -1,5 +1,115 @@
 [
   {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/cdddb351-14d9-4b82-b143-79d4ae43272a?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow High-temperature Warning issued for Portugal - Madeira - Porto Santo",
+    "headline": "Yellow High-temperature Warning issued for Portugal - Madeira - Porto Santo",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-09-24T23:45:01Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/79ec2df3-92b0-4474-b30d-31f993e5e41f?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow High-temperature Warning issued for Portugal - Madeira - Costa Sul",
+    "headline": "Yellow High-temperature Warning issued for Portugal - Madeira - Costa Sul",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-09-24T23:45:01Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/da94349c-9c55-43ce-ab01-a077fe874785?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow High-temperature Warning issued for Portugal - Madeira - Regiões Montanhosas",
+    "headline": "Yellow High-temperature Warning issued for Portugal - Madeira - Regiões Montanhosas",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-09-24T23:45:01Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/be264d3e-f5fc-4f0f-b4d8-6c31c54d4086?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow High-temperature Warning issued for Portugal - Madeira - Costa Norte",
+    "headline": "Yellow High-temperature Warning issued for Portugal - Madeira - Costa Norte",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-09-24T23:45:01Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/47c6c8f1-a1c5-4857-af3e-4ceacf6cbf2d?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Orange High-temperature Warning issued for Portugal - Madeira - Porto Santo",
+    "headline": "Orange High-temperature Warning issued for Portugal - Madeira - Porto Santo",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-09-24T16:08:12Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/3888606d-9c70-4039-91a2-379b3ded9ed8?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Orange High-temperature Warning issued for Portugal - Madeira - Costa Sul",
+    "headline": "Orange High-temperature Warning issued for Portugal - Madeira - Costa Sul",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-09-24T16:08:12Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/c708f9b0-5b77-4122-a76e-c034560357ca?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Thunderstorm Warning issued for Portugal - Madeira - Costa Sul",
+    "headline": "Yellow Thunderstorm Warning issued for Portugal - Madeira - Costa Sul",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-09-24T16:08:12Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/9456d5f4-d1db-4e68-8079-2ba6fbf9ae78?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Thunderstorm Warning issued for Portugal - Madeira - Regiões Montanhosas",
+    "headline": "Yellow Thunderstorm Warning issued for Portugal - Madeira - Regiões Montanhosas",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-09-24T16:08:12Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/009ea0e0-a6ae-48dd-b1ef-4e56882306a1?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Orange High-temperature Warning issued for Portugal - Madeira - Costa Norte",
+    "headline": "Orange High-temperature Warning issued for Portugal - Madeira - Costa Norte",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-09-24T16:08:12Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/db16d93e-55d6-4272-bee2-764a51724f33?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Thunderstorm Warning issued for Portugal - Madeira - Costa Norte",
+    "headline": "Yellow Thunderstorm Warning issued for Portugal - Madeira - Costa Norte",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-09-24T16:08:12Z",
+    "expires": ""
+  },
+  {
     "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/7d663cfe-7732-4f9a-a010-4a10b08a49cc?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Yellow High-temperature Warning issued for Portugal - Santarém",
@@ -33,50 +143,6 @@
     "expires": ""
   },
   {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/c64e1f84-71e2-4926-8a14-ee83b802a44c?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow High-temperature Warning issued for Portugal - Madeira - Porto Santo",
-    "headline": "Yellow High-temperature Warning issued for Portugal - Madeira - Porto Santo",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-09-22T18:01:13Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/8e5f8440-781d-48f8-9756-5465c1a4995c?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow High-temperature Warning issued for Portugal - Madeira - Costa Sul",
-    "headline": "Yellow High-temperature Warning issued for Portugal - Madeira - Costa Sul",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-09-22T18:01:13Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/6fd11970-ddeb-4049-a50f-d32f089d489b?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow High-temperature Warning issued for Portugal - Madeira - Regiões Montanhosas",
-    "headline": "Yellow High-temperature Warning issued for Portugal - Madeira - Regiões Montanhosas",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-09-22T18:01:13Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/8e007081-f8dc-49f1-893c-e5bb76abe412?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow High-temperature Warning issued for Portugal - Madeira - Costa Norte",
-    "headline": "Yellow High-temperature Warning issued for Portugal - Madeira - Costa Norte",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-09-22T18:01:13Z",
-    "expires": ""
-  },
-  {
     "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/80410e50-4790-4a8f-89ad-68256c4a8db9?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Yellow High-temperature Warning issued for Portugal - Évora",
@@ -85,28 +151,6 @@
     "region": "Portugal",
     "geocodes": [],
     "onset": "2026-09-22T11:15:47Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/4b378e0e-1b98-48cc-8ec6-5250d49c39d6?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow High-temperature Warning issued for Portugal - Santarém",
-    "headline": "Yellow High-temperature Warning issued for Portugal - Santarém",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-09-22T06:27:12Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/cf4ed853-5862-4d13-bbde-ba5459276294?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow High-temperature Warning issued for Portugal - Lisboa",
-    "headline": "Yellow High-temperature Warning issued for Portugal - Lisboa",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-09-22T06:27:12Z",
     "expires": ""
   },
   {
@@ -162,17 +206,6 @@
     "region": "Portugal",
     "geocodes": [],
     "onset": "2026-09-21T18:28:08Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/f7058a81-882b-4c80-a700-ea7d4c9d190c?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow High-temperature Warning issued for Portugal - Viseu",
-    "headline": "Yellow High-temperature Warning issued for Portugal - Viseu",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-09-20T18:05:36Z",
     "expires": ""
   }
 ]
