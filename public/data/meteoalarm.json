@@ -1,20 +1,185 @@
 [
   {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/8a75cfe6-cfa2-4969-8797-d0260aaa4174?index_info=1&index_area=0&index_geocode=0",
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/0e10d46e-ebb8-4d60-a98c-8870cefe798b?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Thunderstorm Warning issued for Portugal - Évora",
+    "headline": "Yellow Thunderstorm Warning issued for Portugal - Évora",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-10-04T08:42:05Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/aaeb1515-89c4-4e17-953c-ce735b192539?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Orange Thunderstorm Warning issued for Portugal - Évora",
+    "headline": "Orange Thunderstorm Warning issued for Portugal - Évora",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-10-04T08:42:05Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/90e26c6c-f627-4377-bc92-ce888dae03b9?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Thunderstorm Warning issued for Portugal - Leiria",
+    "headline": "Yellow Thunderstorm Warning issued for Portugal - Leiria",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-10-04T08:42:05Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/a3b635fc-e15d-4f73-b1f7-be51fd53a455?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Thunderstorm Warning issued for Portugal - Coimbra",
+    "headline": "Yellow Thunderstorm Warning issued for Portugal - Coimbra",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-10-04T08:42:05Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/fe94eb21-db20-4098-a226-910d2b472ad4?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Thunderstorm Warning issued for Portugal - Castelo Branco",
+    "headline": "Yellow Thunderstorm Warning issued for Portugal - Castelo Branco",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-10-04T08:42:05Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/a977ea22-165f-4072-a5bc-f3eede1dffc3?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Thunderstorm Warning issued for Portugal - Beja",
+    "headline": "Yellow Thunderstorm Warning issued for Portugal - Beja",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-10-04T07:17:29Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/fdbeb4d7-7692-46b4-81a4-3a85a07f9fd7?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Orange Thunderstorm Warning issued for Portugal - Beja",
+    "headline": "Orange Thunderstorm Warning issued for Portugal - Beja",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-10-04T07:17:29Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/962f0693-c024-45e5-ad37-89ae81e6d233?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Yellow Thunderstorm Warning issued for Portugal - Portalegre",
     "headline": "Yellow Thunderstorm Warning issued for Portugal - Portalegre",
     "description": "",
     "region": "Portugal",
     "geocodes": [],
-    "onset": "2026-10-03T06:29:04Z",
+    "onset": "2026-10-04T06:56:48Z",
     "expires": ""
   },
   {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/8677eb67-93b0-483c-b502-d90179b2a973?index_info=1&index_area=0&index_geocode=0",
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/2f6f2648-034c-40d3-bbe3-636085f10ea7?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Yellow Thunderstorm Warning issued for Portugal - Santarém",
     "headline": "Yellow Thunderstorm Warning issued for Portugal - Santarém",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-10-04T00:24:49Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/0a59d225-3e73-49e1-915a-464df58b5b8a?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Thunderstorm Warning issued for Portugal - Setúbal",
+    "headline": "Yellow Thunderstorm Warning issued for Portugal - Setúbal",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-10-04T00:24:49Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/44f0b742-f4dc-41ff-abc3-29eb484c5801?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Thunderstorm Warning issued for Portugal - Lisboa",
+    "headline": "Yellow Thunderstorm Warning issued for Portugal - Lisboa",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-10-04T00:24:49Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/74aa9727-2d4d-40da-ba3e-47b856107bc6?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Thunderstorm Warning issued for Portugal - Évora",
+    "headline": "Yellow Thunderstorm Warning issued for Portugal - Évora",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-10-03T18:35:06Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/1206ce80-1eed-4927-9fe7-d225bfa7d6e0?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Thunderstorm Warning issued for Portugal - Setúbal",
+    "headline": "Yellow Thunderstorm Warning issued for Portugal - Setúbal",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-10-03T18:35:06Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/8ec00b9a-b1b2-43ce-9320-8b245523e86d?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Rain Warning issued for Portugal - Açores - Grupo Oriental",
+    "headline": "Yellow Rain Warning issued for Portugal - Açores - Grupo Oriental",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-10-03T16:16:45Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/15b2c5ab-5d80-41b8-b19c-5aa77d8b0c7f?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Orange Thunderstorm Warning issued for Portugal - Santarém",
+    "headline": "Orange Thunderstorm Warning issued for Portugal - Santarém",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-10-03T16:16:21Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/53d4fe98-249d-4ffd-ba88-c2e471db2184?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Thunderstorm Warning issued for Portugal - Beja",
+    "headline": "Yellow Thunderstorm Warning issued for Portugal - Beja",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-10-03T13:53:37Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/8a75cfe6-cfa2-4969-8797-d0260aaa4174?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Thunderstorm Warning issued for Portugal - Portalegre",
+    "headline": "Yellow Thunderstorm Warning issued for Portugal - Portalegre",
     "description": "",
     "region": "Portugal",
     "geocodes": [],
@@ -154,17 +319,6 @@
     "expires": ""
   },
   {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/1375003a-5620-4173-a260-bfaa230a3ebb?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Rain Warning issued for Portugal - Açores - Grupo Oriental",
-    "headline": "Yellow Rain Warning issued for Portugal - Açores - Grupo Oriental",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-10-02T19:49:43Z",
-    "expires": ""
-  },
-  {
     "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/0d8fc96d-0a39-4238-983a-fcea0bdd0aac?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Orange Rain Warning issued for Portugal - Açores - Grupo Oriental",
@@ -173,17 +327,6 @@
     "region": "Portugal",
     "geocodes": [],
     "onset": "2026-10-02T19:49:43Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/fdf3293e-eba7-40b7-847f-16eed8bbd578?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Thunderstorm Warning issued for Portugal - Évora",
-    "headline": "Yellow Thunderstorm Warning issued for Portugal - Évora",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-10-02T12:17:13Z",
     "expires": ""
   },
   {
@@ -206,72 +349,6 @@
     "region": "Portugal",
     "geocodes": [],
     "onset": "2026-10-02T08:15:04Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/ff2556bd-df81-4346-b2be-c5b0c1f7cd03?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Orange Rain Warning issued for Portugal - Açores - Grupo Central",
-    "headline": "Orange Rain Warning issued for Portugal - Açores - Grupo Central",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-10-02T08:15:04Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/7812edce-6b59-4013-99f6-18592d15f4c6?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Rain Warning issued for Portugal - Açores - Grupo Ocidental",
-    "headline": "Yellow Rain Warning issued for Portugal - Açores - Grupo Ocidental",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-10-02T08:15:04Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/eaa498fa-d7e0-4cfb-b62c-27f086119d7c?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Orange Rain Warning issued for Portugal - Açores - Grupo Ocidental",
-    "headline": "Orange Rain Warning issued for Portugal - Açores - Grupo Ocidental",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-10-02T08:15:04Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/be04f97e-582c-4511-a652-554191995008?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Rain Warning issued for Portugal - Açores - Grupo Oriental",
-    "headline": "Yellow Rain Warning issued for Portugal - Açores - Grupo Oriental",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-10-01T19:41:36Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/d0135daa-aeff-4cfa-9bb6-fcd49b008cc0?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Rain Warning issued for Portugal - Açores - Grupo Central",
-    "headline": "Yellow Rain Warning issued for Portugal - Açores - Grupo Central",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-10-01T19:41:36Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/9991f67c-21b6-46f4-b66f-ad834a8d09be?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Rain Warning issued for Portugal - Açores - Grupo Ocidental",
-    "headline": "Yellow Rain Warning issued for Portugal - Açores - Grupo Ocidental",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-10-01T19:41:36Z",
     "expires": ""
   }
 ]
