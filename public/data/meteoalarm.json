@@ -1,1 +1,24 @@
-[]
+[
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/0d6676b1-2951-4ae0-99f1-1bc557cb5165?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Rain Warning issued for Portugal - Açores - Grupo Central",
+    "headline": "Yellow Rain Warning issued for Portugal - Açores - Grupo Central",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-10-11T08:30:40Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/e133c9f5-009f-41fd-b08d-d87058119840?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Rain Warning issued for Portugal - Açores - Grupo Ocidental",
+    "headline": "Yellow Rain Warning issued for Portugal - Açores - Grupo Ocidental",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-10-10T12:39:12Z",
+    "expires": ""
+  }
+]
