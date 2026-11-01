@@ -1,24 +1,90 @@
 [
   {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/af4836bd-a9a5-4df5-a61c-a532ca8a17a1?index_info=1&index_area=0&index_geocode=0",
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/0dbbacdb-6967-4e45-86b2-e59122fed854?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
-    "title": "Yellow Rain Warning issued for Portugal - Madeira - Costa Sul",
-    "headline": "Yellow Rain Warning issued for Portugal - Madeira - Costa Sul",
+    "title": "Yellow Rain Warning issued for Portugal - Madeira - Porto Santo",
+    "headline": "Yellow Rain Warning issued for Portugal - Madeira - Porto Santo",
     "description": "",
     "region": "Portugal",
     "geocodes": [],
-    "onset": "2026-10-30T00:24:42Z",
+    "onset": "2026-11-01T07:31:52Z",
     "expires": ""
   },
   {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/1a85ca8f-8b05-48f0-a5d4-955e431564de?index_info=1&index_area=0&index_geocode=0",
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/e1ce0c01-68a2-449d-ad88-466ed9928ad7?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Yellow Rain Warning issued for Portugal - Madeira - Regiões Montanhosas",
     "headline": "Yellow Rain Warning issued for Portugal - Madeira - Regiões Montanhosas",
     "description": "",
     "region": "Portugal",
     "geocodes": [],
-    "onset": "2026-10-30T00:24:42Z",
+    "onset": "2026-11-01T07:31:52Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/d76cfdcb-77fb-4b9d-8139-1b0a2a7253f0?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Rain Warning issued for Portugal - Madeira - Costa Sul",
+    "headline": "Yellow Rain Warning issued for Portugal - Madeira - Costa Sul",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-11-01T07:31:52Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/96ce4583-90ac-43fd-a49b-b2b34b84c39d?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Rain Warning issued for Portugal - Madeira - Costa Norte",
+    "headline": "Yellow Rain Warning issued for Portugal - Madeira - Costa Norte",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-11-01T07:31:52Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/136d7a63-49d6-418d-a8d3-c71b4aee3459?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Orange Rain Warning issued for Portugal - Madeira - Costa Sul",
+    "headline": "Orange Rain Warning issued for Portugal - Madeira - Costa Sul",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-10-31T18:05:56Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/bbe1596d-1f2e-49e0-8273-d8c828257578?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Rain Warning issued for Portugal - Madeira - Costa Sul",
+    "headline": "Yellow Rain Warning issued for Portugal - Madeira - Costa Sul",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-10-31T18:05:56Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/7dd5b1a0-0695-4e05-a20c-b43d4021410b?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Orange Rain Warning issued for Portugal - Madeira - Regiões Montanhosas",
+    "headline": "Orange Rain Warning issued for Portugal - Madeira - Regiões Montanhosas",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-10-31T18:05:56Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/a378cd7a-fd66-4f54-bcbd-0b648b291c7c?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Rain Warning issued for Portugal - Madeira - Regiões Montanhosas",
+    "headline": "Yellow Rain Warning issued for Portugal - Madeira - Regiões Montanhosas",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-10-31T18:05:56Z",
     "expires": ""
   }
 ]
