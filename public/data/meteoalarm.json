@@ -1,24 +1,46 @@
 [
   {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/711ae792-dcb6-40b6-93aa-f8e64aa35713?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Fog Warning issued for Portugal - Guarda",
-    "headline": "Yellow Fog Warning issued for Portugal - Guarda",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-12-02T11:07:55Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/2fe985ce-f8a2-4a74-b620-5746060fde3d?index_info=1&index_area=0&index_geocode=0",
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/427edf31-cd76-49b3-bc31-c67dfbcd9cc1?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Yellow Fog Warning issued for Portugal - Bragança",
     "headline": "Yellow Fog Warning issued for Portugal - Bragança",
     "description": "",
     "region": "Portugal",
     "geocodes": [],
-    "onset": "2026-12-02T11:07:55Z",
+    "onset": "2026-12-03T18:24:06Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/71ee7a28-e1e3-4ea8-bdfb-915698f59a59?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Fog Warning issued for Portugal - Guarda",
+    "headline": "Yellow Fog Warning issued for Portugal - Guarda",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-12-03T18:24:06Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/a6ebc931-4453-4d74-8f0f-fb659895c3a4?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Rain Warning issued for Portugal - Açores - Grupo Oriental",
+    "headline": "Yellow Rain Warning issued for Portugal - Açores - Grupo Oriental",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-12-03T09:22:42Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/3f252034-2b1f-43f9-97f0-0ba5130c25f8?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Rain Warning issued for Portugal - Açores - Grupo Central",
+    "headline": "Yellow Rain Warning issued for Portugal - Açores - Grupo Central",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-12-03T09:22:42Z",
     "expires": ""
   }
 ]
