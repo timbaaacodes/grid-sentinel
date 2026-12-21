@@ -13,7 +13,7 @@ const RISK_LABEL = { low: "Low", medium: "Medium", elevated: "Elevated", high: "
 const mono = "'JetBrains Mono',monospace";
 const MAP_CENTER = [39.5, -8.0];
 const MAP_ZOOM = 7;
-const TILE_URL = "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png";
+const TILE_URL = "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=" + import.meta.env.VITE_CARTO_KEY;
 const TILE_ATTR = '© <a href="https://www.openstreetmap.org/copyright">OSM</a> © <a href="https://carto.com/">CARTO</a>';
  
 const HAZARD_DEFS = [
