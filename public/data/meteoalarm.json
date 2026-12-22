@@ -44,17 +44,6 @@
     "expires": ""
   },
   {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/6ea5bb40-b22d-4597-8eb8-affbae5691fc?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Wind Warning issued for Portugal - Leiria",
-    "headline": "Yellow Wind Warning issued for Portugal - Leiria",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-12-20T00:27:48Z",
-    "expires": ""
-  },
-  {
     "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/366a485d-f518-462a-b6cd-ed922453daf0?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Yellow Coastalevent Warning issued for Portugal - Faro",
@@ -77,32 +66,10 @@
     "expires": ""
   },
   {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/cf81fc02-6063-4fca-9bb8-5aa86b00815e?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Wind Warning issued for Portugal - Lisboa",
-    "headline": "Yellow Wind Warning issued for Portugal - Lisboa",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-12-20T00:27:48Z",
-    "expires": ""
-  },
-  {
     "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/7ee0c31b-687f-4bee-ae0f-11d84c13cf45?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Orange Coastalevent Warning issued for Portugal - Coimbra",
     "headline": "Orange Coastalevent Warning issued for Portugal - Coimbra",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-12-20T00:27:48Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/3e4f896e-a1c0-4de5-a0f0-09634f54ce42?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Wind Warning issued for Portugal - Aveiro",
-    "headline": "Yellow Wind Warning issued for Portugal - Aveiro",
     "description": "",
     "region": "Portugal",
     "geocodes": [],
@@ -129,61 +96,6 @@
     "region": "Portugal",
     "geocodes": [],
     "onset": "2026-12-20T00:27:48Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/c5635dc2-405e-45b6-8e5b-7928fc3db107?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Wind Warning issued for Portugal - Porto",
-    "headline": "Yellow Wind Warning issued for Portugal - Porto",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-12-20T00:27:48Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/6c006f30-b7d5-47d7-bbbd-ab337013d632?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Wind Warning issued for Portugal - Braga",
-    "headline": "Yellow Wind Warning issued for Portugal - Braga",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-12-20T00:27:48Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/ddd82e55-36d3-4fdd-ba65-aaf4f248cf78?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Wind Warning issued for Portugal - Coimbra",
-    "headline": "Yellow Wind Warning issued for Portugal - Coimbra",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-12-20T00:27:48Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/5b127314-1d3e-4ca2-bd38-84d86082bc04?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Wind Warning issued for Portugal - Viana do Castelo",
-    "headline": "Yellow Wind Warning issued for Portugal - Viana do Castelo",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-12-20T00:27:48Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/63ae3f0a-cc1c-45b6-b63b-68c96d92c520?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Coastalevent Warning issued for Portugal - Madeira - Costa Sul",
-    "headline": "Yellow Coastalevent Warning issued for Portugal - Madeira - Costa Sul",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-12-19T12:12:28Z",
     "expires": ""
   },
   {
@@ -253,61 +165,6 @@
     "expires": ""
   },
   {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/6fa14608-b104-4589-828d-8eaf8251569f?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Wind Warning issued for Portugal - Setúbal",
-    "headline": "Yellow Wind Warning issued for Portugal - Setúbal",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-12-18T12:29:18Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/2ca31aa9-62b8-4018-a48a-c487725aced8?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Orange Coastalevent Warning issued for Portugal - Madeira - Porto Santo",
-    "headline": "Orange Coastalevent Warning issued for Portugal - Madeira - Porto Santo",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-12-18T12:23:56Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/e8a64145-730c-4281-a061-09a7a9bbef9a?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Orange Coastalevent Warning issued for Portugal - Madeira - Costa Norte",
-    "headline": "Orange Coastalevent Warning issued for Portugal - Madeira - Costa Norte",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-12-18T12:23:56Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/1d4b01a9-5d86-4f4a-a669-33e515be2f03?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Coastalevent Warning issued for Portugal - Madeira - Porto Santo",
-    "headline": "Yellow Coastalevent Warning issued for Portugal - Madeira - Porto Santo",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-12-18T12:23:56Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/1e9b34e3-1718-4047-a02c-ee7f71654e68?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Coastalevent Warning issued for Portugal - Madeira - Costa Norte",
-    "headline": "Yellow Coastalevent Warning issued for Portugal - Madeira - Costa Norte",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-12-18T12:23:56Z",
-    "expires": ""
-  },
-  {
     "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/33dc2513-3c3c-406a-8507-a533ed074849?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Orange Coastalevent Warning issued for Portugal - Faro",
@@ -330,76 +187,10 @@
     "expires": ""
   },
   {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/d4183ece-82a9-4f4b-b1a1-d46e2dc2585b?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Red Coastalevent Warning issued for Portugal - Faro",
-    "headline": "Red Coastalevent Warning issued for Portugal - Faro",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-12-18T07:26:19Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/ca971286-f79e-45ec-9c02-7118bc7a25dd?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Red Coastalevent Warning issued for Portugal - Beja",
-    "headline": "Red Coastalevent Warning issued for Portugal - Beja",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-12-18T07:26:19Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/3f838af2-50fe-499e-a32d-ac71367dfeae?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Red Coastalevent Warning issued for Portugal - Setúbal",
-    "headline": "Red Coastalevent Warning issued for Portugal - Setúbal",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-12-18T07:26:19Z",
-    "expires": ""
-  },
-  {
     "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/8c94e697-d0bf-4121-9e2e-2f95ec218062?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Orange Coastalevent Warning issued for Portugal - Setúbal",
     "headline": "Orange Coastalevent Warning issued for Portugal - Setúbal",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-12-18T07:26:19Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/09c22704-2d44-46c2-88ee-410ca7e19233?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Red Coastalevent Warning issued for Portugal - Lisboa",
-    "headline": "Red Coastalevent Warning issued for Portugal - Lisboa",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-12-18T07:26:19Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/4ec763de-76ac-4a09-9ead-57ce28932215?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Red Coastalevent Warning issued for Portugal - Leiria",
-    "headline": "Red Coastalevent Warning issued for Portugal - Leiria",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-12-18T07:26:19Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/e042b689-aecf-4a86-aa57-9d5a0fad7ee9?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Red Coastalevent Warning issued for Portugal - Coimbra",
-    "headline": "Red Coastalevent Warning issued for Portugal - Coimbra",
     "description": "",
     "region": "Portugal",
     "geocodes": [],
@@ -418,32 +209,10 @@
     "expires": ""
   },
   {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/3d6dc685-0d9d-4579-8d42-3a85cd9a099f?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Red Coastalevent Warning issued for Portugal - Aveiro",
-    "headline": "Red Coastalevent Warning issued for Portugal - Aveiro",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-12-18T07:26:19Z",
-    "expires": ""
-  },
-  {
     "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/1787e6d3-ed97-4aaf-af14-8b3a2edb0c28?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Orange Coastalevent Warning issued for Portugal - Porto",
     "headline": "Orange Coastalevent Warning issued for Portugal - Porto",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-12-18T07:26:19Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/ee0f9c07-1ce8-4510-bdb9-39cd61a7499e?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Red Coastalevent Warning issued for Portugal - Porto",
-    "headline": "Red Coastalevent Warning issued for Portugal - Porto",
     "description": "",
     "region": "Portugal",
     "geocodes": [],
@@ -462,17 +231,6 @@
     "expires": ""
   },
   {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/b00073ad-a926-4be0-ba71-9432d86fd474?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Red Coastalevent Warning issued for Portugal - Braga",
-    "headline": "Red Coastalevent Warning issued for Portugal - Braga",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-12-18T07:26:19Z",
-    "expires": ""
-  },
-  {
     "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/bd8fdca9-7c21-4816-9cd8-0006acbb0a02?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Orange Coastalevent Warning issued for Portugal - Viana do Castelo",
@@ -481,39 +239,6 @@
     "region": "Portugal",
     "geocodes": [],
     "onset": "2026-12-18T07:26:19Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/b0b8e2d4-56d7-4d7a-acad-e4916f24b7ce?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Red Coastalevent Warning issued for Portugal - Viana do Castelo",
-    "headline": "Red Coastalevent Warning issued for Portugal - Viana do Castelo",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-12-18T07:26:19Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/1aecb64f-3c59-4d22-840b-2c110cb90fbd?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Snow-ice Warning issued for Portugal - Guarda",
-    "headline": "Yellow Snow-ice Warning issued for Portugal - Guarda",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-12-18T01:45:38Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/81c365a2-9ad7-4cf7-b857-eba5574e18aa?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Snow-ice Warning issued for Portugal - Castelo Branco",
-    "headline": "Yellow Snow-ice Warning issued for Portugal - Castelo Branco",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-12-18T01:45:38Z",
     "expires": ""
   }
 ]
