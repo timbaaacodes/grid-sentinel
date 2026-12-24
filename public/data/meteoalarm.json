@@ -11,6 +11,17 @@
     "expires": ""
   },
   {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/afb55958-0dc7-47c7-b01f-8619c1ebb9c6?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Rain Warning issued for Portugal - Açores - Grupo Oriental",
+    "headline": "Yellow Rain Warning issued for Portugal - Açores - Grupo Oriental",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-12-23T09:24:33Z",
+    "expires": ""
+  },
+  {
     "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/7e63cc05-204c-4e6b-95d6-18ec7cb9e4ab?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Yellow Coastalevent Warning issued for Portugal - Leiria",
