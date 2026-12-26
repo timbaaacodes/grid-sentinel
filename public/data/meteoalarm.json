@@ -1,5 +1,60 @@
 [
   {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/b344deca-5e3a-45c5-91d1-60f93305af2f?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Rain Warning issued for Portugal - Açores - Grupo Oriental",
+    "headline": "Yellow Rain Warning issued for Portugal - Açores - Grupo Oriental",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-12-26T08:41:30Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/0e95ad01-f571-4c97-9c11-b17e0d50b2c2?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Rain Warning issued for Portugal - Açores - Grupo Oriental",
+    "headline": "Yellow Rain Warning issued for Portugal - Açores - Grupo Oriental",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-12-25T23:55:12Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/cae8eb56-a683-4c09-b7a4-ad2c0b72da0d?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Orange Rain Warning issued for Portugal - Açores - Grupo Oriental",
+    "headline": "Orange Rain Warning issued for Portugal - Açores - Grupo Oriental",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-12-25T23:55:12Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/eeb8725a-b6b4-43b6-8803-5f7768397b16?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Wind Warning issued for Portugal - Açores - Grupo Oriental",
+    "headline": "Yellow Wind Warning issued for Portugal - Açores - Grupo Oriental",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-12-25T21:51:36Z",
+    "expires": ""
+  },
+  {
+    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/4dfd6522-de8b-48ed-a0b5-7554071f8010?index_info=1&index_area=0&index_geocode=0",
+    "severity": "yellow",
+    "title": "Yellow Rain Warning issued for Portugal - Açores - Grupo Oriental",
+    "headline": "Yellow Rain Warning issued for Portugal - Açores - Grupo Oriental",
+    "description": "",
+    "region": "Portugal",
+    "geocodes": [],
+    "onset": "2026-12-25T14:17:41Z",
+    "expires": ""
+  },
+  {
     "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/ac31dd0d-10a1-4af7-bfe6-9c879a8ec376?index_info=1&index_area=0&index_geocode=0",
     "severity": "yellow",
     "title": "Yellow Rain Warning issued for Portugal - Açores - Grupo Central",
@@ -19,83 +74,6 @@
     "region": "Portugal",
     "geocodes": [],
     "onset": "2026-12-23T09:24:33Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/7e63cc05-204c-4e6b-95d6-18ec7cb9e4ab?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Coastalevent Warning issued for Portugal - Leiria",
-    "headline": "Yellow Coastalevent Warning issued for Portugal - Leiria",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-12-22T19:11:39Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/bdfd9ad2-45f0-4891-a562-af62dad072e6?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Coastalevent Warning issued for Portugal - Porto",
-    "headline": "Yellow Coastalevent Warning issued for Portugal - Porto",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-12-22T19:11:39Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/58b36fe0-09be-4a34-87c8-7042552e6356?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Coastalevent Warning issued for Portugal - Aveiro",
-    "headline": "Yellow Coastalevent Warning issued for Portugal - Aveiro",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-12-22T19:11:39Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/3d91b842-a005-49ef-bf94-4af7964adaf4?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Coastalevent Warning issued for Portugal - Braga",
-    "headline": "Yellow Coastalevent Warning issued for Portugal - Braga",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-12-22T19:11:39Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/ee5627b7-dc7f-475a-aa38-08ddd88424d1?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Coastalevent Warning issued for Portugal - Coimbra",
-    "headline": "Yellow Coastalevent Warning issued for Portugal - Coimbra",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-12-22T19:11:39Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/df8edc34-f6b7-4fc7-a766-f82b02c18bd2?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Coastalevent Warning issued for Portugal - Viana do Castelo",
-    "headline": "Yellow Coastalevent Warning issued for Portugal - Viana do Castelo",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-12-22T19:11:39Z",
-    "expires": ""
-  },
-  {
-    "id": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-portugal/b4320cab-2151-4d1e-bae1-a6641a298d79?index_info=1&index_area=0&index_geocode=0",
-    "severity": "yellow",
-    "title": "Yellow Rain Warning issued for Portugal - Açores - Grupo Ocidental",
-    "headline": "Yellow Rain Warning issued for Portugal - Açores - Grupo Ocidental",
-    "description": "",
-    "region": "Portugal",
-    "geocodes": [],
-    "onset": "2026-12-22T11:49:46Z",
     "expires": ""
   }
 ]
